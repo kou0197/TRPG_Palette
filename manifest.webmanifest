@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "/__pwa-id/expression-palette",
   "name": "表情差分パレット",
   "short_name": "差分パレット",
   "description": "TRPG用の立ち絵・表情差分・使用履歴管理ツール",
   "lang": "ja",
-  "start_url": "./",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f6f5f2",

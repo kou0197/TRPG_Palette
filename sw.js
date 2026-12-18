@@ -1,6 +1,6 @@
 'use strict';
 // Increment this version when publishing a new package.
-const VERSION = '2026-12-18-pwa-1';
+const VERSION = '2026-12-18-pwa-2';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'expression-palette-pwa:' + SCOPE.href + '|';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
@@ -8,7 +8,7 @@ const appURL = new URL('index.html', SCOPE).href;
 const shellURLs = [
   'index.html',
   'pwa.js',
-  'manifest.webmanifest',
+  'manifest.webmanifest?v=2',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/maskable-512.png',
