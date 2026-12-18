@@ -4,6 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>表情差分パレット</title>
+<meta name="theme-color" content="#f6f5f2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="差分パレット">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<script src="./pwa.js" defer></script>
+
 <style>:root{color-scheme:light;--page:#f5f6fa;--surface:#fff;--sub:#f8f9fc;--ink:#232d43;--muted:#657187;--line:#dfe4ed;--line-soft:#ebedf2;--accent:#4e609e;--accent-hover:#41518b;--accent-bg:#eef0fb;--accent-text:#42538e;--success:#287a5e;--success-bg:#e5f4ed;--danger:#aa3b49;--danger-bg:#fff0f0;--shadow:0 2px 8px #25334e0a;--dialog-shadow:0 18px 60px #17233135;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Meiryo",sans-serif;font-size:14px;line-height:1.55}
 :root[data-theme=dark]{color-scheme:dark;--page:#171e29;--surface:#222c3a;--sub:#293544;--ink:#e9eef8;--muted:#afbbce;--line:#3c4a5e;--line-soft:#303d4e;--accent:#7690cb;--accent-hover:#8ba3db;--accent-bg:#344661;--accent-text:#e2eaff;--success:#8bd4b3;--success-bg:#29483a;--danger:#ffadb4;--danger-bg:#503139;--shadow:0 2px 8px #0002;--dialog-shadow:0 18px 60px #0006}
 *{box-sizing:border-box} [hidden]{display:none!important}
@@ -989,6 +998,12 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
  #folderMovePanel .move-destination select{min-height:42px}
  .selection-end-actions .button{min-height:42px;padding-inline:9px}
 }
+
+/* PWA controls reuse the existing settings design. */
+.pwa-settings p{line-height:1.65;overflow-wrap:anywhere}
+.pwa-settings .button{min-height:42px}
+.pwa-help{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sub);font-size:12px;color:var(--ink)}
+.pwa-help p+p{margin-top:8px}
 </style>
 </head>
 <body>
@@ -1183,6 +1198,12 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <dialog id="settingsDialog" aria-labelledby="settingsTitle">
   <div class="dialog-head"><h2 id="settingsTitle">設定</h2><button id="settingsClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <section class="settings-section"><h3>表示</h3><label class="form-field"><span>テーマ</span><select id="theme"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></section>
+  <section class="settings-section pwa-settings" aria-labelledby="pwaTitle">
+    <h3 id="pwaTitle">アプリとして使う</h3>
+    <p class="subtle" id="pwaStatus" role="status" aria-live="polite">アプリの対応状況を確認中…</p>
+    <div class="settings-buttons"><button id="pwaInstall" type="button" class="button quiet" aria-controls="pwaHelp" aria-expanded="false">アプリの追加方法</button></div>
+    <div id="pwaHelp" class="pwa-help" hidden><p id="pwaInstructions"></p><p class="muted">登録したデータはこのブラウザ・端末内に保存されます。追加後にデータが表示されない場合は、バックアップから復元してください。</p></div>
+  </section>
   <section class="settings-section"><h3>データ</h3><p class="subtle">画像や使用履歴は、このブラウザの中に保存されます。端末間の移行や紛失防止にはバックアップを使用してください。</p><div class="settings-buttons"><button id="backupButton" type="button" class="button quiet">バックアップを書き出す</button><button id="restoreButton" type="button" class="button quiet">バックアップから復元</button></div><p id="settingsStatus" class="subtle" role="status"></p></section>
   <section class="settings-section"><h3>使い方</h3><button id="guideFromSettings" class="button quiet" type="button">操作ガイド</button></section>
 </dialog>
@@ -1194,6 +1215,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ読込」でフォルダ内の画像を一括登録し、サブフォルダからカテゴリを作成できます。深い階層は「親 / 子」のフォルダ名になります。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
     <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。差分名（例：笑顔）をファイル名（例：笑顔.png）として渡します。ブラウザやココフォリアの取り込み方法によって、直接転送やタイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で同じ名前の画像を保存して取り込んでください。必要なら「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
+    <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
     <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。別端末との自動同期はされません。設定からバックアップを保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
   </div>
 </dialog>
