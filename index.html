@@ -1,0 +1,2266 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>表情差分パレット</title>
+<style>:root{color-scheme:light;--page:#f5f6fa;--surface:#fff;--sub:#f8f9fc;--ink:#232d43;--muted:#657187;--line:#dfe4ed;--line-soft:#ebedf2;--accent:#4e609e;--accent-hover:#41518b;--accent-bg:#eef0fb;--accent-text:#42538e;--success:#287a5e;--success-bg:#e5f4ed;--danger:#aa3b49;--danger-bg:#fff0f0;--shadow:0 2px 8px #25334e0a;--dialog-shadow:0 18px 60px #17233135;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Meiryo",sans-serif;font-size:14px;line-height:1.55}
+:root[data-theme=dark]{color-scheme:dark;--page:#171e29;--surface:#222c3a;--sub:#293544;--ink:#e9eef8;--muted:#afbbce;--line:#3c4a5e;--line-soft:#303d4e;--accent:#7690cb;--accent-hover:#8ba3db;--accent-bg:#344661;--accent-text:#e2eaff;--success:#8bd4b3;--success-bg:#29483a;--danger:#ffadb4;--danger-bg:#503139;--shadow:0 2px 8px #0002;--dialog-shadow:0 18px 60px #0006}
+*{box-sizing:border-box} [hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);min-height:100dvh}
+button,input,select,textarea{font:inherit;color:inherit}
+button,input,select,textarea,a{touch-action:manipulation}
+button{cursor:pointer}button:disabled,select:disabled,input:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3,p{margin:0} a{color:var(--accent-text);overflow-wrap:anywhere} 
+.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 15px;border:1px solid var(--line);border-radius:9px;background:var(--surface);color:var(--ink);font-weight:600;line-height:1.35;white-space:nowrap;text-decoration:none}
+.button:hover:not(:disabled){border-color:var(--accent);background:var(--sub)}
+.button.primary{color:white;background:var(--accent);border-color:var(--accent)}
+:root[data-theme=dark] .button.primary{color:#131b2b;font-weight:750}
+.button.primary:hover:not(:disabled){background:var(--accent-hover)}
+.button.small{min-height:34px;padding:6px 10px;font-size:12px}
+.button.dangerous{color:var(--danger);background:var(--danger-bg);border-color:transparent}
+.text-button{border:0;background:none;color:var(--accent-text);font-size:12px;font-weight:650;padding:5px 3px;min-height:27px;white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center;gap:3px}
+.text-button:hover:not(:disabled){text-decoration:underline}
+.muted,.subtle{color:var(--muted);font-size:12px}.subtle{line-height:1.6}
+input:not([type=checkbox]),select,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--surface);min-height:41px;min-width:0;width:100%}
+select{cursor:pointer}
+input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;flex:none}
+.app-header{position:sticky;top:0;z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.header-inner{max-width:1520px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:11px 28px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;white-space:nowrap}
+.brand h1{font-size:17px;font-weight:760;letter-spacing:-.02em}
+.brand-mark{position:relative;display:block;width:34px;height:34px;background:var(--accent-bg);border-radius:10px;flex:none}
+.brand-mark i{width:17px;height:13px;position:absolute;left:8px;border:2px solid var(--accent);border-radius:3px;background:var(--surface);transform:rotate(-9deg);top:8px}
+.brand-mark i:nth-child(2){left:10px;top:10px;transform:rotate(6deg)}
+.brand-mark i:nth-child(3){left:9px;top:13px;transform:rotate(0);background:var(--accent)}
+.main-nav{display:flex;gap:4px;margin:0 auto}
+.main-nav button{border:0;padding:9px 15px;min-height:40px;border-radius:8px;background:none;color:var(--muted);white-space:nowrap;font-weight:600}
+.main-nav button[aria-current=page]{color:var(--accent-text);background:var(--accent-bg);font-weight:750}
+.main-nav button:hover{background:var(--sub)}
+.header-right{display:flex;align-items:center;gap:12px;white-space:nowrap}
+.save-state{font-size:11px;color:var(--muted)}
+.save-state.saved:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--success);margin-right:5px}
+.save-state.error{color:var(--danger)}
+#main{max-width:1440px;margin:0 auto;padding:29px 30px 54px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+.section-head h2{font-size:27px;letter-spacing:-.03em;line-height:1.2;font-weight:760}
+.section-head .subtle:not(:empty){margin-top:5px}
+.selection-panel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px;background:var(--surface);box-shadow:var(--shadow)}
+.selection-field{min-width:0}
+.field-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:5px}
+.field-heading label{font-size:12px;color:var(--muted);font-weight:650}
+.selection-field select{font-weight:600;background:var(--sub);border-color:var(--line-soft);font-size:15px;min-height:45px;white-space:nowrap;text-overflow:ellipsis}
+.field-footer{min-height:29px;display:flex;align-items:center;gap:15px}
+.session-panel{display:flex;align-items:center;flex-wrap:wrap;gap:9px 17px;margin-top:12px;padding:10px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.session-choice{display:flex;align-items:center;gap:8px;flex:1 1 280px;min-width:0;max-width:590px}
+.session-choice label{font-size:12px;font-weight:700;color:var(--muted);white-space:nowrap}
+.session-choice select{min-width:80px;flex:1;font-size:13px;min-height:36px;padding:7px 10px}
+.check-label{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:550;color:var(--ink)}
+.check-label input:disabled+span{color:var(--muted)}
+.onboarding{border:1px solid var(--line);border-radius:17px;background:var(--surface);margin-top:21px;min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:13px;padding:35px 22px}
+.steps{display:flex;align-items:center;max-width:100%;gap:15px;list-style:none;margin:0 0 12px;padding:0;justify-content:center;flex-wrap:wrap}
+.steps li{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:550}
+.steps li span{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;font-size:12px;font-weight:750;background:var(--sub);border:1px solid var(--line)}
+.steps li.current{color:var(--accent-text);font-weight:750}
+.steps li.current span{background:var(--accent);color:white;border-color:var(--accent)}
+.steps li.done span{background:var(--success-bg);color:var(--success);border-color:transparent}
+.onboarding h3{font-size:22px;letter-spacing:-.025em}
+.onboarding p{font-size:13px;color:var(--muted);max-width:480px}
+.onboarding .button{min-height:44px;margin:2px 0 3px;padding-inline:20px}
+.drop-area{padding:14px 20px;width:min(410px,100%);border-radius:9px;border:1px dashed var(--line);color:var(--muted);font-size:12px}
+.drop-area.drag-over{border-color:var(--accent);background:var(--accent-bg);color:var(--accent-text)}
+#gallerySection{margin-top:23px}
+.gallery-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-bottom:11px;border-bottom:1px solid var(--line)}
+.gallery-heading{display:flex;align-items:baseline;gap:9px}
+.gallery-heading h3{font-size:19px;font-weight:750;letter-spacing:-.015em}
+.search-controls{display:flex;align-items:center;gap:8px;min-width:0;flex:0 1 540px;justify-content:flex-end}
+.search-box{display:flex;align-items:center;gap:9px;padding:0 10px;border:1px solid var(--line);background:var(--surface);border-radius:9px;min-width:100px;flex:1;max-width:360px}
+.search-box input{padding:7px 0;border:0;min-height:40px;outline:none!important;background:transparent}
+.search-box:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+.search-icon{width:13px;height:13px;border:1.8px solid var(--muted);border-radius:50%;position:relative;flex:none;margin-right:2px}
+.search-icon:after{content:"";width:6px;height:2px;transform:rotate(45deg);background:var(--muted);position:absolute;right:-5px;bottom:-3px}
+.search-controls>select{width:auto;max-width:145px;font-size:12px;min-height:41px}
+.size-control{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--muted);white-space:nowrap}
+.size-control select{width:auto;font-size:12px;padding:8px;height:41px}
+.drag-hint{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 1px;color:var(--muted);font-size:12px}
+.drag-hint .text-button{min-height:25px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--card-width)),1fr));gap:13px;align-items:start;--card-width:166px}
+.gallery[data-density=small]{--card-width:128px}.gallery[data-density=large]{--card-width:218px}
+.card{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden;min-width:0;box-shadow:var(--shadow)}
+.card.copied{border-color:var(--success);box-shadow:0 0 0 1px var(--success)}
+.checker{background-color:var(--sub);background-image:conic-gradient(from 90deg,#7b8aa314 0 25%,transparent 0 50%,#7b8aa314 0 75%,transparent 0);background-size:20px 20px}
+.card-image{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;min-width:0}
+.card-image img{width:100%;height:100%;object-fit:contain;display:block;cursor:grab;min-width:0;min-height:0}
+.card-image img:active{cursor:grabbing}
+.card-image img:not([src]){display:none}
+.image-error{color:var(--muted);font-size:12px;text-align:center;padding:10px}
+.card-body{padding:9px 9px 10px;display:grid;gap:7px;min-width:0}
+.card-name{font-size:13px;font-weight:730;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;min-height:21px;line-height:1.35}
+.card-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;min-width:0}
+.card-actions .button{font-size:12px;min-height:34px;padding:7px 8px}
+.card-copy{background:var(--accent-bg);color:var(--accent-text);border-color:transparent}
+.card.copied .card-copy{background:var(--success-bg);color:var(--success)}
+.card-used{width:100%;border:1px solid var(--line-soft);border-radius:7px;min-height:33px;background:var(--sub);font-size:11px;font-weight:600;color:var(--muted)}
+.card-used[aria-pressed=true]{background:var(--success-bg);color:var(--success);border-color:transparent}
+.card-used:hover:not(:disabled){border-color:var(--accent)}
+.empty-small{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;border:1px dashed var(--line);border-radius:12px;padding:32px 16px;margin:10px 0;color:var(--muted);background:var(--surface);text-align:center}
+.pagination{display:flex;align-items:center;justify-content:center;gap:15px;margin-top:18px;color:var(--muted)}
+.history-controls{display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:13px}
+.history-controls label{display:grid;gap:5px;min-width:150px;flex:1 1 220px;font-size:12px;color:var(--muted);max-width:380px}
+.history-controls select{font-size:14px;color:var(--ink)}
+.history-summary{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:19px 0 10px}
+.history-summary strong{font-size:16px}
+.history-list{display:grid;gap:15px}
+.history-group{border:1px solid var(--line);border-radius:13px;background:var(--surface);overflow:hidden}
+.history-group h3{font-size:15px;padding:11px 14px;background:var(--sub);border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.history-row{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1.2fr) auto auto;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line-soft)}
+.history-row:last-child{border-bottom:0}
+.history-expression{display:grid;gap:2px;min-width:0}
+.history-expression strong{overflow-wrap:anywhere}
+.history-context{display:grid;gap:2px;min-width:0;overflow-wrap:anywhere}
+.history-meta{font-size:12px;color:var(--muted)}
+.history-row .button{font-size:12px;min-height:34px;padding:6px 9px}
+.warning{border:1px solid var(--danger);color:var(--danger);background:var(--danger-bg);padding:11px 14px;border-radius:9px;margin-bottom:12px;overflow-wrap:anywhere}
+dialog{background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:20px;width:min(470px,calc(100vw - 20px));max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);overflow:auto;box-shadow:var(--dialog-shadow)}
+dialog::backdrop{background:#121b2b78}
+dialog.wide-dialog{width:min(760px,calc(100vw - 20px))}
+.dialog-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin:0 0 14px}
+.dialog-head h2{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+.dialog-head .subtle{margin-top:3px}
+.icon-button{display:grid;place-items:center;border:0;border-radius:8px;background:var(--sub);font-size:24px;min-width:36px;min-height:36px;line-height:1;padding:5px;color:var(--muted);flex:none}
+.icon-button:hover{background:var(--accent-bg)}
+.form-field{display:grid;gap:6px;margin:12px 0}
+.form-field>span{font-weight:650;color:var(--muted);font-size:12px}
+.form-field input{font-size:14px}
+.dialog-actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:17px;flex-wrap:wrap}
+.spacer{flex:1}
+.error{color:var(--danger);font-size:12px;white-space:pre-line;overflow-wrap:anywhere}
+.error:empty{display:none}
+.import-status{font-size:13px;color:var(--muted);padding:8px 0}
+.import-rows{display:grid;gap:6px;max-height:min(49dvh,420px);overflow:auto}
+.import-row{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:10px;padding:8px;border:1px solid var(--line-soft);border-radius:8px}
+.import-row .thumb{width:52px;height:52px;border-radius:7px;overflow:hidden}
+.import-row img{width:100%;height:100%;object-fit:contain}
+.import-row .row-info{display:grid;gap:3px;min-width:0}
+.import-row .filename{font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.import-row input{min-height:34px;padding:6px 8px}
+.import-row .row-note{font-size:11px;color:var(--accent-text)}
+.import-row .row-note.error{color:var(--danger)}
+.import-row .remove{border:0;border-radius:7px;padding:7px;background:var(--sub);color:var(--muted);min-height:34px}
+.detail-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(220px,1fr);gap:20px}
+.detail-image{display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);min-height:200px;overflow:hidden;padding:9px}
+.detail-image img{width:100%;max-height:62dvh;object-fit:contain;cursor:grab}
+.detail-side{min-width:0}
+.detail-side form>.form-field{margin-top:0}
+.detail-buttons{display:grid;gap:6px;margin:12px 0}
+.detail-history{margin:12px 0}
+.detail-history h3{font-size:13px;margin-bottom:5px}
+.detail-history ul{margin:0;padding-left:17px;max-height:180px;overflow:auto;font-size:12px;color:var(--muted)}
+.settings-section{padding:14px 0;border-top:1px solid var(--line)}
+.settings-section h3,.guide-text h3{font-size:14px;font-weight:750;margin-bottom:6px}
+.settings-buttons{display:grid;gap:7px;margin:10px 0}
+.settings-buttons .button{justify-content:flex-start}
+.guide-text{font-size:13px;color:var(--ink);line-height:1.7}
+.guide-text h3{margin-top:14px}.guide-text ol{padding-left:22px;margin:4px 0}.guide-text p{margin:5px 0}
+.manual-value{font-size:16px;margin-top:12px}
+.confirm-message{font-size:14px;white-space:pre-line;overflow-wrap:anywhere}
+.toast{z-index:100;position:fixed;right:19px;bottom:max(19px,env(safe-area-inset-bottom,0px));border-radius:10px;background:#27364b;color:#fff;padding:11px 17px;box-shadow:var(--dialog-shadow);max-width:min(440px,calc(100vw - 30px));font-size:13px;overflow-wrap:anywhere}
+@media(max-width:850px){.header-inner{gap:12px;padding:10px 18px}.main-nav{gap:2px}.main-nav button{padding-inline:10px}#main{padding:20px 18px 40px}.section-head h2{font-size:24px}.search-controls{flex-basis:420px}}
+@media(max-width:620px){
+ .app-header{position:sticky}.header-inner{padding:8px 10px;gap:7px;flex-wrap:wrap}
+ .brand{flex:1 1 auto}.brand-mark{width:31px;height:31px}.brand h1{font-size:15px}.header-right{gap:6px}.header-right .button{min-height:39px;padding:7px 11px}
+ .main-nav{order:3;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:5px}.main-nav button{min-height:41px}
+ #main{padding:14px max(10px,env(safe-area-inset-right,0px)) calc(32px + env(safe-area-inset-bottom,0px)) max(10px,env(safe-area-inset-left,0px))}
+ .section-head{margin-bottom:11px}.section-head h2{font-size:23px}.section-head .button{font-size:12px;min-height:44px;padding:8px 10px}
+ .selection-panel{gap:9px;padding:10px 10px 5px}.selection-field select{font-size:16px;min-height:45px;padding:8px 7px}.field-heading{gap:4px}.text-button{min-height:33px;font-size:12px}.field-footer{gap:6px;flex-wrap:wrap;min-height:32px}.field-footer a{font-size:11px}
+ .session-panel{gap:6px;padding:9px;margin-top:9px}.session-choice{flex-basis:100%;max-width:none;gap:5px}.session-choice select{font-size:16px;min-height:44px}.check-label{min-height:36px}.button.small{min-height:44px}
+ .onboarding{min-height:300px;margin-top:14px;padding:23px 10px}.steps{gap:8px}.steps li{font-size:10px;gap:4px}.steps li span{width:22px;height:22px}.onboarding h3{font-size:19px}
+ #gallerySection{margin-top:17px}.gallery-toolbar{gap:9px}.gallery-heading h3{font-size:17px}.search-controls{flex-basis:100%;max-width:none;justify-content:flex-start;gap:5px}
+ .search-box input{font-size:16px;min-height:44px}.search-controls>select{font-size:14px;max-width:106px;min-height:44px;padding:7px 5px}.size-control span{display:none}.size-control select{font-size:14px;height:44px;padding:6px}
+ .drag-hint{font-size:11px;gap:5px;padding:5px 0}
+ .gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.gallery[data-density=small]{grid-template-columns:repeat(2,minmax(0,1fr))}.gallery[data-density=large]{grid-template-columns:minmax(0,1fr)}
+ .gallery[data-density=small] .card-image{aspect-ratio:4/3}.card{border-radius:10px}.card-body{padding:7px;gap:5px}
+ .card-actions .button{min-height:44px;font-size:12px;padding:7px 5px}.card-used{min-height:43px;font-size:12px}.card-name{font-size:13px}.card-image img{cursor:default}
+ .history-controls{padding:9px;gap:8px}.history-controls label{flex-basis:42%;min-width:120px}.history-controls select{font-size:16px;min-height:44px}.history-summary{gap:5px}.history-row{grid-template-columns:1fr 1fr;gap:7px 10px;padding:10px}.history-row .button{justify-self:end;min-height:42px}
+ dialog{padding:14px;border-radius:13px;max-height:calc(100dvh - 10px)}.dialog-head h2{font-size:19px}.icon-button{min-height:44px;min-width:44px}.dialog-actions .button,dialog .button{min-height:44px}.form-field input,dialog select{font-size:16px}.import-row{grid-template-columns:44px minmax(0,1fr) auto;gap:6px;padding:6px}.import-row .thumb{width:44px;height:44px}.import-row input{font-size:16px;min-height:40px}.import-row .remove{min-height:44px}
+ .detail-layout{grid-template-columns:1fr;gap:10px}.detail-image{min-height:100px}.detail-image img{max-height:38dvh}.detail-side{display:grid;gap:6px}.detail-buttons{grid-template-columns:1fr 1fr;gap:5px;margin:5px 0}.detail-buttons .primary{grid-column:1/-1}.detail-history{margin:5px 0}
+ .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;text-align:center}
+}
+@media(max-width:350px){.selection-panel{grid-template-columns:1fr}.brand-mark{display:none}.brand h1{font-size:14px}.save-state{font-size:10px}.gallery{gap:6px}.card-body{padding:5px}.card-actions .button{font-size:11px}.size-control{display:none}}
+@media(min-width:480px) and (max-width:620px){.gallery[data-density=small]{grid-template-columns:repeat(3,minmax(0,1fr))}.gallery[data-density=large]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+
+#gallerySection{scroll-margin-top:100px}
+
+.mobile-transfer{display:none}
+@media(max-width:620px) and (pointer:coarse){.desktop-transfer{display:none}.mobile-transfer{display:inline}}
+#detailStatus:empty{display:none}
+
+/* Visual navigator — selected items stay compact; the complete library opens on demand. */
+.visual-selection{gap:18px;padding:15px 16px 9px}
+.visual-selection .field-heading{margin-bottom:7px}
+.visual-selection .field-heading>span{font-weight:700;font-size:12px;color:var(--muted)}
+.selection-total{font-weight:500;margin-left:5px;color:var(--muted)}
+.selection-tile{
+ width:100%;min-width:0;display:flex;align-items:center;gap:12px;text-align:left;
+ background:var(--sub);border:1px solid var(--line-soft);border-radius:11px;padding:8px;
+ color:var(--ink);min-height:88px
+}
+.selection-tile:hover:not(:disabled){border-color:var(--accent);background:var(--accent-bg)}
+.selection-tile:disabled{opacity:1;cursor:default;color:var(--muted)}
+.selection-tile:disabled .selection-open{visibility:hidden}
+.cover-thumb{
+ position:relative;display:grid;place-items:center;isolation:isolate;overflow:hidden;flex:none;min-width:0;
+ background-color:var(--accent-bg);color:var(--accent-text)
+}
+.cover-thumb[data-tone="1"]{background-color:#e5eff4;color:#35627c}
+.cover-thumb[data-tone="2"]{background-color:#f1e8e8;color:#80535d}
+.cover-thumb[data-tone="3"]{background-color:#e5eee5;color:#487359}
+.cover-thumb[data-tone="4"]{background-color:#eee8f6;color:#6b5288}
+.cover-thumb[data-tone="5"]{background-color:#f3ecdf;color:#82683b}
+:root[data-theme="dark"] .cover-thumb[data-tone="1"]{background-color:#314956;color:#c3dce9}
+:root[data-theme="dark"] .cover-thumb[data-tone="2"]{background-color:#533b47;color:#f6cbd6}
+:root[data-theme="dark"] .cover-thumb[data-tone="3"]{background-color:#354b40;color:#c3e6ce}
+:root[data-theme="dark"] .cover-thumb[data-tone="4"]{background-color:#493e5c;color:#e0d1ff}
+:root[data-theme="dark"] .cover-thumb[data-tone="5"]{background-color:#554a36;color:#f3dfb8}
+.cover-thumb.has-image{
+ background-color:var(--sub);background-image:conic-gradient(from 90deg,#7b8aa314 0 25%,transparent 0 50%,#7b8aa314 0 75%,transparent 0);background-size:20px 20px
+}
+.cover-thumb .cover-initial{font-size:21px;line-height:1;letter-spacing:-.025em;font-weight:750;user-select:none;white-space:nowrap}
+.cover-thumb img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.current-thumb{width:72px;height:72px;border-radius:8px;border:1px solid var(--line-soft)}
+.selection-copy{display:grid;gap:4px;flex:1;min-width:0}
+.selection-copy strong{font-size:17px;font-weight:750;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.selection-meta{font-size:12px;color:var(--muted);white-space:normal;line-height:1.45}
+.selection-open{margin-left:auto;white-space:nowrap;color:var(--accent-text);font-weight:700;font-size:12px;display:flex;align-items:center;gap:4px;padding:4px}
+.selection-open span{font-size:21px;line-height:1}
+.visual-selection .field-footer{min-height:28px;padding-top:2px}
+/* Picker cards reveal more entries without giving up the palette's space. */
+dialog.library-picker{width:min(980px,calc(100vw - 28px));max-width:calc(100vw - 28px);padding:21px;max-height:calc(100dvh - 28px)}
+.library-picker .dialog-head{margin-bottom:12px}
+.picker-toolbar{display:flex;gap:9px;align-items:center;min-width:0}
+.picker-toolbar .search-box{max-width:none;flex:1 1 180px;min-width:100px}
+.picker-toolbar select{width:auto;flex:none;font-size:13px}
+.picker-toolbar .button{min-height:42px}
+.picker-count{color:var(--muted);font-size:12px;margin:12px 0 10px}
+.picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:11px;align-items:stretch}
+.library-card{
+ display:flex;flex-direction:column;min-width:0;text-align:left;position:relative;
+ background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;color:var(--ink);box-shadow:var(--shadow)
+}
+.library-card:hover:not(:disabled){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.library-card[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent);background:var(--accent-bg)}
+.library-card .picker-thumb{width:100%;aspect-ratio:4/3;border-bottom:1px solid var(--line-soft)}
+.picker-thumb .cover-initial{font-size:31px}
+.library-card-info{display:grid;gap:5px;padding:10px;width:100%;min-height:69px}
+.library-card-info strong{min-width:0;line-height:1.35;font-weight:750;font-size:13px;overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.library-card-info .library-card-meta{font-size:11px;line-height:1.4;color:var(--muted)}
+.library-card .selected-marker{position:absolute;z-index:2;top:6px;right:6px;color:white;background:var(--accent);border-radius:6px;padding:3px 6px;font-weight:750;font-size:10px;box-shadow:0 1px 5px #14234230}
+:root[data-theme=dark] .library-card .selected-marker{color:#172132}
+.cover-settings{border-top:1px solid var(--line-soft);padding-top:10px;margin:10px 0}
+.cover-settings h3{font-size:13px;margin-bottom:7px}
+.cover-settings-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:6px}
+.cover-settings-actions .button{font-size:12px;padding:7px;white-space:normal;min-height:37px}
+.cover-settings-actions .button[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text)}
+@media(max-width:850px){
+ .visual-selection{gap:12px;padding:12px}
+ .selection-tile{gap:8px;padding:7px;min-height:75px}
+ .current-thumb{width:58px;height:58px}
+ .selection-copy strong{font-size:15px}
+ .selection-meta{font-size:11px}
+ .selection-open{font-size:11px}
+}
+@media(max-width:620px){
+ .visual-selection{grid-template-columns:1fr;gap:8px;padding:10px 10px 5px}
+ .visual-selection .selection-field{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 5px}
+ .visual-selection .field-heading{grid-column:1/-1;margin:0;min-height:27px}
+ .visual-selection .selection-tile{grid-column:1/-1;min-height:66px;padding:6px;gap:9px}
+ .current-thumb{width:56px;height:56px}
+ .selection-copy strong{font-size:15px}
+ .selection-open{font-size:12px;min-width:50px;justify-content:flex-end;margin-right:3px}
+ .visual-selection .field-footer{grid-column:1/-1;padding:0;min-height:0}
+ .visual-selection .field-footer .text-button{min-height:29px}
+ .visual-selection .field-footer:empty{display:none}
+ .visual-selection .field-footer:has(> :not([hidden])){min-height:29px}
+ .selection-field .field-footer:has(> [hidden]:only-child){display:none}
+ dialog.library-picker{width:calc(100vw - 10px);max-width:calc(100vw - 10px);max-height:calc(100dvh - 10px);padding:13px}
+ .picker-toolbar{gap:5px;flex-wrap:wrap}
+ .picker-toolbar .search-box{flex:1 1 125px}
+ .picker-toolbar .search-box input{font-size:16px}
+ .picker-toolbar select{font-size:14px;min-height:44px;padding:7px 5px}
+ .picker-toolbar .button{font-size:12px;min-height:44px;padding:8px 9px}
+ .picker-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .library-card-info{padding:8px;gap:4px;min-height:64px}
+ .library-card-info strong{font-size:14px}
+ .library-card .picker-thumb{aspect-ratio:5/4}
+ .cover-settings-actions .button{min-height:44px}
+}
+@media(min-width:480px) and (max-width:620px){.picker-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.picker-grid{max-height:min(57dvh,560px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;align-content:start;padding:3px}
+@media(max-width:620px){.picker-grid{max-height:min(53dvh,500px)}}
+
+.visual-selection .field-footer:not(:has(> :not([hidden]))){display:none}
+
+/* Three equally prominent visual selectors, with the workspace below them. */
+.visual-selection{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.visual-selection .selection-field{display:flex;flex-direction:column}
+.visual-selection .field-heading{gap:5px;min-height:29px}
+.visual-selection .selection-tile{flex:1;min-height:94px}
+.visual-selection .field-footer{flex-wrap:wrap;gap:8px;min-height:33px}
+.visual-selection .field-footer:not(:has(> :not([hidden]))){display:flex;visibility:hidden}
+.selection-meta{overflow-wrap:anywhere}
+.scenario-field .check-label{font-size:12px;white-space:nowrap;min-height:30px}
+.scenario-field .check-label input{margin:0}
+.scenario-thumb{display:grid;place-items:center;flex:none;background:var(--accent-bg);color:var(--accent-text);border-radius:9px}
+.scenario-thumb[data-tone="1"]{background:#e5eff4;color:#35627c}
+.scenario-thumb[data-tone="2"]{background:#f1e8e8;color:#80535d}
+.scenario-thumb[data-tone="3"]{background:#e5eee5;color:#487359}
+.scenario-thumb[data-tone="4"]{background:#eee8f6;color:#6b5288}
+.scenario-thumb[data-tone="5"]{background:#f3ecdf;color:#82683b}
+:root[data-theme=dark] .scenario-thumb{background:var(--accent-bg);color:var(--accent-text)}
+.scenario-symbol{position:relative;display:block;width:25px;height:32px;border:2px solid currentColor;border-radius:4px;opacity:.9}
+.scenario-symbol:before,.scenario-symbol:after{position:absolute;left:4px;right:4px;content:"";height:2px;background:currentColor;border-radius:1px}
+.scenario-symbol:before{top:9px;box-shadow:0 5px currentColor}
+.scenario-symbol:after{top:19px;right:8px}
+#scenarioPickerOpen.is-active{border-color:var(--accent);background:var(--accent-bg)}
+.asset-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.asset-switch{display:flex;gap:5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:5px;min-width:0}
+.asset-tab{border:none;border-radius:8px;display:flex;align-items:center;justify-content:center;gap:8px;background:transparent;color:var(--muted);font-size:14px;font-weight:700;padding:9px 17px;min-height:44px;white-space:nowrap}
+.asset-tab[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);box-shadow:inset 0 0 0 1px var(--accent)}
+.asset-tab:hover:not([aria-pressed=true]){background:var(--sub)}
+.tab-count{font-size:12px;font-variant-numeric:tabular-nums;color:inherit;font-weight:700;background:var(--sub);border-radius:12px;padding:0 7px;min-width:24px;text-align:center}
+.asset-tab[aria-pressed=true] .tab-count{background:var(--surface)}
+.kind-icon{position:relative;display:block;border:1.8px solid currentColor;flex:none;border-radius:3px;width:15px;height:19px}
+.portrait-icon:before,.expression-icon:before{content:"";position:absolute;top:3px;left:50%;width:4px;height:4px;border:1px solid currentColor;border-radius:50%;transform:translateX(-50%)}
+.portrait-icon:after,.expression-icon:after{content:"";position:absolute;bottom:3px;left:50%;width:7px;height:5px;border:1px solid currentColor;border-radius:5px 5px 2px 2px;transform:translateX(-50%)}
+.expression-icon{width:17px;height:17px}
+.expression-icon:before{top:2px}
+.expression-icon:after{bottom:2px;height:4px}
+.gallery[data-asset-kind=portrait] .card-image{aspect-ratio:3/4}
+.gallery[data-asset-kind=portrait]{--card-width:186px}
+.gallery[data-asset-kind=portrait][data-density=small]{--card-width:145px}
+.gallery[data-asset-kind=portrait][data-density=large]{--card-width:242px}
+.asset-empty{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:13px;min-height:230px;padding:24px;background:var(--surface);border:1px dashed var(--line);border-radius:14px;text-align:center}
+.empty-asset-title{font-size:16px;font-weight:700}
+.empty-drop{color:var(--muted);font-size:12px}
+#gallerySection.drag-over{outline:2px dashed var(--accent);outline-offset:5px;border-radius:9px}
+#gallerySection.drag-over .asset-empty{background:var(--accent-bg);border-color:var(--accent)}
+.no-scenario{margin-top:12px;width:100%;justify-content:flex-start;text-align:left}
+.no-scenario[aria-pressed=true]{border-color:var(--accent);color:var(--accent-text);background:var(--accent-bg)}
+.no-scenario[aria-pressed=true]:after{content:"✓ 選択中";margin-left:auto;font-size:12px}
+.picker-grid[data-kind=scenario]{grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.library-card.scenario-card{flex-direction:row;align-items:center;gap:10px;min-height:85px;padding:10px}
+.scenario-card .picker-scenario-thumb{width:48px;height:48px}
+.scenario-card .scenario-symbol{transform:scale(.75)}
+.scenario-card .library-card-info{padding:16px 0 5px;min-height:0}
+.scenario-card .selected-marker{top:4px;right:4px}
+@media(min-width:621px) and (max-width:1050px){
+ .visual-selection{gap:9px;padding:11px 10px 7px}
+ .visual-selection .selection-tile{gap:6px;padding:6px;min-height:80px}
+ .visual-selection .current-thumb{width:46px;height:46px}
+ .visual-selection .selection-copy strong{font-size:14px}
+ .visual-selection .selection-meta{font-size:11px}
+ .visual-selection .selection-open{font-size:0;gap:0;padding:0}
+ .visual-selection .field-heading>span{font-size:11px}
+}
+@media(max-width:620px){
+ .visual-selection{grid-template-columns:1fr;gap:9px}
+ .visual-selection .selection-field{display:grid}
+ .visual-selection .selection-tile{min-height:64px}
+ .visual-selection .field-footer:not(:has(> :not([hidden]))){display:none}
+ .visual-selection .field-footer:has(> :not([hidden])){min-height:30px}
+ .asset-header{flex-wrap:wrap;gap:8px;margin-bottom:10px}
+ .asset-switch{width:100%}
+ .asset-tab{flex:1;min-width:0;padding:7px 8px;min-height:44px;font-size:13px;gap:6px}
+ .asset-header #importTop{width:100%;min-height:44px}
+ .gallery[data-asset-kind=portrait][data-density=small]{--card-width:100px}
+ .gallery[data-asset-kind=portrait][data-density=medium]{--card-width:145px}
+ .gallery[data-asset-kind=portrait][data-density=large]{--card-width:190px}
+ .picker-grid[data-kind=scenario]{grid-template-columns:1fr}
+ .empty-drop{display:none}
+ .asset-empty{min-height:190px}
+}
+
+/* Calm paper-like palette, muted blue-green and restrained decoration. */
+:root{
+ color-scheme:light;
+ --page:#f4f3ef;--surface:#fcfbf8;--sub:#eeede8;--ink:#353f40;--muted:#677372;
+ --line:#dcded8;--line-soft:#e8e7e1;--accent:#397984;--accent-hover:#316b75;--accent-bg:#e3efee;
+ --accent-text:#346e78;--success:#42755f;--success-bg:#e5eee7;--danger:#a14d55;--danger-bg:#f8eae8;
+ --shadow:0 1px 3px #4c514909;--dialog-shadow:0 18px 60px #323b3926;
+ font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,system-ui,sans-serif;
+ font-size:14px;line-height:1.65
+}
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --page:#212827;--surface:#293230;--sub:#303b39;--ink:#e8eeeb;--muted:#b3c0bb;
+ --line:#43514d;--line-soft:#38433f;--accent:#8cb8bb;--accent-hover:#a1c8ca;--accent-bg:#354b4a;
+ --accent-text:#b3d5d5;--success:#a2cfb1;--success-bg:#344c3e;--danger:#f2abb1;--danger-bg:#573c40;
+ --shadow:none;--dialog-shadow:0 18px 60px #0006
+}
+body{-webkit-font-smoothing:antialiased}
+.app-header{background:var(--page);border:0;box-shadow:0 1px 0 var(--line)}
+.header-inner{max-width:1488px;min-height:69px;padding:0 28px;gap:26px}
+.brand{gap:10px;color:var(--accent-text)}
+.brand h1{font-weight:700;font-size:19px;letter-spacing:.035em}
+.brand-mark{width:28px;height:28px;background:transparent;border:1.5px solid var(--accent);border-radius:6px}
+.brand-mark i{width:12px;height:9px;left:6px;top:6px;border-width:1.5px}
+.brand-mark i:nth-child(2){left:7px;top:9px}
+.brand-mark i:nth-child(3){left:8px;top:12px}
+.main-nav{align-self:stretch;align-items:stretch;margin:0 0 0 auto;gap:14px}
+.main-nav button{border-radius:0;border-bottom:2px solid transparent;padding:13px 9px 11px;min-height:54px;font-size:13px}
+.main-nav button[aria-current=page]{background:none;color:var(--accent-text);border-bottom-color:var(--accent);font-weight:750}
+.main-nav button:hover{background:var(--accent-bg)}
+.header-right{gap:13px}
+.header-right .button{border-color:transparent;background:transparent;padding:6px 11px}
+.save-state.saved:before{width:6px;height:6px}
+.button,.search-box,input:not([type=checkbox]),select,textarea{border-radius:7px}
+.button{box-shadow:none;font-weight:650}
+.button.primary{background:var(--accent);border-color:var(--accent)}
+:root[data-theme=dark] .button.primary{color:#1e2927}
+.text-button{color:var(--accent-text);font-weight:650}
+#main{max-width:1488px;padding:34px 28px 60px}
+.section-head{margin-bottom:21px}
+.section-head h2{font-size:25px;font-weight:700;letter-spacing:.02em;line-height:1.45}
+.section-head .button{min-height:41px}
+.characters-heading{display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.character-library-tools{display:flex;align-items:center;gap:8px;margin-bottom:19px}
+.character-library-tools .search-box{flex:0 1 360px;max-width:360px}
+.character-library-tools select{width:auto;min-width:106px}
+.character-library-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:19px;align-items:stretch}
+.character-library-card{
+ min-width:0;display:flex;flex-direction:column;padding:0;border:1px solid var(--line);border-radius:10px;
+ background:var(--surface);color:var(--ink);overflow:hidden;text-align:left;box-shadow:var(--shadow);transition:border-color .16s,transform .16s;
+}
+.character-library-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.character-library-card.current-character{border-color:var(--accent)}
+.character-art-wrap{display:block;position:relative;width:100%;aspect-ratio:2/3;overflow:hidden;background:var(--sub)}
+.cover-thumb.character-art{
+ width:100%;height:100%;border-radius:0;background:linear-gradient(160deg,var(--surface) 0%,var(--sub) 100%);
+}
+.cover-thumb.character-art.has-image{background:var(--sub)}
+.character-art img{object-fit:contain;padding:9px}
+.character-art .cover-initial{font-weight:500;font-size:clamp(25px,3vw,40px);letter-spacing:.08em;color:var(--muted);opacity:.72}
+.art-empty-caption,.character-current-label{position:absolute;z-index:2;font-size:10px;line-height:1.4;font-weight:600}
+.art-empty-caption{bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;color:var(--muted);background:var(--surface);padding:3px 7px;border-radius:4px}
+.character-current-label{top:9px;right:9px;border-radius:4px;background:var(--accent);color:var(--surface);padding:4px 7px}
+:root[data-theme=dark] .character-current-label{color:#1e2927}
+.character-info{display:flex;flex-direction:column;gap:7px;padding:14px 12px 15px;min-width:0;flex:1;border-top:1px solid var(--line-soft)}
+.character-name{font-size:15px;line-height:1.45;font-weight:700;overflow-wrap:anywhere}
+.character-meta{display:flex;align-items:center;gap:7px 10px;flex-wrap:wrap;font-size:11px;line-height:1.45;color:var(--muted)}
+.character-meta span{white-space:nowrap}
+.library-empty{min-height:350px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:28px;background:var(--surface);border:1px dashed var(--line);border-radius:10px}
+.library-empty h3{font-size:17px;line-height:1.5;font-weight:650}
+.library-empty p{font-size:13px;color:var(--muted);line-height:1.7}
+.library-empty .button{margin-top:5px}
+.empty-portrait-icon{position:relative;width:52px;height:66px;border:1.5px solid var(--accent);border-radius:7px;display:grid;place-items:center;color:var(--accent);background:var(--accent-bg)}
+.empty-portrait-icon i{position:relative;display:block;width:28px;height:28px;border:1.5px solid currentColor;border-radius:14px 14px 5px 5px;margin-top:20px}
+.empty-portrait-icon i:before{content:"";position:absolute;top:-16px;left:50%;transform:translateX(-50%);width:12px;height:12px;border:1.5px solid currentColor;border-radius:50%}
+.visual-selection{gap:0;padding:12px 0 4px;border-radius:10px;box-shadow:none}
+.visual-selection .selection-field{padding:0 16px 4px;border-right:1px solid var(--line-soft)}
+.visual-selection .selection-field:last-child{border-right:0}
+.visual-selection .field-heading>span{font-size:12px;color:var(--accent-text)}
+.visual-selection .selection-tile{background:transparent;border:1px solid transparent;border-radius:7px;min-height:84px;padding:4px 5px 4px 0;gap:11px}
+.visual-selection .selection-tile:hover:not(:disabled){background:var(--accent-bg);border-color:var(--accent-bg)}
+.visual-selection .selection-tile.is-active{border-color:transparent!important;background:transparent!important}
+.visual-selection .selection-tile.is-active:hover{background:var(--accent-bg)!important}
+.visual-selection .current-thumb{border-radius:6px}
+.selection-copy strong{font-size:16px}
+.cover-thumb.has-image{background-color:var(--sub);background-image:none}
+.cover-thumb:not(.has-image){background-color:var(--accent-bg);color:var(--accent-text)}
+.scenario-thumb{background:var(--accent-bg)!important;color:var(--accent-text)!important}
+.selection-open{color:var(--muted);font-weight:550}
+.selection-open>span{color:var(--accent-text)}
+.visual-selection .field-footer{margin-left:0;min-height:32px}
+.asset-switch{border:0;background:transparent;padding:0;border-radius:0;gap:14px}
+.asset-tab{position:relative;border-radius:0;padding:10px 12px 11px;border-bottom:2px solid transparent;font-size:15px;gap:7px;font-weight:600}
+.asset-tab[aria-pressed=true]{box-shadow:none;background:none;border-bottom-color:var(--accent);color:var(--accent-text)}
+.asset-tab:hover:not([aria-pressed=true]){background:var(--accent-bg)}
+.tab-count{background:var(--sub);font-size:11px;border-radius:4px}
+.asset-tab[aria-pressed=true] .tab-count{background:var(--accent-bg)}
+.asset-header{border-bottom:1px solid var(--line);margin-bottom:10px}
+.asset-header #importTop{margin-bottom:6px}
+.gallery-toolbar{border-bottom:0;padding-bottom:4px}
+.gallery-heading .muted{font-size:13px}
+.drag-hint{padding:2px 0 9px;font-size:11px}
+.card{border-radius:9px;box-shadow:none}
+.card-image.checker{background-color:var(--sub);background-image:conic-gradient(from 90deg,#75847b0a 0 25%,transparent 0 50%,#75847b0a 0 75%,transparent 0);background-size:20px 20px}
+.card-copy{color:var(--accent-text);background:var(--accent-bg)}
+.card-copy:hover:not(:disabled){background:var(--accent-bg);border-color:var(--accent)}
+.card-used{border-radius:5px}
+.onboarding,.asset-empty,.empty-small{border-radius:10px;box-shadow:none}
+dialog{border-radius:11px;background:var(--surface);border-color:var(--line)}
+.library-card{box-shadow:none;border-radius:8px}
+.library-card[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent);background:var(--accent-bg)}
+.library-card .selected-marker{border-radius:4px;background:var(--accent)}
+.picker-grid[data-kind=character],.picker-grid[data-kind=outfit]{grid-template-columns:repeat(auto-fill,minmax(min(100%,145px),1fr));gap:13px}
+.picker-grid[data-kind=character] .picker-thumb,.picker-grid[data-kind=outfit] .picker-thumb{aspect-ratio:2/3;background:var(--sub)}
+.picker-grid[data-kind=character] .picker-thumb img,.picker-grid[data-kind=outfit] .picker-thumb img{padding:5px}
+.picker-grid[data-kind=character] .library-card-info,.picker-grid[data-kind=outfit] .library-card-info{min-height:71px}
+@media(min-width:621px) and (max-width:1050px){
+ .header-inner{gap:12px;padding:0 18px}
+ .brand h1{font-size:16px}
+ .main-nav{gap:5px}
+ .main-nav button{padding-inline:6px;font-size:12px}
+ #main{padding:25px 18px 45px}
+ .visual-selection .selection-field{padding-inline:10px}
+ .visual-selection .selection-tile{gap:6px;min-height:71px}
+ .selection-copy strong{font-size:14px}
+ .character-library-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:13px}
+}
+@media(max-width:620px){
+ .header-inner{padding:8px 12px 0;gap:7px;min-height:0}
+ .brand h1{font-size:15px;letter-spacing:0}
+ .brand-mark{width:24px;height:24px}
+ .brand-mark i{left:4px;top:4px}
+ .brand-mark i:nth-child(2){left:5px;top:7px}
+ .brand-mark i:nth-child(3){left:6px;top:10px}
+ .main-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0;align-items:stretch}
+ .main-nav button{padding:8px 2px;min-height:43px;font-size:12px}
+ .header-right{gap:5px}.header-right .button{min-height:35px;font-size:12px;padding:5px 8px}
+ #main{padding:17px 12px 36px}
+ .section-head{margin-bottom:14px;gap:7px}
+ .section-head h2{font-size:20px}
+ .characters-heading{gap:1px 7px}
+ .characters-heading .muted{font-size:11px}
+ .characters-head .button{font-size:11px;padding:7px 9px;white-space:nowrap;min-height:44px}
+ .character-library-tools{gap:7px;margin-bottom:12px}
+ .character-library-tools .search-box{flex:1 1 0;min-width:0}
+ .character-library-tools .search-box input{font-size:14px}
+ .character-library-tools select{width:92px;min-width:0;font-size:14px;min-height:44px;padding-inline:7px}
+ .character-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .character-library-card{border-radius:8px}
+ .character-art img{padding:5px}
+ .character-info{padding:10px 9px;gap:5px}
+ .character-name{font-size:14px}
+ .character-meta{font-size:10px;gap:4px 7px}
+ .character-current-label{top:5px;right:5px}
+ .library-empty{min-height:290px;padding:20px 13px}
+ .library-empty h3{font-size:15px}
+ .visual-selection{padding:0 11px}
+ .visual-selection .selection-field{padding:8px 0;border-right:0;border-bottom:1px solid var(--line-soft)}
+ .visual-selection .selection-field:last-child{border-bottom:0}
+ .visual-selection .selection-tile{gap:9px;min-height:60px;padding:0}
+ .visual-selection .current-thumb{width:52px;height:52px}
+ .selection-copy strong{font-size:15px}
+ .visual-selection .field-heading>span{font-size:12px}
+ .visual-selection .field-footer{gap:13px}
+ .asset-switch{gap:0}
+ .asset-tab{font-size:14px;padding-inline:8px}
+ .asset-header{gap:8px}
+ .asset-header #importTop{margin-bottom:9px}
+ .picker-grid[data-kind=character],.picker-grid[data-kind=outfit]{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(min-width:480px) and (max-width:620px){
+ .character-library-grid,.picker-grid[data-kind=character],.picker-grid[data-kind=outfit]{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:350px){.brand-mark{display:none}.brand h1{font-size:14px}.section-head h2{font-size:18px}.character-meta{gap:5px}}
+@media(prefers-reduced-motion:reduce){.character-library-card{transition:none}}
+@media(min-width:621px) and (max-width:760px){
+ .header-inner{flex-wrap:wrap;padding:9px 18px 0;gap:5px 12px}
+ .brand{flex:1}
+ .main-nav{order:3;flex:1 0 100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0}
+ .main-nav button{min-height:43px;padding-block:8px}
+}
+
+/* Refined, low-chrome gallery. Motion is short and reserved for real navigation. */
+:root{
+ --page:#f6f5f2;--surface:#fffefa;--sub:#efeee9;--line:#deded6;--line-soft:#e9e7e1;
+ --ink:#323d3d;--muted:#667270;--accent:#397984;--accent-hover:#306974;--accent-bg:#e3eeed;--accent-text:#326770;
+ --shadow:none;--ease:cubic-bezier(.2,.75,.25,1);
+}
+:root[data-theme=dark]{
+ --page:#202726;--surface:#2a3331;--sub:#303b39;--line:#43514d;--line-soft:#394540;
+ --ink:#e8eeeb;--muted:#b3c0bb;--accent:#8cb8bb;--accent-hover:#a1c8ca;--accent-bg:#354b4a;--accent-text:#b3d5d5
+}
+.app-header{box-shadow:none;border-bottom:1px solid var(--line);background:var(--page)}
+.header-inner{max-width:1392px;min-height:74px;gap:25px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:0 28px}
+.brand h1{font-size:18px;font-weight:720;letter-spacing:.035em}
+.brand{gap:9px}
+.brand-mark{width:25px;height:25px;border-radius:6px}
+.brand-mark i{width:11px;height:8px;left:5px;top:4px}
+.brand-mark i:nth-child(2){left:6px;top:7px}
+.brand-mark i:nth-child(3){left:7px;top:10px}
+.header-right{justify-content:flex-end;min-width:0;gap:10px}
+.header-right .button{border-radius:8px;padding:7px 10px}
+.main-nav{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ width:350px;max-width:100%;padding:4px;gap:0;align-self:center;align-items:stretch;
+ margin:0;background:var(--sub);border:1px solid var(--line-soft);border-radius:10px
+}
+.main-nav:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:4px;bottom:4px;left:4px;
+ width:calc((100% - 8px)/3);background:var(--surface);border-radius:7px;box-shadow:0 1px 4px #2a41441f;
+ transform:translateX(0);transition:transform .24s var(--ease);
+}
+.main-nav[data-page=palette]:before{transform:translateX(100%)}
+.main-nav[data-page=history]:before{transform:translateX(200%)}
+.main-nav button{
+ min-height:39px;padding:7px 7px;border:none;border-radius:7px;font-size:13px;white-space:nowrap;
+ font-weight:600;background:transparent;color:var(--muted);transition:color .16s,background-color .16s;
+}
+.main-nav button[aria-current=page]{border:0;background:transparent;color:var(--accent-text);font-weight:750}
+.main-nav button:hover:not([aria-current=page]){background:var(--accent-bg);color:var(--accent-text)}
+#main{max-width:1392px;padding:38px 28px 60px}
+.section-head h2,.characters-heading h2{font-size:26px;line-height:1.4;letter-spacing:.012em;font-weight:700}
+.section-head{margin-bottom:18px}
+.collection-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(225px,380px) auto;align-items:center;gap:12px 16px;margin-bottom:24px}
+.collection-toolbar .characters-heading{gap:4px 12px;min-width:0}
+.characters-heading .muted{font-size:12px;font-variant-numeric:tabular-nums}
+.collection-toolbar .character-library-tools{min-width:0;display:flex;margin:0;gap:7px;justify-content:flex-end}
+.collection-toolbar .character-library-tools .search-box{min-width:0;flex:1}
+.collection-toolbar #characterLibrarySort{min-width:91px}
+.collection-toolbar:not(:has(#characterLibraryTools:not([hidden]))){grid-template-columns:1fr}
+.collection-toolbar #characterLibraryAdd{min-height:42px}
+.button,.text-button,.selection-tile,.card-used,.search-box,input:not([type=checkbox]),select{
+ transition:background-color .16s,border-color .16s,color .16s,box-shadow .16s,transform .16s var(--ease)
+}
+.button{border-radius:8px;min-height:42px}
+.button.primary{box-shadow:none}
+.button:active:not(:disabled),.card-used:active:not(:disabled),.text-button:active:not(:disabled){transform:scale(.98)}
+.text-button{border-radius:5px}
+.text-button:hover:not(:disabled){background:var(--accent-bg);text-decoration:none}
+.search-box,input:not([type=checkbox]),select{border-radius:8px;background:var(--surface);border-color:var(--line-soft)}
+.search-box:focus-within{outline:0;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-bg)}
+.search-box input:focus-visible{box-shadow:none}
+.character-library-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,186px),1fr));gap:25px 18px;align-items:start}
+.character-library-card{
+ border:0;box-shadow:none;background:none;overflow:visible;border-radius:12px;padding:0;
+ transition:transform .2s var(--ease);position:relative;
+}
+.character-art-wrap{
+ border:1px solid var(--line-soft);border-radius:12px;background:var(--sub);aspect-ratio:2/3;
+ transition:border-color .2s,box-shadow .2s var(--ease);
+}
+.cover-thumb.character-art,.cover-thumb.character-art.has-image{
+ background:linear-gradient(155deg,var(--surface),var(--sub) 88%);border-radius:11px;
+}
+.character-art img{padding:10px;transition:transform .28s var(--ease)}
+.character-library-card.current-character .character-art-wrap{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.character-current-label{border-radius:20px;top:9px;right:9px;font-size:10px;padding:4px 8px}
+.character-info{border:none;padding:12px 2px 0;gap:5px;flex:0}
+.character-name{font-size:15px;line-height:1.45;font-weight:700;word-break:break-word;min-width:0}
+.character-meta{gap:5px;font-size:11px}
+.character-meta span+span:before{content:"·";display:inline-block;margin-right:5px;color:var(--muted)}
+.character-library-card:focus-visible{outline:2px solid var(--accent);outline-offset:5px}
+.character-library-card:active{transform:scale(.985)}
+.library-empty{background:none;min-height:310px;border:1px dashed var(--line);border-radius:13px}
+.asset-empty,.onboarding{border:1px dashed var(--line);background:none;border-radius:13px}
+.empty-small{background:none}
+.visual-selection{background:none;border:1px solid var(--line);border-radius:12px;padding:10px 0 4px;gap:0}
+.visual-selection .selection-field{padding:0 14px 5px;border-right:1px solid var(--line-soft)}
+.visual-selection .selection-field:last-child{border-right:0}
+.visual-selection .field-heading{margin-bottom:1px}
+.visual-selection .field-heading>span{font-size:11px;letter-spacing:.025em}
+.visual-selection .selection-tile{min-height:74px;gap:10px;border-radius:8px}
+.visual-selection .current-thumb{width:56px;height:56px;border-radius:8px}
+.visual-selection .selection-copy strong{font-weight:700;font-size:15px}
+.visual-selection .selection-meta{font-size:11px}
+.visual-selection .field-footer{min-height:29px;padding-top:0;gap:9px}
+.visual-selection .field-footer:not(:has(> :not([hidden]))){min-height:29px}
+.selection-open{gap:3px}
+.selection-open span{transition:transform .2s var(--ease)}
+.selection-tile:hover:not(:disabled) .selection-open span{transform:translateX(2px)}
+#gallerySection{margin-top:26px}
+.asset-toolbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px 16px}
+.asset-switch{
+ position:relative;isolation:isolate;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:0;background:var(--sub);padding:4px;border:1px solid var(--line-soft);border-radius:10px;min-width:260px;
+}
+.asset-switch:before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;top:4px;bottom:4px;left:4px;
+ width:calc((100% - 8px)/2);background:var(--surface);border-radius:7px;box-shadow:0 1px 4px #2a41441a;
+ transform:translateX(0);transition:transform .24s var(--ease);
+}
+.asset-switch[data-kind=expression]:before{transform:translateX(100%)}
+.asset-tab{border:0;min-height:40px;padding:6px 11px;border-radius:7px;gap:7px;font-size:13px;font-weight:650;transition:color .17s,background-color .17s}
+.asset-tab[aria-pressed=true]{background:none;border:0;box-shadow:none;color:var(--accent-text)}
+.asset-tab[aria-pressed=true] .tab-count{background:var(--accent-bg)}
+.asset-tab:hover:not([aria-pressed=true]){background:var(--accent-bg)}
+.asset-toolbar .search-controls{justify-content:flex-end;width:100%;min-width:0;gap:7px}
+.asset-toolbar .search-box{min-width:100px;max-width:285px;flex:1}
+.asset-toolbar .search-controls>select{max-width:130px}
+.asset-toolbar #importTop{min-height:43px;white-space:nowrap}
+.gallery-status{display:flex;justify-content:space-between;align-items:center;gap:7px;min-height:33px;padding:7px 1px 10px}
+.gallery-status #resultCount{white-space:nowrap;font-variant-numeric:tabular-nums}
+.gallery-status .drag-hint{justify-content:flex-end;padding:0;gap:8px}
+.gallery-status .drag-hint .text-button{min-height:24px}
+.gallery{gap:20px 13px}
+.card{border:0;box-shadow:none;border-radius:10px;background:transparent;overflow:visible}
+.card-image{border:1px solid var(--line-soft);border-radius:10px;overflow:hidden;background:var(--sub);transition:border-color .18s,box-shadow .18s var(--ease)}
+.card-image.checker{background-image:none;background:linear-gradient(150deg,var(--surface) 0%,var(--sub) 100%)}
+.card-image img{transition:filter .2s;object-fit:contain}
+.card-body{padding:9px 0 5px;gap:7px}
+.card-name{font-size:13px;font-weight:650}
+.card-actions{gap:4px}
+.card-actions .button{min-height:37px;border-radius:7px;font-size:12px}
+.card-actions .quiet{border-color:transparent;background:none;color:var(--muted)}
+.card-actions .quiet:hover{background:var(--sub);border-color:var(--line)}
+.card-copy{background:var(--accent-bg);border:1px solid transparent}
+.card-copy:hover:not(:disabled){border-color:var(--accent)}
+.card.copied{box-shadow:none;border:none}
+.card.copied .card-image{border-color:var(--success)}
+.card.copied .card-copy{background:var(--success-bg);color:var(--success);border-color:var(--success);animation:copyConfirm .26s var(--ease)}
+.card-used{background:none;min-height:32px;border:1px solid var(--line-soft);border-radius:7px}
+.card-used[aria-pressed=true]{background:var(--success-bg);color:var(--success)}
+.library-card{border-radius:10px;transition:transform .18s var(--ease),border-color .18s,box-shadow .18s}
+.library-card .picker-thumb img{transition:transform .25s var(--ease)}
+.library-card:hover:not(:disabled){box-shadow:none}
+.library-card[aria-pressed=true]{box-shadow:0 0 0 1px var(--accent)}
+dialog{border-radius:14px}
+dialog[open]{animation:dialogAppear .2s var(--ease)}
+dialog::backdrop{background:#182c2c38}
+dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
+.toast{background:var(--ink);color:var(--surface);border-radius:10px;animation:toastAppear .2s var(--ease)}
+:root[data-theme=dark] .toast{background:#e8eeeb;color:#26302e}
+@media(hover:hover) and (pointer:fine){
+ .character-library-card:hover{border:0;transform:translateY(-3px)}
+ .character-library-card:hover .character-art-wrap{border-color:var(--accent);box-shadow:0 6px 18px #334d4b14}
+ .character-library-card:hover .character-art img{transform:scale(1.025)}
+ .library-card:hover:not(:disabled){transform:translateY(-2px);border-color:var(--accent)}
+ .library-card:hover .picker-thumb img{transform:scale(1.025)}
+ .card:hover .card-image{border-color:var(--accent)}
+}
+@keyframes copyConfirm{0%{transform:scale(.97)}65%{transform:scale(1.025)}100%{transform:scale(1)}}
+@keyframes dialogAppear{from{opacity:.62;transform:translateY(7px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes backdropAppear{from{opacity:0}to{opacity:1}}
+@keyframes toastAppear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:621px) and (max-width:1050px){
+ .header-inner{padding:0 18px;gap:10px;grid-template-columns:auto minmax(0,1fr) auto}
+ .main-nav{width:100%;max-width:350px;justify-self:center}
+ .brand h1{font-size:15px}
+ #main{padding:28px 18px 42px}
+ .collection-toolbar{grid-template-columns:minmax(0,1fr) minmax(150px,280px) auto;gap:12px}
+ .characters-heading h2{font-size:22px}
+ .character-library-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:18px 13px}
+ .visual-selection .selection-field{padding-inline:9px}
+ .visual-selection .current-thumb{width:45px;height:45px}
+ .visual-selection .selection-tile{gap:6px;min-height:65px}
+ .visual-selection .selection-copy strong{font-size:13px}
+ .asset-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:9px}
+ .asset-switch{width:260px;max-width:100%}
+ .asset-toolbar .search-controls{grid-column:1/-1;grid-row:2;justify-content:flex-end}
+ .asset-toolbar #importTop{grid-column:2;grid-row:1}
+}
+@media(max-width:760px){
+ .header-inner{display:grid;grid-template-columns:minmax(0,1fr) auto;min-height:0;gap:7px 9px;padding:10px 12px 8px}
+ .brand{grid-column:1;grid-row:1}
+ .header-right{grid-column:2;grid-row:1}
+ .main-nav{grid-column:1/-1;grid-row:2;width:100%;max-width:none;align-self:center;margin:0;order:unset}
+ .main-nav button{min-height:40px;padding:7px 3px;font-size:12px}
+ .collection-toolbar{grid-template-columns:minmax(0,1fr) auto;gap:11px 8px;margin-bottom:17px}
+ .collection-toolbar .characters-heading{grid-column:1;grid-row:1}
+ .collection-toolbar #characterLibraryAdd{grid-column:2;grid-row:1}
+ .collection-toolbar .character-library-tools{grid-column:1/-1;grid-row:2;justify-content:stretch}
+ .collection-toolbar .character-library-tools .search-box{max-width:none}
+}
+@media(max-width:620px){
+ #main{padding:19px 12px 34px}
+ .brand h1{font-size:15px;letter-spacing:.01em}
+ .header-right{gap:3px}
+ .header-right .button{padding:6px 7px;font-size:12px;min-height:35px}
+ .brand-mark{width:24px;height:24px}
+ .section-head h2,.characters-heading h2{font-size:21px}
+ .collection-toolbar #characterLibraryAdd{font-size:11px;min-height:44px;padding-inline:10px}
+ .collection-toolbar .character-library-tools select{min-height:44px}
+ .character-library-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:19px 10px}
+ .character-art-wrap{border-radius:9px}
+ .cover-thumb.character-art,.cover-thumb.character-art.has-image{border-radius:8px}
+ .character-art img{padding:5px}
+ .character-info{padding:8px 1px 0;gap:4px}
+ .character-name{font-size:14px}
+ .character-meta{font-size:10px;gap:4px}
+ .character-meta span+span:before{margin-right:4px}
+ .character-current-label{top:5px;right:5px;font-size:9px}
+ .visual-selection{padding:0 10px}
+ .visual-selection .selection-field{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 6px;padding:8px 0;border:0;border-bottom:1px solid var(--line-soft);
+ }
+ .visual-selection .selection-field:last-child{border:0}
+ .visual-selection .field-heading{grid-column:1/-1;grid-row:1}
+ .visual-selection .selection-tile{grid-column:1;grid-row:2;min-height:58px;padding:0;gap:8px}
+ .visual-selection .current-thumb{width:46px;height:46px;border-radius:6px}
+ .visual-selection .selection-copy strong{font-size:14px}
+ .selection-open{font-size:0;gap:0;padding:2px}
+ .selection-open span{font-size:20px}
+ .visual-selection .field-footer{
+  grid-row:2;grid-column:2;align-self:center;justify-content:center;align-items:flex-end;flex-direction:column;
+  gap:1px;padding:0 2px 0 0;min-width:0;max-width:88px;
+ }
+ .visual-selection .field-footer:has(> :not([hidden])){min-height:0}
+ .visual-selection .field-footer:not(:has(> :not([hidden]))){display:none}
+ .visual-selection .field-footer .text-button{min-height:34px;padding:4px 2px;font-size:11px}
+ .visual-selection .scenario-field .check-label{white-space:normal;font-size:10px;line-height:1.3;min-height:34px}
+ .visual-selection .scenario-field .check-label input{height:16px;width:16px}
+ #gallerySection{margin-top:20px}
+ .asset-toolbar{grid-template-columns:1fr;gap:8px}
+ .asset-switch{width:100%;min-width:0;grid-column:1/-1;grid-row:1}
+ .asset-tab{min-height:43px;padding:6px 8px}
+ .asset-toolbar .search-controls{grid-row:2;grid-column:1/-1;justify-content:stretch;gap:5px}
+ .asset-toolbar .search-box{min-width:75px;max-width:none}
+ .asset-toolbar .search-controls>select{max-width:100px}
+ .asset-toolbar #importTop{grid-column:1/-1;grid-row:3;width:100%;min-height:44px}
+ .gallery-status{gap:4px;padding-block:5px 8px}
+ .gallery-status .drag-hint{gap:4px;font-size:10px}
+ .gallery-status #resultCount{font-size:11px}
+ .gallery{gap:14px 8px}
+ .card-body{padding:7px 0 5px;gap:5px}
+ .card-actions .button{min-height:42px;font-size:11px;padding:5px}
+ .card-used{min-height:40px}
+ .card-image{border-radius:8px}
+ .library-empty{min-height:245px}
+ .onboarding{min-height:250px}
+}
+@media(min-width:480px) and (max-width:620px){.character-library-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:350px){
+ .brand-mark{display:none}.brand h1{font-size:14px}
+ .characters-heading h2,.section-head h2{font-size:18px}
+ .character-meta{gap:3px;font-size:10px}
+ .character-meta span+span:before{margin-right:3px}
+ .gallery-status .desktop-transfer{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .character-library-card:hover,.library-card:hover,.character-art img,.library-card .picker-thumb img{transform:none!important}
+}
+
+/* Dark mode: neutral graphite surfaces with subdued blue-gray accents.
+   Leave every light-mode color unchanged. */
+:root[data-theme=dark]{
+ color-scheme:dark;
+ --page:#202124;
+ --surface:#292b30;
+ --sub:#303238;
+ --ink:#e8e9ed;
+ --muted:#afb5bf;
+ --line:#454951;
+ --line-soft:#383c43;
+ --accent:#a2b3cd;
+ --accent-hover:#b6c5da;
+ --accent-bg:#394353;
+ --accent-text:#c5d1e4;
+ --success:#b2c5c8;
+ --success-bg:#363f45;
+ --danger:#f2b1b7;
+ --danger-bg:#50383e;
+ --shadow:none;
+ --dialog-shadow:0 18px 60px #0008;
+}
+:root[data-theme=dark] .button.primary,
+:root[data-theme=dark] .character-current-label,
+:root[data-theme=dark] .library-card .selected-marker,
+:root[data-theme=dark] .steps li.current span{color:#22262d}
+:root[data-theme=dark] .cover-thumb[data-tone="1"]:not(.has-image){background-color:#35414f;color:#c3d0e1}
+:root[data-theme=dark] .cover-thumb[data-tone="2"]:not(.has-image){background-color:#433c46;color:#d9cbdc}
+:root[data-theme=dark] .cover-thumb[data-tone="3"]:not(.has-image){background-color:#3d4248;color:#d0d5df}
+:root[data-theme=dark] .cover-thumb[data-tone="4"]:not(.has-image){background-color:#423e4b;color:#d7cfe4}
+:root[data-theme=dark] .cover-thumb[data-tone="5"]:not(.has-image){background-color:#45413d;color:#ded4c9}
+:root[data-theme=dark] .toast{background:#e8e9ed;color:#282c33}
+:root[data-theme=dark] dialog::backdrop{background:#0007}
+:root[data-theme=dark] .main-nav::before,
+:root[data-theme=dark] .asset-switch::before{box-shadow:0 1px 4px #0004}
+@media(hover:hover) and (pointer:fine){
+ :root[data-theme=dark] .character-library-card:hover .character-art-wrap{box-shadow:0 6px 18px #0004}
+}
+
+/* Expression-only folders: a compact, scrollable row with unobtrusive management. */
+.folder-panel{margin-top:13px;border-bottom:1px solid var(--line-soft);padding:0 0 10px;min-width:0}
+.folder-bar{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
+.folder-list{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px 2px 6px}
+.folder-chip{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:230px;min-height:34px;padding:5px 10px;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.3;transition:background-color .16s,border-color .16s,color .16s;white-space:nowrap}
+.folder-chip:hover:not(:disabled){background:var(--sub);color:var(--ink)}
+.folder-chip[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-weight:700}
+.folder-chip-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.folder-chip-count{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+.folder-chip[aria-pressed=true] .folder-chip-count{color:var(--accent-text)}
+.folder-symbol{display:block;position:relative;width:14px;height:10px;border:1.5px solid currentColor;border-radius:2px;flex:none;margin-top:2px}
+.folder-symbol:before{content:"";position:absolute;left:-1.5px;top:-4px;width:6px;height:4px;border:1.5px solid currentColor;border-bottom:0;border-radius:2px 2px 0 0;background:var(--page)}
+.folder-chip[aria-pressed=true] .folder-symbol:before{background:var(--accent-bg)}
+.folder-actions{display:flex;align-items:center;gap:5px;flex:none}
+.folder-actions .button{min-height:34px;padding:5px 9px;font-size:12px;border-color:var(--line-soft);background:transparent}
+.folder-actions .button:hover:not(:disabled){background:var(--sub);border-color:var(--accent)}
+.folder-actions .button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+.folder-actions .text-button{min-height:34px;padding:5px 8px}
+.folder-move-panel{margin-top:7px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 11px;border-radius:9px;background:var(--surface);border:1px solid var(--line);font-size:12px}
+.move-count{white-space:nowrap;font-weight:700;color:var(--accent-text);font-variant-numeric:tabular-nums}
+.move-selection-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.move-destination{display:flex;align-items:center;gap:6px;min-width:0;margin-left:auto;flex:0 1 340px}
+.move-destination select{min-width:95px;flex:1;width:100%;font-size:12px;min-height:36px}
+.move-destination .button{min-height:36px;padding-inline:10px;font-size:12px}
+.card-folder-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:1.35;color:var(--muted);font-weight:550;max-width:100%;width:max-content;background:var(--sub);border-radius:4px;padding:3px 5px}
+.organize-check{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;border:1px solid var(--line);border-radius:7px;font-size:12px;color:var(--muted);cursor:pointer}
+.organize-check input{margin:0}
+.card-image.selectable-image,.card-image.selectable-image img{cursor:pointer}
+.card.is-picked .card-image{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.card.is-picked .organize-check{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+@media(max-width:760px){
+ .folder-bar{flex-wrap:wrap;gap:4px}
+ .folder-list{flex:1 1 100%;padding:3px 2px 5px}
+ .folder-actions{margin-left:auto}
+ .folder-move-panel{gap:6px 9px}
+ .move-destination{flex:1 1 100%;margin:0}
+}
+@media(max-width:620px){
+ .folder-panel{margin-top:10px;padding-bottom:5px}
+ .folder-chip{min-height:42px;max-width:180px;padding:7px 9px}
+ .folder-actions .button,.folder-actions .text-button{min-height:40px}
+ .folder-move-panel{padding:8px 7px;gap:5px}
+ .move-destination .button,.move-destination select,.organize-check{min-height:42px}
+ .move-destination select{font-size:14px}
+ .move-selection-actions .text-button{min-height:36px}
+}
+
+/* File or directory import, kept alongside the existing registration action. */
+.import-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0}
+.import-actions .button,.empty-import-actions .button{white-space:nowrap;min-height:43px}
+.import-actions #importDirectoryTop{padding-inline:10px;gap:6px}
+.empty-import-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
+#importDirectoryTop .folder-symbol,#emptyDirectoryAdd .folder-symbol{margin-right:1px}
+.directory-settings{display:grid;gap:5px;padding:11px 12px;margin:10px 0;background:var(--sub);border:1px solid var(--line-soft);border-radius:8px}
+.directory-settings .check-label{font-size:13px;min-height:30px}
+.directory-settings .subtle{font-size:11px}
+.import-category{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;font-size:11px;color:var(--accent-text);font-weight:600;line-height:1.35}
+@media(min-width:621px) and (max-width:1050px){
+ .asset-toolbar .import-actions{grid-column:2;grid-row:1}
+}
+@media(max-width:620px){
+ .asset-toolbar .import-actions{grid-column:1/-1;grid-row:3;width:100%;gap:6px}
+ .import-actions .button{flex:1;min-width:0;padding:7px 8px;font-size:12px;min-height:44px}
+ .asset-toolbar .import-actions #importTop{width:auto;margin:0}
+ .empty-import-actions{gap:7px}
+ .empty-import-actions .button{font-size:12px;min-height:44px;padding:8px 10px}
+ .directory-settings .check-label{min-height:39px}
+}
+@media(max-width:350px){.import-actions .button,.empty-import-actions .button{font-size:11px;padding-inline:6px}}
+
+/* Shared selection toolbar and independent per-page counts. */
+.gallery-status-left,.gallery-status-right{display:flex;align-items:center;gap:9px;min-width:0}
+.gallery-status-left{flex:0 1 auto}
+.gallery-status-right{justify-content:flex-end;flex:1 1 auto;gap:10px}
+.page-size-label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}
+.page-size-select{
+ width:auto!important;flex:none;min-width:72px;font-size:12px;min-height:32px;padding:5px 7px;
+}
+.gallery-status #folderOrganize{white-space:nowrap;min-height:34px;padding:5px 13px;font-size:12px;border-color:var(--line)}
+.gallery-status #folderOrganize[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+#folderMovePanel{margin-top:0;margin-bottom:12px}
+#folderMovePanel .move-selection-actions{flex:1 1 auto;gap:5px}
+#folderMovePanel .move-destination{flex:0 1 235px;min-width:130px;margin-left:0}
+.selection-end-actions{display:flex;align-items:center;gap:7px;flex:none;margin-left:auto}
+.selection-end-actions .button{min-height:36px;padding-inline:12px;font-size:12px}
+#bulkDelete{border-color:transparent;font-weight:700}
+#bulkDelete:hover:not(:disabled){background:var(--danger-bg);border-color:var(--danger)}
+.collection-toolbar .character-library-tools{gap:7px}
+.collection-toolbar .character-library-tools .search-box{min-width:90px}
+.collection-toolbar #characterLibraryPageSize{min-height:41px}
+.picker-toolbar #libraryPickerPageSize{min-height:41px}
+@media(min-width:1051px){
+ .collection-toolbar{grid-template-columns:minmax(0,1fr) minmax(340px,460px) auto}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .collection-toolbar{grid-template-columns:minmax(0,1fr) auto}
+ .collection-toolbar .characters-heading{grid-column:1;grid-row:1}
+ .collection-toolbar #characterLibraryAdd{grid-column:2;grid-row:1}
+ .collection-toolbar .character-library-tools{grid-column:1/-1;grid-row:2;justify-content:flex-start}
+ .collection-toolbar .character-library-tools .search-box{flex:0 1 350px;max-width:350px}
+}
+@media(max-width:760px){
+ .gallery-status-left,.gallery-status-right{gap:5px}
+ #folderMovePanel .move-destination{flex:1 1 180px}
+ .selection-end-actions{margin-left:auto}
+}
+@media(max-width:620px){
+ .gallery-status{flex-wrap:wrap;gap:4px 8px;min-height:45px}
+ .gallery-status-left{gap:6px}
+ .gallery-status-right{gap:5px;flex:1}
+ .gallery-status .drag-hint .desktop-transfer,.gallery-status .drag-hint .mobile-transfer{display:none}
+ .gallery-status .drag-hint .text-button,#folderOrganize,.gallery-status .page-size-select{min-height:40px}
+ .page-size-label{font-size:10px}
+ .page-size-select{min-width:64px;font-size:12px;padding:5px 4px}
+ .collection-toolbar .character-library-tools{flex-wrap:wrap}
+ .collection-toolbar .character-library-tools .search-box{flex:1 1 100%;max-width:none}
+ .collection-toolbar .character-library-tools select{flex:1 1 0;min-height:44px}
+ .picker-toolbar .search-box{flex:1 1 100%;max-width:none}
+ .picker-toolbar select,.picker-toolbar #libraryPickerPageSize{min-height:44px}
+ .folder-move-panel{padding:8px 7px}
+ #folderMovePanel .move-selection-actions{flex:1 1 100%;justify-content:flex-start}
+ #folderMovePanel .move-destination{flex:1 1 130px}
+ #folderMovePanel .move-destination select{min-height:42px}
+ .selection-end-actions .button{min-height:42px;padding-inline:9px}
+}
+</style>
+</head>
+<body>
+<header class="app-header">
+  <div class="header-inner">
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>表情差分パレット</h1></div>
+    <nav id="mainNav" class="main-nav" data-page="characters" aria-label="画面切替">
+      <button id="navCharacters" type="button" aria-current="page">キャラクター</button>
+      <button id="navPalette" type="button">パレット</button>
+      <button id="navHistory" type="button">使用履歴</button>
+    </nav>
+    <div class="header-right"><span id="saveState" class="save-state" role="status">読み込み中</span><button id="settingsOpen" class="button quiet" type="button">設定</button></div>
+  </div>
+</header>
+<main id="main">
+  <div id="storageWarning" class="warning" role="alert" hidden></div>
+  <section id="charactersPage" aria-labelledby="charactersHeading">
+    <div class="collection-toolbar">
+      <div class="characters-heading"><h2 id="charactersHeading">キャラクター一覧</h2><span id="characterLibraryCount" class="muted" role="status"></span></div>
+      <div id="characterLibraryTools" class="character-library-tools" hidden>
+      <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="characterLibrarySearch" type="search" placeholder="キャラクター名で検索" aria-label="キャラクター名で検索" autocomplete="off"></label>
+      <select id="characterLibrarySort" aria-label="並び順"><option value="registration">登録順</option><option value="name">名前順</option></select>
+      <select id="characterLibraryPageSize" class="page-size-select" aria-label="キャラクター一覧の1ページの表示件数" title="1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36" selected>36 件</option><option value="60">60 件</option></select>
+      </div>
+      <button id="characterLibraryAdd" class="button primary" type="button">＋ キャラクター登録</button>
+    </div>
+    <div id="characterLibraryGrid" class="character-library-grid" aria-label="キャラクターの立ち絵一覧"></div>
+    <div id="characterLibraryEmpty" class="library-empty" hidden><div class="empty-portrait-icon" aria-hidden="true"><i></i></div><h3>キャラクターがまだ登録されていません</h3><p>キャラクターを登録して、衣装や立ち絵を追加しましょう。</p><button id="characterEmptyAdd" type="button" class="button primary">＋ キャラクター登録</button></div>
+    <div id="characterLibraryNoMatches" class="empty-small" hidden>一致するキャラクターがありません。<button id="characterLibraryClear" class="text-button" type="button">検索を解除</button></div>
+    <div id="characterLibraryPages" class="pagination" hidden><button id="characterLibraryPrev" class="button quiet" type="button">前へ</button><span id="characterLibraryPageLabel"></span><button id="characterLibraryNext" class="button quiet" type="button">次へ</button></div>
+  </section>
+  <section id="palettePage" aria-labelledby="paletteHeading" hidden>
+    <div class="section-head">
+      <div><h2 id="paletteHeading" tabindex="-1">パレット</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div>
+    </div>
+    <section class="selection-panel visual-selection" aria-label="キャラクター・衣装・シナリオの選択">
+      <div class="selection-field">
+        <div class="field-heading"><span id="characterFieldLabel">キャラクター <span id="characterTotal" class="selection-total"></span></span><button id="addCharacter" class="text-button" type="button">＋ 登録</button></div>
+        <button id="characterPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="characterFieldLabel selectedCharacterName">
+          <span id="selectedCharacterThumb" class="current-thumb cover-thumb"></span>
+          <span class="selection-copy"><strong id="selectedCharacterName">未登録</strong><span id="selectedCharacterMeta" class="selection-meta"></span></span>
+          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+        </button>
+        <div class="field-footer"><button id="editCharacter" type="button" class="text-button" hidden>編集</button><a id="characterLink" class="text-button external-link" target="_blank" rel="noopener noreferrer" hidden>いあきゃら ↗</a></div>
+      </div>
+      <div class="selection-field">
+        <div class="field-heading"><span id="outfitFieldLabel">衣装 <span id="outfitTotal" class="selection-total"></span></span><button id="addOutfit" class="text-button" type="button">＋ 登録</button></div>
+        <button id="outfitPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="outfitFieldLabel selectedOutfitName">
+          <span id="selectedOutfitThumb" class="current-thumb cover-thumb"></span>
+          <span class="selection-copy"><strong id="selectedOutfitName">未登録</strong><span id="selectedOutfitMeta" class="selection-meta"></span></span>
+          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+        </button>
+        <div class="field-footer"><button id="editOutfit" type="button" class="text-button" hidden>編集</button></div>
+      </div>
+      <div class="selection-field scenario-field">
+        <div class="field-heading"><span id="scenarioFieldLabel">シナリオ <span id="scenarioTotal" class="selection-total"></span></span><button id="addScenario" class="text-button" type="button">＋ 登録</button></div>
+        <button id="scenarioPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="scenarioFieldLabel selectedScenarioName">
+          <span id="selectedScenarioThumb" class="current-thumb scenario-thumb" aria-hidden="true"><i class="scenario-symbol"></i></span>
+          <span class="selection-copy"><strong id="selectedScenarioName">記録しない</strong><span id="selectedScenarioMeta" class="selection-meta"></span></span>
+          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+        </button>
+        <div class="field-footer"><button id="editScenario" type="button" class="text-button" hidden>編集</button><label id="autoRecordLabel" class="check-label" hidden><input id="autoRecord" type="checkbox" checked> コピー時に記録</label></div>
+      </div>
+    </section>
+    <div id="onboarding" class="onboarding" hidden>
+      <ol class="steps" aria-label="登録の流れ">
+        <li id="stepCharacter"><span>1</span>キャラクター</li><li id="stepOutfit"><span>2</span>衣装</li><li id="stepExpression"><span>3</span>画像</li>
+      </ol>
+      <h3 id="onboardTitle"></h3><p id="onboardText"></p>
+      <button id="onboardAction" class="button primary" type="button"></button>
+      <div id="dropFirst" class="drop-area" hidden>または、ここに画像をドロップ</div>
+    </div>
+    <section id="gallerySection" hidden>
+      <div class="asset-toolbar"><div id="assetSwitch" class="asset-switch" data-kind="expression" role="group" aria-label="画像の種類">
+        <button id="tabPortrait" class="asset-tab" type="button" aria-pressed="false"><span class="kind-icon portrait-icon" aria-hidden="true"></span><span>立ち絵</span><span id="portraitCount" class="tab-count">0</span></button>
+        <button id="tabExpression" class="asset-tab" type="button" aria-pressed="true"><span class="kind-icon expression-icon" aria-hidden="true"></span><span>表情差分</span><span id="expressionCount" class="tab-count">0</span></button>
+      </div>
+        <div class="search-controls">
+          <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="画像名を検索" aria-label="画像名を検索" autocomplete="off"></label>
+          <select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select>
+          <label class="size-control"><span>表示</span><select id="density" aria-label="画像サイズ"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label>
+        </div>
+        <div id="importActions" class="import-actions" hidden><button id="importTop" type="button" class="button primary" hidden>＋ 差分を登録</button><button id="importDirectoryTop" type="button" class="button quiet" hidden><span class="folder-symbol" aria-hidden="true"></span> フォルダ読込</button></div>
+      </div>
+      <section id="folderPanel" class="folder-panel" aria-label="表情差分フォルダ" hidden>
+        <div class="folder-bar">
+          <div id="folderList" class="folder-list" role="group" aria-label="フォルダを選択"></div>
+          <div class="folder-actions"><button id="folderAdd" class="button quiet" type="button">＋ フォルダ</button><button id="folderEdit" class="text-button" type="button" aria-label="選択中のフォルダを編集" hidden>編集</button></div>
+        </div>
+      </section>
+      <div class="gallery-status">
+        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
+        <div class="gallery-status-right"><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグしてココフォリアに転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
+      </div>
+      <div id="folderMovePanel" class="folder-move-panel" hidden>
+        <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
+        <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">表示中を選択</button><button id="folderSelectFiltered" class="text-button" type="button">該当全件を選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
+        <div id="folderMoveGroup" class="move-destination"><select id="folderMoveDestination" aria-label="移動先フォルダ"></select><button id="folderMoveSubmit" class="button quiet" type="button" disabled>移動</button></div>
+        <div class="selection-end-actions"><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
+      </div>
+      <div id="gallery" class="gallery" data-density="medium" aria-label="画像一覧"></div>
+      <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span></div>
+      <div id="noMatches" class="empty-small" hidden>条件に一致する画像はありません。<button id="clearSearch" class="text-button" type="button">絞り込みを解除</button></div>
+      <div id="pagination" class="pagination" hidden><button id="prevPage" class="button quiet" type="button">前へ</button><span id="pageLabel"></span><button id="nextPage" class="button quiet" type="button">次へ</button></div>
+    </section>
+  </section>
+  <section id="historyPage" aria-labelledby="historyHeading" hidden>
+    <div class="section-head"><div><h2 id="historyHeading">使用履歴</h2><p class="subtle">シナリオごとの使用済み画像を確認できます。</p></div><button id="historyAddScenario" class="button primary" type="button">＋ シナリオ登録</button></div>
+    <div class="history-controls">
+      <label>シナリオ<select id="historyScenario"></select></label>
+      <label>キャラクター<select id="historyCharacter"></select></label>
+      <button id="historyEditScenario" type="button" class="button quiet" hidden>シナリオ編集</button>
+    </div>
+    <div class="history-summary"><strong id="historyCount"></strong><span class="muted">コピー回数はアプリでコピーした回数です。</span></div>
+    <div id="historyEmpty" class="empty-small" hidden>まだ使用記録がありません。<button id="historyGoPalette" class="text-button" type="button">パレットへ</button></div>
+    <div id="historyList" class="history-list" aria-label="使用済み画像"></div>
+  </section>
+</main>
+<input id="directoryFiles" type="file" webkitdirectory directory multiple hidden>
+<input id="files" type="file" accept="image/png,image/jpeg,image/webp,image/gif,.apng,.png,.jpg,.jpeg,.webp,.gif" multiple hidden>
+<input id="restoreFile" type="file" accept=".json,application/json" hidden>
+<dialog id="libraryPicker" class="library-picker" aria-labelledby="libraryPickerTitle">
+  <div class="dialog-head"><div><h2 id="libraryPickerTitle">キャラクター一覧</h2><p id="libraryPickerContext" class="subtle"></p></div><button id="libraryPickerClose" type="button" class="icon-button" aria-label="一覧を閉じる">×</button></div>
+  <div class="picker-toolbar">
+    <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="libraryPickerSearch" type="search" placeholder="名前で検索" autocomplete="off" aria-label="名前で検索"></label>
+    <select id="libraryPickerSort" aria-label="並び順"><option value="registration">登録順</option><option value="name">名前順</option></select>
+    <select id="libraryPickerPageSize" class="page-size-select" aria-label="選択一覧の1ページの表示件数" title="1ページの表示件数"><option value="12">12 件</option><option value="24" selected>24 件</option><option value="36">36 件</option><option value="60">60 件</option></select>
+    <button id="libraryPickerAdd" type="button" class="button primary">＋ 登録</button>
+  </div>
+  <button id="libraryPickerNoScenario" class="button no-scenario" type="button" aria-pressed="false" hidden>記録しない</button>
+  <div class="picker-count" id="libraryPickerCount" role="status"></div>
+  <div id="libraryPickerGrid" class="picker-grid" aria-label="選択できるアイテム"></div>
+  <div id="libraryPickerEmpty" class="empty-small" hidden>該当する項目がありません。<button id="libraryPickerClear" class="text-button" type="button">検索を解除</button></div>
+  <div id="libraryPickerPages" class="pagination" hidden><button id="libraryPickerPrev" class="button quiet" type="button">前へ</button><span id="libraryPickerPageLabel"></span><button id="libraryPickerNext" class="button quiet" type="button">次へ</button></div>
+</dialog>
+<dialog id="entityDialog" aria-labelledby="entityTitle">
+  <form id="entityForm">
+    <div class="dialog-head"><h2 id="entityTitle"></h2><button id="entityClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+    <label class="form-field"><span id="entityNameLabel">名前</span><input id="entityName" type="text" maxlength="100" required autocomplete="off" placeholder="名前を入力"></label>
+    <label id="entityLinkField" class="form-field" hidden><span>いあきゃらの共有・閲覧URL（任意）</span><input id="entityLink" type="url" placeholder="https://iachara.com/..." autocomplete="off"></label>
+    <p id="entityError" class="error" role="alert"></p>
+    <div class="dialog-actions"><button id="entityDelete" type="button" class="button dangerous" hidden>削除</button><span class="spacer"></span><button id="entityCancel" type="button" class="button quiet">キャンセル</button><button id="entitySubmit" type="submit" class="button primary">登録</button></div>
+  </form>
+</dialog>
+<dialog id="folderDialog" aria-labelledby="folderDialogTitle">
+  <form id="folderForm">
+    <div class="dialog-head"><h2 id="folderDialogTitle">フォルダを作成</h2><button id="folderDialogClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+    <p id="folderDialogPath" class="subtle"></p>
+    <label class="form-field"><span>フォルダ名</span><input id="folderName" type="text" maxlength="100" required autocomplete="off" placeholder="例：喜び・怒り・探索"></label>
+    <p id="folderError" class="error" role="alert"></p>
+    <div class="dialog-actions"><button id="folderDelete" type="button" class="button dangerous" hidden>削除</button><span class="spacer"></span><button id="folderCancel" type="button" class="button quiet">キャンセル</button><button id="folderSave" type="submit" class="button primary">作成</button></div>
+  </form>
+</dialog>
+<dialog id="importDialog" class="wide-dialog" aria-labelledby="importTitle">
+  <form id="importForm">
+    <div class="dialog-head"><div><h2 id="importTitle">差分を登録</h2><p id="importDestination" class="subtle"></p></div><button id="importClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+    <p class="subtle">画像のファイル名から登録名を作成します。登録前に名前を確認できます。</p>
+    <div id="importDirectorySettings" class="directory-settings" hidden>
+      <label class="check-label"><input id="importAutoFolder" type="checkbox" checked> フォルダ構成をカテゴリに反映</label>
+      <p id="importDirectorySummary" class="subtle" role="status"></p>
+    </div>
+    <label id="importFolderField" class="form-field" hidden><span>登録先フォルダ</span><select id="importFolder"></select></label>
+    <div id="importStatus" class="import-status" role="status"></div>
+    <div id="importRows" class="import-rows"></div>
+    <p id="importError" class="error" role="alert"></p>
+    <div class="dialog-actions"><button id="importCancel" type="button" class="button quiet">キャンセル</button><button id="importSubmit" type="submit" class="button primary" disabled>登録する</button></div>
+  </form>
+</dialog>
+<dialog id="detailDialog" class="wide-dialog detail-dialog" aria-labelledby="detailTitle">
+  <div class="dialog-head"><div><h2 id="detailTitle"></h2><p id="detailPath" class="subtle"></p></div><button id="detailClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+  <div class="detail-layout">
+    <div class="detail-image checker"><img id="detailImage" alt="" draggable="true"></div>
+    <div class="detail-side">
+      <form id="renameForm">
+        <label class="form-field"><span>画像名</span><input id="detailName" type="text" maxlength="100" required autocomplete="off"></label>
+        <label class="form-field"><span>画像の種類</span><select id="detailAssetKind"><option value="portrait">立ち絵</option><option value="expression">表情差分</option></select></label>
+        <label id="detailFolderField" class="form-field" hidden><span>フォルダ</span><select id="detailFolder"></select></label>
+        <p id="detailError" class="error" role="alert"></p>
+        <button id="renameSubmit" class="button quiet" type="submit">変更を保存</button>
+      </form>
+      <div class="detail-buttons"><button id="detailCopy" class="button primary" type="button">@付きの名前をコピー</button><button id="detailCopyName" class="button quiet" type="button">名前のみコピー</button><button id="detailDownload" class="button quiet" type="button">画像を保存</button></div>
+      <p id="detailStatus" class="subtle" role="status"></p>
+      <section class="cover-settings" aria-labelledby="coverSettingsTitle">
+        <h3 id="coverSettingsTitle">代表画像に設定</h3>
+        <div class="cover-settings-actions"><button id="setCharacterCover" type="button" class="button quiet" aria-pressed="false">キャラクター</button><button id="setOutfitCover" type="button" class="button quiet" aria-pressed="false">衣装</button></div>
+        <p class="subtle">設定済みのボタンを押すと自動選択に戻ります。</p>
+      </section><div id="detailHistory" class="detail-history"><h3>使用したシナリオ</h3><ul id="detailHistoryList"></ul></div>
+      <button id="detailDelete" type="button" class="button dangerous">画像を削除</button>
+    </div>
+  </div>
+</dialog>
+<dialog id="settingsDialog" aria-labelledby="settingsTitle">
+  <div class="dialog-head"><h2 id="settingsTitle">設定</h2><button id="settingsClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+  <section class="settings-section"><h3>表示</h3><label class="form-field"><span>テーマ</span><select id="theme"><option value="system">端末に合わせる</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></section>
+  <section class="settings-section"><h3>データ</h3><p class="subtle">画像や使用履歴は、このブラウザの中に保存されます。端末間の移行や紛失防止にはバックアップを使用してください。</p><div class="settings-buttons"><button id="backupButton" type="button" class="button quiet">バックアップを書き出す</button><button id="restoreButton" type="button" class="button quiet">バックアップから復元</button></div><p id="settingsStatus" class="subtle" role="status"></p></section>
+  <section class="settings-section"><h3>使い方</h3><button id="guideFromSettings" class="button quiet" type="button">操作ガイド</button></section>
+</dialog>
+<dialog id="guideDialog" aria-labelledby="guideTitle">
+  <div class="dialog-head"><h2 id="guideTitle">操作ガイド</h2><button id="guideClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+  <div class="guide-text">
+    <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択して登録。種類は詳細から変更できます。</li></ol>
+    <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の現在の選択カードを押すと、画像付きの一覧が開きます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
+    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ読込」でフォルダ内の画像を一括登録し、サブフォルダからカテゴリを作成できます。深い階層は「親 / 子」のフォルダ名になります。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
+    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。差分名（例：笑顔）をファイル名（例：笑顔.png）として渡します。ブラウザやココフォリアの取り込み方法によって、直接転送やタイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で同じ名前の画像を保存して取り込んでください。必要なら「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
+    <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
+    <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。別端末との自動同期はされません。設定からバックアップを保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
+  </div>
+</dialog>
+<dialog id="manualDialog" aria-labelledby="manualTitle">
+  <div class="dialog-head"><h2 id="manualTitle">手動でコピー</h2><button id="manualClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+  <p class="subtle">自動コピーが許可されなかったため、下の文字を選択してコピーしてください。使用済みの記録は手動で付けられます。</p><input id="manualValue" class="manual-value" type="text" readonly aria-label="コピーする文字">
+</dialog>
+<dialog id="confirmDialog" aria-labelledby="confirmTitle">
+  <form id="confirmForm"><div class="dialog-head"><h2 id="confirmTitle">確認</h2></div><p id="confirmMessage" class="confirm-message"></p><div class="dialog-actions"><button id="confirmCancel" type="button" class="button quiet">キャンセル</button><button id="confirmOk" type="submit" class="button dangerous">実行</button></div></form>
+</dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+<script>'use strict';
+const $=id=>document.getElementById(id);
+const DB_NAME='ExpressionPaletteFresh_2026', DB_VERSION=1, BACKUP_KIND='ExpressionPaletteFresh', BACKUP_VERSION=2;
+const TABLE_PAGE_SIZES=[12,24,36,60],GALLERY_PAGE_SIZES=[12,24,36,60,120];
+const TYPES={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
+const emptyState=()=>({rev:0,characters:[],outfits:[],expressions:[],scenarios:[],usages:[],folders:[]});
+let state=emptyState(),db=null,ready=false,writeBlocked=false,mutationTail=Promise.resolve(),savingCount=0,saveError=false;
+let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null)};
+let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false;
+const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
+let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false;
+const copyFeedback=new Map(),regionAnimations=new WeakMap();
+const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
+let entity=null,importDraft=[],importTarget=null,importGeneration=0,importBusy=false,detailId='',confirmResolve=null,settingsBusy=false;
+const clone=o=>JSON.parse(JSON.stringify(o));
+const id=()=>globalThis.crypto?.randomUUID?.()||('p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));
+const cleanLabel=value=>String(value??'').trim();
+const nameKey=value=>String(value).normalize('NFKC').toLocaleLowerCase('ja');
+const cleanExpression=value=>cleanLabel(value).replace(/^@+/,'').trim();
+const assetKind=e=>e?.assetKind==='portrait'?'portrait':'expression';
+const kindLabel=k=>k==='portrait'?'立ち絵':'表情差分';
+const characterBy=(s,x)=>s.characters.find(c=>c.id===x),outfitBy=(s,x)=>s.outfits.find(o=>o.id===x),expressionBy=(s,x)=>s.expressions.find(e=>e.id===x),scenarioBy=(s,x)=>s.scenarios.find(c=>c.id===x);
+const exprCharacter=(s,e)=>outfitBy(s,e.outfitId)?.characterId;
+const folderBy=(s,key)=>s.folders.find(f=>f.id===key);
+const outfitFolders=(s,outfitId)=>s.folders.filter(f=>f.outfitId===outfitId);
+const folderOf=e=>assetKind(e)==='expression'?e.folderId||'':'';
+const folderFilter=()=>{const f=prefs.folderByOutfit[prefs.outfit]||'';return f===FOLDER_NONE||folderBy(state,f)?.outfitId===prefs.outfit?f:''};
+function storeFolderFilter(value){if(prefs.outfit){if(value)prefs.folderByOutfit[prefs.outfit]=value;else delete prefs.folderByOutfit[prefs.outfit]}}
+function validFolder(s,outfitId,key){return key===''||(typeof key==='string'&&!!outfitId&&folderBy(s,key)?.outfitId===outfitId)}
+function assignFolder(e,key){if(key)e.folderId=key;else delete e.folderId}
+function folderChoices(outfitId){return [['','未分類'],...outfitFolders(state,outfitId).map(f=>[f.id,f.name])]}
+function folderMatches(e){const f=prefs.assetKind==='expression'?folderFilter():'';return !f||(f===FOLDER_NONE?!folderOf(e):folderOf(e)===f)}
+const currentCharacter=()=>characterBy(state,prefs.character);
+const currentOutfit=()=>outfitBy(state,prefs.outfit);
+const currentScenario=()=>scenarioBy(state,prefs.scenario);
+const formatTime=value=>new Date(value).toLocaleString('ja-JP',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'});
+function element(tag,className='',text=''){
+ const e=document.createElement(tag);if(className)e.className=className;if(text!=='')e.textContent=text;return e
+}
+function button(text,cls,handler){const b=element('button',cls,text);b.type='button';b.onclick=handler;return b}
+// Animate only deliberate navigation/filter transitions, never ordinary saves.
+function reveal(node,{delay=0,duration=210,offset=6}={}){
+ if(!node||node.hidden||motionPreference.matches||typeof node.animate!=='function')return;
+ try{
+  regionAnimations.get(node)?.cancel();
+  const effect=node.animate([{opacity:.58,transform:'translateY('+offset+'px)'},{opacity:1,transform:'translateY(0)'}],
+    {duration,delay,easing:'cubic-bezier(.2,.75,.25,1)',fill:'backwards'});
+  regionAnimations.set(node,effect)
+ }catch{} // animation support is optional
+}
+function revealGrid(grid){if(motionPreference.matches)return;[...grid.children].slice(0,12).forEach((node,i)=>reveal(node,{delay:Math.min(i,7)*22,duration:210,offset:7}))}
+function revealPaletteImages(){const grid=$('gallery');if(!$('gallerySection').hidden){if(grid.children.length)revealGrid(grid);else if(!$('emptyAsset').hidden)reveal($('emptyAsset'));else reveal($('noMatches'))}}
+function notify(message){$('toast').textContent=message;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3000)}
+function warn(message){$('storageWarning').textContent=message;$('storageWarning').hidden=!message}
+function updateSaveState(){
+ const e=$('saveState');e.className='save-state';
+ if(!ready){e.textContent=writeBlocked?'保存停止':'読み込み中';if(writeBlocked)e.classList.add('error');return}
+ if(writeBlocked||saveError){e.textContent='保存失敗';e.classList.add('error')}
+ else if(savingCount){e.textContent='保存中…'}
+ else {e.textContent='保存済み';e.classList.add('saved')}
+}
+function validPageSize(value,allowed,fallback){const n=Number(value);return allowed.includes(n)?n:fallback}
+function getPrefs(){
+ try{const raw=JSON.parse(localStorage.getItem(DB_NAME+'_view')||'{}');for(const k of ['character','outfit','scenario','historyScenario','historyCharacter'])if(typeof raw[k]==='string')prefs[k]=raw[k];
+ if(raw.folderByOutfit&&typeof raw.folderByOutfit==='object'&&!Array.isArray(raw.folderByOutfit))for(const [key,value] of Object.entries(raw.folderByOutfit))if(typeof value==='string')prefs.folderByOutfit[key]=value;
+ if(raw.lastOutfits&&typeof raw.lastOutfits==='object'&&!Array.isArray(raw.lastOutfits))for(const [key,value] of Object.entries(raw.lastOutfits))if(typeof value==='string')prefs.lastOutfits[key]=value;
+ prefs.galleryPageSize=validPageSize(raw.galleryPageSize,GALLERY_PAGE_SIZES,60);
+ prefs.characterPageSize=validPageSize(raw.characterPageSize,TABLE_PAGE_SIZES,36);
+ prefs.pickerPageSize=validPageSize(raw.pickerPageSize,TABLE_PAGE_SIZES,24);
+ if(['registration','name'].includes(raw.characterSort))prefs.characterSort=raw.characterSort;
+ if(['portrait','expression'].includes(raw.assetKind))prefs.assetKind=raw.assetKind;
+ if(typeof raw.autoRecord==='boolean')prefs.autoRecord=raw.autoRecord;
+ if(['small','medium','large'].includes(raw.density))prefs.density=raw.density;
+ if(['system','light','dark'].includes(raw.theme))prefs.theme=raw.theme}catch{}
+}
+function putPrefs(){try{localStorage.setItem(DB_NAME+'_view',JSON.stringify(prefs))}catch{}}
+const systemDark=matchMedia('(prefers-color-scheme: dark)');
+function applyTheme(){document.documentElement.dataset.theme=(prefs.theme==='system'?(systemDark.matches?'dark':'light'):prefs.theme);$('theme').value=prefs.theme}
+systemDark.addEventListener?.('change',()=>{if(prefs.theme==='system')applyTheme()});
+function safeLink(value){
+ const raw=cleanLabel(value);if(!raw)return '';
+ let u;try{u=new URL(raw)}catch{throw Error('いあきゃらのURLを正しく入力してください。')}
+ if(u.protocol!=='https:'||u.username||u.password||!(u.hostname==='iachara.com'||u.hostname.endsWith('.iachara.com')))throw Error('https://iachara.com/ から始まるいあきゃらのURLを登録してください。');
+ return u.href
+}
+function expressionNameError(value){
+ const n=cleanExpression(value);
+ if(!n)return '画像名を入力してください。';
+ if(n.length>100)return '画像名は100文字以内にしてください。';
+ if(/[\\/:*?"<>|@\x00-\x1f\x7f]/.test(n)||n.endsWith('.')||/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(n))return '画像名にはファイル名に使用できない文字や名前を使えません。';
+ return ''
+}
+function validateName(value){const label=cleanLabel(value);if(!label||label.length>100)throw Error('名前は1〜100文字で入力してください。');return label}
+function nameConflict(s,characterId,name,excludeId=''){return s.expressions.some(e=>e.id!==excludeId&&exprCharacter(s,e)===characterId&&nameKey(e.name)===nameKey(name))}
+function uploadName(e){return e.name+'.'+TYPES[e.mime]}
+function usedRecord(s,sc,expr){return s.usages.find(u=>u.scenarioId===sc&&u.expressionId===expr)}
+function recordUse(s,scenarioId,expressionId,copied=false){
+ if(!scenarioBy(s,scenarioId)||!expressionBy(s,expressionId))return false;
+ const now=Date.now(),r=usedRecord(s,scenarioId,expressionId);
+ if(r){r.updatedAt=now;if(copied)r.copyCount++}
+ else s.usages.push({scenarioId,expressionId,updatedAt:now,copyCount:copied?1:0});
+ return true
+}
+function removeUse(s,scenarioId,expressionId){s.usages=s.usages.filter(u=>u.scenarioId!==scenarioId||u.expressionId!==expressionId)}
+function clearRemovedCovers(s,ids){for(const owner of [...s.characters,...s.outfits])if(ids.has(owner.coverId))delete owner.coverId}
+function removeExpressions(s,keys){const ids=new Set(keys);clearRemovedCovers(s,ids);s.expressions=s.expressions.filter(x=>!ids.has(x.id));s.usages=s.usages.filter(u=>!ids.has(u.expressionId))}
+function removeExpression(s,expressionId){removeExpressions(s,[expressionId])}
+function removeOutfit(s,outfitId){
+ const ids=new Set(s.expressions.filter(e=>e.outfitId===outfitId).map(e=>e.id));clearRemovedCovers(s,ids);
+ s.expressions=s.expressions.filter(e=>!ids.has(e.id));s.usages=s.usages.filter(u=>!ids.has(u.expressionId));s.outfits=s.outfits.filter(o=>o.id!==outfitId);s.folders=s.folders.filter(f=>f.outfitId!==outfitId);return [...ids]
+}
+function removeCharacter(s,characterId){const ids=[];for(const o of s.outfits.filter(x=>x.characterId===characterId))ids.push(...removeOutfit(s,o.id));s.characters=s.characters.filter(c=>c.id!==characterId);return ids}
+function removeScenario(s,scenarioId){s.scenarios=s.scenarios.filter(x=>x.id!==scenarioId);s.usages=s.usages.filter(u=>u.scenarioId!==scenarioId)}
+function validateState(input){
+ if(!input||typeof input!=='object'||!Number.isSafeInteger(input.rev)||input.rev<0)throw Error('データ形式が正しくありません。');
+ // Older databases and version-1 backups have no folders.
+ if(input.folders===undefined)input.folders=[];
+ const fields=['characters','outfits','expressions','scenarios','folders','usages'];
+ for(const f of fields)if(!Array.isArray(input[f]))throw Error('データ形式が正しくありません。');
+ const allIds=new Set();
+ for(const key of fields.slice(0,-1)){
+  for(const x of input[key]){
+   if(!x||typeof x.id!=='string'||!x.id||x.id.length>200||allIds.has(x.id)||typeof x.name!=='string')throw Error('データに無効または重複したIDがあります。');
+   allIds.add(x.id);if(validateName(x.name)!==x.name)throw Error('無効な名前があります。')
+  }
+ }
+ for(const [arr,group] of [[input.characters,()=>'' ],[input.scenarios,()=>'' ],[input.outfits,o=>o.characterId]]){
+  const labels=new Set();for(const x of arr){const k=JSON.stringify([group(x),nameKey(x.name)]);if(labels.has(k))throw Error('キャラクター・衣装・シナリオ名が重複しています。');labels.add(k)}
+ }
+ const chars=new Set(input.characters.map(c=>c.id)),outfits=new Map(input.outfits.map(o=>[o.id,o])),expressions=new Set(input.expressions.map(e=>e.id)),scenarios=new Set(input.scenarios.map(s=>s.id));
+ for(const c of input.characters){if(typeof c.link!=='string'||safeLink(c.link)!==c.link)throw Error('いあきゃらリンクの形式が正しくありません。')}
+ for(const o of input.outfits)if(!chars.has(o.characterId))throw Error('衣装の所属キャラクターが見つかりません。');
+ const folders=new Map(input.folders.map(f=>[f.id,f])),folderNames=new Set();
+ for(const f of input.folders){
+  if(!outfits.has(f.outfitId)||f.id===FOLDER_NONE||f.id===FOLDER_CHOOSE||nameKey(f.name)===nameKey('未分類')||nameKey(f.name)===nameKey('すべて'))throw Error('フォルダデータの形式が正しくありません。');
+  const k=JSON.stringify([f.outfitId,nameKey(f.name)]);if(folderNames.has(k))throw Error('同じ衣装内でフォルダ名が重複しています。');folderNames.add(k)
+ }
+ const names=new Set();
+ for(const e of input.expressions){
+  if((e.assetKind!==undefined&&!['portrait','expression'].includes(e.assetKind))||!outfits.has(e.outfitId)||!Object.hasOwn(TYPES,e.mime)||expressionNameError(e.name)||cleanExpression(e.name)!==e.name||typeof e.originalName!=='string')throw Error('画像データの形式が正しくありません。');
+  if(e.folderId!==undefined&&(!e.folderId||assetKind(e)!=='expression'||folders.get(e.folderId)?.outfitId!==e.outfitId))throw Error('画像のフォルダ参照が正しくありません。');
+  const key=JSON.stringify([outfits.get(e.outfitId).characterId,nameKey(e.name)]);
+  if(names.has(key))throw Error('同一キャラクター内で画像名が重複しています。');names.add(key)
+ }
+ const expressionMap=new Map(input.expressions.map(e=>[e.id,e]));
+ for(const c of input.characters){const cover=expressionMap.get(c.coverId);if(c.coverId!==undefined&&(!cover||outfits.get(cover.outfitId)?.characterId!==c.id))delete c.coverId}
+ for(const o of input.outfits){const cover=expressionMap.get(o.coverId);if(o.coverId!==undefined&&(!cover||cover.outfitId!==o.id))delete o.coverId}
+ const pairs=new Set();
+ for(const u of input.usages){
+  if(!u||!scenarios.has(u.scenarioId)||!expressions.has(u.expressionId)||!Number.isFinite(u.updatedAt)||!Number.isSafeInteger(u.copyCount)||u.copyCount<0)throw Error('使用記録の形式が正しくありません。');
+  const key=JSON.stringify([u.scenarioId,u.expressionId]);if(pairs.has(key))throw Error('使用記録が重複しています。');pairs.add(key)
+ }
+ return input
+}
+function openDatabase(){
+ return new Promise((resolve,reject)=>{
+  if(!globalThis.indexedDB){reject(Error('IndexedDBを利用できません。'));return}
+  const req=indexedDB.open(DB_NAME,DB_VERSION);
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('images'))d.createObjectStore('images')};
+  req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('保存先を開けません。'));req.onblocked=()=>reject(Error('別のタブを閉じて再読み込みしてください。'))
+ })
+}
+function readStore(store,key){return new Promise((resolve,reject)=>{
+ if(!db){reject(Error('保存先に接続できません。'));return}
+ let req;try{req=db.transaction(store,'readonly').objectStore(store).get(key)}catch(e){reject(e);return}
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('読み込みに失敗しました。'))
+})}
+function writeState(next,expected,{puts=[],deletes=[],replaceImages=false}={}){
+ return new Promise((resolve,reject)=>{
+  let tx,reason=null;
+  try{tx=db.transaction(['meta','images'],'readwrite')}catch(e){reject(e);return}
+  tx.oncomplete=()=>resolve();tx.onabort=()=>reject(reason||tx.error||Error('保存できませんでした。'));tx.onerror=()=>{};
+  const meta=tx.objectStore('meta'),images=tx.objectStore('images'),req=meta.get('state');
+  req.onsuccess=()=>{
+   try{
+    const actual=req.result?.rev??0;if(actual!==expected){reason=Error('別のタブでデータが変更されました。再読み込みしてから操作してください。');reason.code='conflict';tx.abort();return}
+    if(replaceImages)images.clear();for(const key of deletes)images.delete(key);for(const [key,blob] of puts)images.put(blob,key);
+    meta.put(next,'state')
+   }catch(e){reason=e;try{tx.abort()}catch{}}
+  }
+ })
+}
+function releaseImage(key){const entry=cache.get(key);if(entry)URL.revokeObjectURL(entry.url);cache.delete(key)}
+function resetImageCache(){for(const token of copyFeedback.values())clearTimeout(token.timer);copyFeedback.clear();imageGeneration++;for(const key of cache.keys())releaseImage(key);loadingImages.clear()}
+function trimCache(){
+ if(cache.size<=180)return;
+ for(const key of cache.keys()){if(cache.size<=180)break;if(!galleryVisible.has(key)&&!characterGalleryCoverIds.has(key)&&!selectionCoverIds.has(key)&&!pickerCoverIds.has(key)&&key!==detailId)releaseImage(key)}
+}
+async function queueMutation(change,{puts=[],deletes=[],replaceImages=false,after=null}={}){
+ if(!ready||!db||writeBlocked){notify('保存できない状態です。再読み込みして確認してください。');return false}
+ savingCount++;updateSaveState();
+ const task=mutationTail.then(async()=>{
+  if(writeBlocked)throw Error('保存を再開するには再読み込みしてください。');
+  const expected=state.rev,next=clone(state);
+  if(change(next)===false)return false;
+  next.rev=expected+1;validateState(next);
+  await writeState(next,expected,{puts,deletes,replaceImages});
+  state=next;saveError=false;
+  try{
+   if(replaceImages)resetImageCache();else for(const key of deletes)releaseImage(key);
+   if(after)after();syncSelection();putPrefs();render()
+  }catch(uiError){console.error(uiError);warn('データの保存は完了しましたが、画面の更新に失敗しました。再読み込みしてください。')}
+  return true
+ }).catch(e=>{
+  console.error(e);saveError=true;
+  if(e.code==='conflict'){writeBlocked=true;warn(e.message+' 未保存の操作は反映されていません。')}
+  notify(e.name==='QuotaExceededError'?'保存容量が不足しています。画像を減らすかバックアップしてください。':(e.message||'保存に失敗しました。'));return false
+ }).finally(()=>{savingCount--;updateSaveState()});
+ mutationTail=task.then(()=>undefined,()=>undefined);return task
+}
+async function loadImage(key){
+ if(cache.has(key)){const c=cache.get(key);cache.delete(key);cache.set(key,c);return c}
+ if(loadingImages.has(key))return loadingImages.get(key);
+ const generation=imageGeneration;
+ const p=readStore('images',key).then(blob=>{
+  if(!ready||generation!==imageGeneration||!expressionBy(state,key))throw Error('画像が更新されました。');
+  if(!(blob instanceof Blob))throw Error('画像データが見つかりません。');
+  const result={blob,url:URL.createObjectURL(blob)};cache.set(key,result);trimCache();return result
+ }).finally(()=>{if(loadingImages.get(key)===p)loadingImages.delete(key)});
+ loadingImages.set(key,p);return p
+}
+function syncSelection(){
+ if(!characterBy(state,prefs.character))prefs.character=state.characters[0]?.id||'';
+ const o=outfitBy(state,prefs.outfit);
+ if(!o||o.characterId!==prefs.character){const chosen=outfitBy(state,prefs.lastOutfits[prefs.character]);prefs.outfit=chosen?.characterId===prefs.character?chosen.id:state.outfits.find(x=>x.characterId===prefs.character)?.id||''}
+ if(prefs.character&&prefs.outfit)prefs.lastOutfits[prefs.character]=prefs.outfit;
+ const outfitsById=new Map(state.outfits.map(x=>[x.id,x]));for(const charId of Object.keys(prefs.lastOutfits)){const old=outfitsById.get(prefs.lastOutfits[charId]);if(!old||old.characterId!==charId)delete prefs.lastOutfits[charId]}
+ for(const key of Object.keys(prefs.folderByOutfit)){const f=prefs.folderByOutfit[key];if(!outfitsById.has(key)||(f!==FOLDER_NONE&&!validFolder(state,key,f)))delete prefs.folderByOutfit[key]}
+ if(organizeScope&&(organizeScope!==prefs.outfit||organizeKind!==prefs.assetKind))resetOrganize();
+ if(!scenarioBy(state,prefs.scenario))prefs.scenario='';
+ if(!scenarioBy(state,prefs.historyScenario))prefs.historyScenario='';
+ if(!characterBy(state,prefs.historyCharacter))prefs.historyCharacter=''
+}
+function setOptions(el,choices,value){
+ const key=JSON.stringify(choices);
+ if(el._choices!==key){el.replaceChildren(...choices.map(([v,label])=>{const opt=element('option','',label);opt.value=v;return opt}));el._choices=key}
+ el.value=value
+}
+function showCurrentPage(){
+ $('mainNav').dataset.page=page;
+ for(const name of ['characters','palette','history']){
+  $(name+'Page').hidden=page!==name;
+  const nav=$('nav'+name[0].toUpperCase()+name.slice(1));
+  if(page===name)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
+ }
+ if(page!=='palette'){resetOrganize();galleryVisible.clear();selectionCoverIds.clear()}
+ if(page!=='characters')characterGalleryCoverIds.clear();
+ if(page==='characters')renderCharacterGallery();else if(page==='history')renderHistory();else renderPalette();
+ trimCache()
+}
+function setPage(value){
+ const next=['characters','palette','history'].includes(value)?value:'characters',changed=page!==next;page=next;
+ showCurrentPage();if(changed)reveal($(page+'Page'),{duration:240,offset:7});window.scrollTo({top:0,behavior:'auto'})
+}
+function render(){
+ syncSelection();updateSaveState();showCurrentPage();
+ if($('libraryPicker').open)renderLibraryPicker();
+ if($('detailDialog').open){if(!expressionBy(state,detailId))$('detailDialog').close();else refreshDetailHistory()}
+}
+function renderPalette(){
+ const c=currentCharacter(),o=currentOutfit(),sc=currentScenario(),all=o?state.expressions.filter(e=>e.outfitId===o.id):[];
+ renderVisualSelection(c,o);
+ $('addCharacter').disabled=!ready||writeBlocked;$('addOutfit').disabled=!ready||!c||writeBlocked;
+ $('editCharacter').hidden=!c;$('editOutfit').hidden=!o;$('editCharacter').disabled=writeBlocked;$('editOutfit').disabled=writeBlocked;
+ $('characterLink').hidden=!c?.link;if(c?.link)$('characterLink').href=c.link;else $('characterLink').removeAttribute('href');
+ $('paletteHeadingContext').textContent='';
+ $('addScenario').disabled=!ready||writeBlocked;
+ $('autoRecord').checked=prefs.autoRecord;$('autoRecord').disabled=!sc;$('autoRecordLabel').hidden=!sc;$('editScenario').hidden=!sc;$('editScenario').disabled=writeBlocked;
+ $('useFilter').hidden=!sc;if(!sc)$('useFilter').value='all';
+ const label=kindLabel(prefs.assetKind),portraits=all.filter(e=>assetKind(e)==='portrait').length;
+ $('portraitCount').textContent=String(portraits);$('expressionCount').textContent=String(all.length-portraits);
+ $('assetSwitch').dataset.kind=prefs.assetKind;
+ $('tabPortrait').setAttribute('aria-pressed',String(prefs.assetKind==='portrait'));$('tabExpression').setAttribute('aria-pressed',String(prefs.assetKind==='expression'));
+ $('importTop').hidden=!o||!all.some(e=>assetKind(e)===prefs.assetKind);$('importTop').textContent='＋ '+label+'を登録';$('importTop').disabled=!ready||writeBlocked;
+ $('emptyAssetAdd').textContent='＋ '+label+'を登録';$('emptyAssetAdd').disabled=!ready||writeBlocked;
+ $('onboarding').hidden=!!o;$('gallerySection').hidden=!o;
+ for(const [step,done,current] of [['stepCharacter',!!c,!c],['stepOutfit',!!o,!!c&&!o],['stepExpression',!!all.length,!!o&&!all.length]]){
+  $(step).className=done?'done':current?'current':'';
+  if(current)$(step).setAttribute('aria-current','step');else $(step).removeAttribute('aria-current')
+ }
+ if(!c){$('onboardTitle').textContent='キャラクターを登録';$('onboardText').textContent='最初に、立ち絵や表情差分を使うキャラクターを登録しましょう。';$('onboardAction').textContent='＋ キャラクターを登録';$('onboardAction').onclick=()=>openEntity('character')}
+ else if(!o){$('onboardTitle').textContent='衣装を登録';$('onboardText').textContent='「'+c.name+'」の通常衣装や私服など、画像をまとめる衣装を作成します。';$('onboardAction').textContent='＋ 衣装を登録';$('onboardAction').onclick=()=>openEntity('outfit')}
+ else {$('onboardTitle').textContent='表情差分を登録';$('onboardText').textContent='「'+o.name+'」に画像を追加します。複数の画像を一度に登録できます。';$('onboardAction').textContent='＋ 画像を選択';$('onboardAction').onclick=requestFiles}
+ $('onboardAction').disabled=!ready||writeBlocked;$('dropFirst').hidden=!o;
+ $('density').value=prefs.density;
+ if(o)renderGallery();else {resetOrganize();$('folderPanel').hidden=true;$('gallery').replaceChildren();galleryVisible.clear();trimCache()}
+}
+function filteredExpressions(){
+ const text=nameKey(cleanExpression($('search').value)),sc=currentScenario(),mode=$('useFilter').value;
+ return state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')))
+}
+function renderGallery(){
+ const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
+ const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
+ $('galleryPageSize').value=String(size);
+ if(organizeScope===prefs.outfit&&organizeKind===prefs.assetKind){
+  const eligible=new Set(list.map(e=>e.id));for(const key of moveSelection)if(!eligible.has(key))moveSelection.delete(key);
+  if(total===0&&!moveBusy)resetOrganize();
+ }
+ $('resultCount').textContent=list.length===total?total+' 件':list.length+' / '+total+' 件';$('pagination').hidden=count<=1;$('prevPage').disabled=pageIndex===0;$('nextPage').disabled=pageIndex>=count-1;$('pageLabel').textContent=(pageIndex+1)+' / '+count;
+ $('emptyAsset').hidden=total>0;
+ const f=prefs.assetKind==='expression'?folderFilter():'';
+ $('emptyAssetTitle').textContent=f?'「'+(f===FOLDER_NONE?'未分類':folderBy(state,f)?.name||'フォルダ')+'」に表情差分がありません':kindLabel(prefs.assetKind)+'がまだ登録されていません';
+ $('importTop').hidden=total===0||!currentOutfit()||!!organizeScope;$('importTop').disabled=!ready||writeBlocked;
+ $('importDirectoryTop').hidden=$('importTop').hidden;$('importActions').hidden=$('importTop').hidden;
+ $('importDirectoryTop').disabled=$('emptyDirectoryAdd').disabled=!ready||writeBlocked||directoryDropBusy;
+ renderFolderBar();
+ const active=organizeScope===prefs.outfit&&organizeKind===prefs.assetKind;
+ $('dragHint').hidden=active;
+ $('folderOrganize').hidden=!list.length&&!active;$('folderOrganize').disabled=!ready||writeBlocked||moveBusy;
+ $('folderOrganize').setAttribute('aria-pressed',String(active));$('folderOrganize').textContent=active?'選択中':'選択';
+ $('noMatches').hidden=total===0||list.length>0;grid.dataset.assetKind=prefs.assetKind;grid.dataset.density=prefs.density;galleryVisible=new Set(shown.map(e=>e.id));
+ const activeKey=document.activeElement?.dataset?.focus,frag=document.createDocumentFragment();
+ for(const e of shown)frag.append(buildCard(e,sc?.id||''));
+ grid.replaceChildren(frag);renderMovePanel();trimCache();
+ if(activeKey){for(const target of grid.querySelectorAll('[data-focus]'))if(target.dataset.focus===activeKey){target.focus({preventScroll:true});break}}
+}
+function buildCard(e,scId){
+ const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
+ card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=e.name+'：ドラッグして転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=()=>{cardDragActive=false};
+ wrap.append(img,placeholder);card.append(wrap);
+ const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
+ if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
+ else loadImage(e.id).then(set).catch(()=>{placeholder.textContent='画像を表示できません'});
+ img.onerror=()=>{img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
+ const body=element('div','card-body'),name=element('div','card-name','@'+e.name);name.title='@'+e.name;
+ if(assetKind(e)==='expression'&&!folderFilter()&&outfitFolders(state,e.outfitId).length){const tag=element('span','card-folder-name',folderBy(state,folderOf(e))?.name||'未分類');tag.title=tag.textContent;body.append(tag)}
+ if(organizeScope===e.outfitId&&organizeKind===assetKind(e)){
+  const check=element('label','organize-check'),input=element('input');input.type='checkbox';input.checked=moveSelection.has(e.id);input.disabled=moveBusy||writeBlocked;input.setAttribute('aria-label',e.name+'を選択');input.dataset.focus=e.id+':select';
+  const title=element('span','','選択');check.append(input,title);
+  const update=()=>{if(moveBusy||writeBlocked)return;input.checked?moveSelection.add(e.id):moveSelection.delete(e.id);card.classList.toggle('is-picked',input.checked);renderMovePanel()};
+  input.onchange=update;img.draggable=false;wrap.onclick=()=>{if(!input.disabled){input.checked=!input.checked;update()}};wrap.classList.add('selectable-image');
+  card.classList.toggle('is-picked',input.checked);body.append(name,check);card.append(body);return card
+ }
+ const actions=element('div','card-actions');
+ const copy=button('コピー','button card-copy',()=>copyExpression(e.id));
+ copy.dataset.focus=e.id+':copy';copy.setAttribute('aria-label','@'+e.name+' をコピー');
+ const detail=button('詳細','button quiet',()=>openDetail(e.id));detail.dataset.focus=e.id+':detail';detail.setAttribute('aria-label',e.name+'の詳細');
+ actions.append(copy,detail);body.append(name,actions);if(copyFeedback.has(e.id)){card.classList.add('copied');copy.textContent='✓ 完了'}
+ if(scId){const on=!!usedRecord(state,scId,e.id),use=button(on?'✓ 使用済み':'未使用','card-used',()=>toggleUsed(scId,e.id));use.setAttribute('aria-pressed',String(on));use.setAttribute('aria-label',e.name+'：'+(on?'使用済みを解除':'使用済みにする'));use.dataset.focus=e.id+':used';use.disabled=writeBlocked;body.append(use)}
+ card.append(body);return card
+}
+function renderHistory(){
+ setOptions($('historyScenario'),[['','すべてのシナリオ'],...state.scenarios.map(s=>[s.id,s.name])],prefs.historyScenario);
+ setOptions($('historyCharacter'),[['','すべてのキャラクター'],...state.characters.map(c=>[c.id,c.name])],prefs.historyCharacter);
+ $('historyEditScenario').hidden=!prefs.historyScenario;$('historyEditScenario').disabled=writeBlocked;$('historyAddScenario').disabled=!ready||writeBlocked;
+ const result=state.usages.filter(u=>{const e=expressionBy(state,u.expressionId);return e&&(!prefs.historyScenario||u.scenarioId===prefs.historyScenario)&&(!prefs.historyCharacter||exprCharacter(state,e)===prefs.historyCharacter)});
+ $('historyCount').textContent=result.length+' 件の使用記録';$('historyEmpty').hidden=!!result.length;const list=$('historyList'),frag=document.createDocumentFragment();
+ for(const sc of state.scenarios){const rows=result.filter(u=>u.scenarioId===sc.id).sort((a,b)=>b.updatedAt-a.updatedAt);if(!rows.length)continue;
+  const group=element('section','history-group');group.append(element('h3','',sc.name+'　'+rows.length+' 件'));
+  for(const u of rows){const e=expressionBy(state,u.expressionId),o=outfitBy(state,e.outfitId),c=characterBy(state,o.characterId),row=element('div','history-row'),expr=element('div','history-expression'),ctx=element('div','history-context'),meta=element('div','history-meta');
+   expr.append(element('strong','','@'+e.name),button('詳細','text-button',()=>openDetail(e.id)));
+   ctx.append(element('span','',c.name),element('span','muted',o.name+' / '+kindLabel(assetKind(e))));meta.append(element('div','','コピー '+u.copyCount+' 回'),element('div','',formatTime(u.updatedAt)));
+   const reset=button('記録解除','button quiet',async()=>{if(await askConfirm('「'+sc.name+'」の @'+e.name+' の使用記録を解除しますか？','解除する'))await queueMutation(s=>removeUse(s,sc.id,e.id))});reset.disabled=writeBlocked;row.append(expr,ctx,meta,reset);group.append(row)
+  }frag.append(group)
+ }list.replaceChildren(frag)
+}
+function resetFilters(){pageIndex=0;$('search').value='';$('useFilter').value='all'}
+$('navCharacters').onclick=()=>setPage('characters');$('navPalette').onclick=()=>setPage('palette');$('navHistory').onclick=()=>{prefs.historyScenario=prefs.scenario;putPrefs();setPage('history')};$('historyGoPalette').onclick=()=>setPage('palette');
+function chooseAssetKind(kind){if(!['portrait','expression'].includes(kind)||prefs.assetKind===kind)return;resetOrganize();prefs.assetKind=kind;resetFilters();putPrefs();renderPalette();revealPaletteImages()}
+function preferAvailableKind(){const all=state.expressions.filter(e=>e.outfitId===prefs.outfit);if(all.length&&!all.some(e=>assetKind(e)===prefs.assetKind))prefs.assetKind=assetKind(all[0])}
+$('tabPortrait').onclick=()=>chooseAssetKind('portrait');$('tabExpression').onclick=()=>chooseAssetKind('expression');
+$('autoRecord').onchange=()=>{prefs.autoRecord=$('autoRecord').checked;putPrefs()};
+$('historyScenario').onchange=()=>{prefs.historyScenario=$('historyScenario').value;putPrefs();renderHistory()};
+$('historyCharacter').onchange=()=>{prefs.historyCharacter=$('historyCharacter').value;putPrefs();renderHistory()};
+$('search').oninput=()=>{pageIndex=0;renderGallery()};$('useFilter').onchange=()=>{pageIndex=0;renderGallery()};
+$('clearSearch').onclick=()=>{resetFilters();renderGallery()};$('density').onchange=()=>{prefs.density=$('density').value;putPrefs();$('gallery').dataset.density=prefs.density};
+$('galleryPageSize').onchange=()=>{const old=prefs.galleryPageSize;prefs.galleryPageSize=validPageSize($('galleryPageSize').value,GALLERY_PAGE_SIZES,60);pageIndex=Math.floor(pageIndex*old/prefs.galleryPageSize);putPrefs();renderGallery();revealPaletteImages()};
+$('prevPage').onclick=()=>{pageIndex--;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};$('nextPage').onclick=()=>{pageIndex++;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};
+async function askConfirm(message,action='削除する'){
+ if(confirmResolve)return false;
+ $('confirmMessage').textContent=message;$('confirmOk').textContent=action;$('confirmDialog').showModal();
+ return new Promise(resolve=>{confirmResolve=resolve})
+}
+function finishConfirm(value){const r=confirmResolve;confirmResolve=null;if($('confirmDialog').open)$('confirmDialog').close();r?.(value)}
+$('confirmForm').onsubmit=e=>{e.preventDefault();finishConfirm(true)};
+$('confirmCancel').onclick=()=>finishConfirm(false);$('confirmDialog').addEventListener('cancel',e=>{e.preventDefault();finishConfirm(false)});
+// Logical folders are per outfit and keep original image IDs and files unchanged.
+function resetOrganize(){organizeScope='';organizeKind='';moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}
+function selectFolder(key){
+ if(moveBusy||(![FOLDER_NONE,''].includes(key)&&!validFolder(state,prefs.outfit,key)))return;
+ if(folderFilter()===key)return;
+ resetOrganize();storeFolderFilter(key);resetFilters();putPrefs();renderGallery();revealPaletteImages();
+}
+function renderFolderBar(){
+ const o=currentOutfit(),visible=!!o&&prefs.assetKind==='expression';
+ $('folderPanel').hidden=!visible;
+ if(!visible)return;
+ const existing=outfitFolders(state,o.id),all=state.expressions.filter(e=>e.outfitId===o.id&&assetKind(e)==='expression'),counts=new Map();
+ for(const e of all)counts.set(folderOf(e),(counts.get(folderOf(e))||0)+1);
+ const active=folderFilter(),list=$('folderList'),before=list.scrollLeft,focused=document.activeElement?.dataset?.folderKey;
+ const choices=[['','すべて',all.length],[FOLDER_NONE,'未分類',counts.get('')||0],...existing.map(f=>[f.id,f.name,counts.get(f.id)||0])];
+ const frag=document.createDocumentFragment();let focusTarget=null,activeChip=null;
+ for(const [key,label,count] of choices){
+  const chip=button('','folder-chip',()=>selectFolder(key));chip.dataset.folderKey=key;chip.setAttribute('aria-pressed',String(key===active));chip.setAttribute('aria-label',label+' '+count+' 件');chip.title=label;
+  if(key&&key!==FOLDER_NONE){const icon=element('span','folder-symbol');icon.setAttribute('aria-hidden','true');chip.append(icon)}
+  chip.append(element('span','folder-chip-label',label),element('span','folder-chip-count',String(count)));chip.disabled=moveBusy;
+  if(focused===key)focusTarget=chip;if(key===active)activeChip=chip;frag.append(chip);
+ }
+ list.replaceChildren(frag);list.scrollLeft=before;
+ if(activeChip&&(list._activeFolder!==active||list._outfit!==o.id)){
+  const area=list.getBoundingClientRect(),rect=activeChip.getBoundingClientRect();
+  if(rect.right>area.right)list.scrollLeft+=rect.right-area.right+4;
+  else if(rect.left<area.left)list.scrollLeft+=rect.left-area.left-4;
+ }
+ list._activeFolder=active;list._outfit=o.id;
+ if(focusTarget)focusTarget.focus({preventScroll:true});
+ $('folderAdd').disabled=!ready||writeBlocked||moveBusy;$('folderEdit').hidden=!active||active===FOLDER_NONE;$('folderEdit').disabled=writeBlocked||moveBusy;
+
+}
+function renderMovePanel(){
+ const active=!!organizeScope&&organizeScope===prefs.outfit&&organizeKind===prefs.assetKind;
+ $('folderMovePanel').hidden=!active;if(!active)return;
+ const eligible=filteredExpressions(),valid=new Set(eligible.map(e=>e.id));
+ for(const key of moveSelection)if(!valid.has(key))moveSelection.delete(key);
+ const canMove=organizeKind==='expression'&&outfitFolders(state,organizeScope).length>0;$('folderMoveGroup').hidden=!canMove;
+ const dest=$('folderMoveDestination'),value=dest.value;
+ const choices=[[FOLDER_CHOOSE,'移動先を選択'],...folderChoices(organizeScope)];
+ setOptions(dest,choices,choices.some(([key])=>key===value)?value:FOLDER_CHOOSE);
+ $('folderMoveCount').textContent=moveSelection.size+' 件選択';
+ $('folderSelectAll').disabled=moveBusy||writeBlocked||!galleryVisible.size;
+ $('folderSelectFiltered').hidden=eligible.length<=galleryVisible.size;$('folderSelectFiltered').disabled=moveBusy||writeBlocked||!eligible.length;
+ $('folderDeselectAll').disabled=moveBusy||writeBlocked||!moveSelection.size;
+ $('bulkDelete').textContent=moveSelection.size?'削除 ('+moveSelection.size+')':'削除';$('bulkDelete').disabled=moveBusy||writeBlocked||!moveSelection.size;
+ dest.disabled=moveBusy||writeBlocked;$('folderMoveDone').disabled=moveBusy;
+ $('folderMoveSubmit').disabled=!canMove||moveBusy||writeBlocked||!moveSelection.size||dest.value===FOLDER_CHOOSE;
+}
+function toggleOrganize(){if(!ready||!currentOutfit()||writeBlocked||moveBusy)return;if(organizeScope){resetOrganize()}else{if(!filteredExpressions().length)return;organizeScope=prefs.outfit;organizeKind=prefs.assetKind;moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}renderGallery()}
+$('folderOrganize').onclick=toggleOrganize;
+$('folderMoveDone').onclick=()=>{resetOrganize();renderGallery()};
+$('folderSelectAll').onclick=()=>{if(moveBusy||!organizeScope)return;for(const key of galleryVisible)moveSelection.add(key);renderGallery()};
+$('folderSelectFiltered').onclick=()=>{if(moveBusy||!organizeScope)return;for(const e of filteredExpressions())moveSelection.add(e.id);renderGallery()};
+$('folderDeselectAll').onclick=()=>{if(moveBusy)return;moveSelection.clear();renderGallery()};
+$('folderMoveDestination').onchange=renderMovePanel;
+$('folderMoveSubmit').onclick=async()=>{
+ const scope=organizeScope,dest=$('folderMoveDestination').value,keys=[...moveSelection];
+ if(!scope||organizeKind!=='expression'||!keys.length||moveBusy||writeBlocked||dest===FOLDER_CHOOSE||!validFolder(state,scope,dest))return;
+ moveBusy=true;renderGallery();
+ const ok=await queueMutation(s=>{
+  if(!validFolder(s,scope,dest))throw Error('移動先フォルダが見つかりません。');
+  for(const key of keys){const e=expressionBy(s,key);if(!e||e.outfitId!==scope||assetKind(e)!=='expression')throw Error('移動対象が見つかりません。');assignFolder(e,dest)}
+ },{after:()=>{resetOrganize();if(prefs.outfit===scope){storeFolderFilter(dest||FOLDER_NONE);resetFilters()}}});
+ moveBusy=false;render();if(ok)notify(keys.length+' 件を移動しました')
+};
+$('bulkDelete').onclick=async()=>{
+ const scope=organizeScope,kind=organizeKind,ids=[...moveSelection];
+ if(!scope||!ids.length||moveBusy||writeBlocked||scope!==prefs.outfit||kind!==prefs.assetKind)return;
+ const keys=new Set(ids),matched=state.expressions.filter(e=>keys.has(e.id)&&e.outfitId===scope&&assetKind(e)===kind);
+ if(matched.length!==ids.length)return;
+ const uses=state.usages.filter(u=>keys.has(u.expressionId)).length,cover=[...state.characters,...state.outfits].some(owner=>keys.has(owner.coverId));
+ const names=matched.slice(0,5).map(e=>'@'+e.name).join('、')+(ids.length>5?' ほか '+(ids.length-5)+' 件':'');
+ const message='選択した'+kindLabel(kind)+' '+ids.length+'件を削除しますか？\n'+names+
+  (uses?'\n使用履歴 '+uses+' 件も削除されます。':'')+
+  (cover?'\n選択した画像が代表画像に設定されている場合は、別の画像が自動選択されます。':'')+'\nこの操作は取り消せません。';
+ if(!await askConfirm(message,ids.length+' 件を削除する'))return;
+ moveBusy=true;renderGallery();
+ const ok=await queueMutation(s=>{
+  const found=s.expressions.filter(e=>keys.has(e.id)&&e.outfitId===scope&&assetKind(e)===kind);
+  if(found.length!==ids.length)throw Error('削除対象が見つかりません。');
+  removeExpressions(s,ids)
+ },{deletes:ids,after:()=>{moveSelection.clear()}});
+ moveBusy=false;render();if(ok)notify(ids.length+' 件を削除しました')
+};
+function openFolderDialog(key=''){
+ const o=currentOutfit(),c=currentCharacter(),f=key?folderBy(state,key):null;
+ if(!ready||writeBlocked||moveBusy||!o||prefs.assetKind!=='expression'||(key&&f?.outfitId!==o.id))return;
+ folderEditing={id:key,outfitId:o.id};folderBusy=false;
+ $('folderDialogTitle').textContent=f?'フォルダを編集':'フォルダを作成';$('folderDialogPath').textContent=c.name+' / '+o.name;
+ $('folderName').value=f?.name||'';$('folderError').textContent='';$('folderDelete').hidden=!f;$('folderSave').textContent=f?'保存':'作成';$('folderSave').disabled=false;$('folderDelete').disabled=false;
+ $('folderDialog').showModal();$('folderName').focus();$('folderName').select()
+}
+function closeFolderDialog(){if(folderBusy)return;$('folderDialog').close();folderEditing=null}
+$('folderAdd').onclick=()=>openFolderDialog();$('folderEdit').onclick=()=>openFolderDialog(folderFilter());
+$('folderDialogClose').onclick=$('folderCancel').onclick=closeFolderDialog;
+$('folderDialog').addEventListener('cancel',e=>{e.preventDefault();closeFolderDialog()});
+function folderNameError(s,outfitId,name,exclude=''){
+ if(!name||name.length>100)return 'フォルダ名は1〜100文字で入力してください。';
+ if(['すべて','未分類'].some(n=>nameKey(n)===nameKey(name)))return '「すべて」「未分類」は使用できません。';
+ if(outfitFolders(s,outfitId).some(f=>f.id!==exclude&&nameKey(f.name)===nameKey(name)))return '同じ名前のフォルダが既にあります。';
+ return ''
+}
+$('folderForm').onsubmit=async event=>{
+ event.preventDefault();if(!folderEditing||folderBusy)return;
+ const target={...folderEditing},name=cleanLabel($('folderName').value),err=folderNameError(state,target.outfitId,name,target.id);
+ if(err){$('folderError').textContent=err;return}
+ const key=target.id||id();folderBusy=true;$('folderSave').disabled=$('folderDelete').disabled=true;
+ const ok=await queueMutation(s=>{
+  if(!outfitBy(s,target.outfitId))throw Error('衣装が見つかりません。');
+  const error=folderNameError(s,target.outfitId,name,target.id);if(error)throw Error(error);
+  if(target.id){const f=folderBy(s,target.id);if(!f||f.outfitId!==target.outfitId)throw Error('フォルダが見つかりません。');f.name=name}
+  else s.folders.push({id:key,outfitId:target.outfitId,name})
+ },{after:()=>{resetOrganize();if(prefs.outfit===target.outfitId){storeFolderFilter(key);resetFilters()}}});
+ folderBusy=false;$('folderSave').disabled=$('folderDelete').disabled=false;if(ok){closeFolderDialog();notify(target.id?'フォルダ名を変更しました':'フォルダを作成しました')}else $('folderError').textContent='保存できませんでした。'
+};
+$('folderDelete').onclick=async()=>{
+ if(!folderEditing?.id||folderBusy)return;
+ const target={...folderEditing},f=folderBy(state,target.id);if(!f)return;
+ const count=state.expressions.filter(e=>folderOf(e)===f.id).length;
+ if(!await askConfirm('「'+f.name+'」を削除しますか？'+(count?'\n'+count+' 件の画像は未分類に移動します。画像と使用履歴は削除されません。':'')))return;
+ folderBusy=true;$('folderSave').disabled=$('folderDelete').disabled=true;
+ const ok=await queueMutation(s=>{
+  if(folderBy(s,target.id)?.outfitId!==target.outfitId)throw Error('フォルダが見つかりません。');
+  for(const e of s.expressions)if(folderOf(e)===target.id)assignFolder(e,'');s.folders=s.folders.filter(f=>f.id!==target.id)
+ },{after:()=>{resetOrganize();if(prefs.outfit===target.outfitId){storeFolderFilter(FOLDER_NONE);resetFilters()}}});
+ folderBusy=false;$('folderSave').disabled=$('folderDelete').disabled=false;if(ok){closeFolderDialog();notify('フォルダを削除しました。画像は保持されています。')}
+};
+function openEntity(kind,existingId=''){
+ if(!ready||writeBlocked)return;
+ const c=currentCharacter(),lookup=kind==='character'?characterBy:kind==='outfit'?outfitBy:scenarioBy;
+ const existing=existingId?lookup(state,existingId):null;if(existingId&&!existing)return;
+ if(kind==='outfit'&&!c&&!existing){notify('先にキャラクターを登録してください。');return}
+ entity={kind,id:existingId,characterId:existing?.characterId||c?.id||''};
+ const label={character:'キャラクター',outfit:'衣装',scenario:'シナリオ'}[kind];
+ $('entityTitle').textContent=label+(existing?'を編集':'を登録');$('entityNameLabel').textContent=label+'名';$('entityName').value=existing?.name||'';
+ $('entityLinkField').hidden=kind!=='character';$('entityLink').value=kind==='character'?(existing?.link||''):'';
+ $('entityError').textContent='';$('entitySubmit').textContent=existing?'保存':'登録';$('entityDelete').hidden=!existing;
+ $('entitySubmit').disabled=false;$('entityDelete').disabled=false;$('entityDialog').showModal();$('entityName').focus();$('entityName').select()
+}
+$('addCharacter').onclick=()=>openEntity('character');$('editCharacter').onclick=()=>openEntity('character',prefs.character);
+$('addOutfit').onclick=()=>openEntity('outfit');$('editOutfit').onclick=()=>openEntity('outfit',prefs.outfit);
+$('addScenario').onclick=$('historyAddScenario').onclick=()=>openEntity('scenario');$('editScenario').onclick=()=>openEntity('scenario',prefs.scenario);$('historyEditScenario').onclick=()=>openEntity('scenario',prefs.historyScenario);
+function closeEntity(){if($('entitySubmit').disabled)return;$('entityDialog').close();entity=null}
+$('entityClose').onclick=$('entityCancel').onclick=closeEntity;
+$('entityDialog').addEventListener('cancel',e=>{if($('entitySubmit').disabled)e.preventDefault();else entity=null});
+$('entityForm').onsubmit=async event=>{
+ event.preventDefault();if(!entity||$('entitySubmit').disabled)return;const target={...entity};let name,link='';
+ try{name=validateName($('entityName').value);if(target.kind==='character')link=safeLink($('entityLink').value);
+ const arr=target.kind==='character'?state.characters:target.kind==='outfit'?state.outfits.filter(o=>o.characterId===target.characterId):state.scenarios;
+ if(arr.some(x=>x.id!==target.id&&nameKey(x.name)===nameKey(name)))throw Error('同じ名前がすでに登録されています。');
+ }catch(e){$('entityError').textContent=e.message;return}
+ const key=target.id||id(),isNew=!target.id;
+ $('entitySubmit').disabled=true;$('entityDelete').disabled=true;
+ const ok=await queueMutation(s=>{
+  const collection=target.kind==='character'?s.characters:target.kind==='outfit'?s.outfits:s.scenarios;
+  if(target.kind==='outfit'&&!characterBy(s,target.characterId))throw Error('対象キャラクターが見つかりません。');
+  const existing=collection.find(x=>x.id===key);
+  if(target.id&&!existing)throw Error('対象が削除されています。');
+  if(collection.some(x=>x.id!==key&&(target.kind!=='outfit'||x.characterId===target.characterId)&&nameKey(x.name)===nameKey(name)))throw Error('同じ名前がすでにあります。');
+  if(existing){existing.name=name;if(target.kind==='character')existing.link=link}
+  else if(target.kind==='character')collection.push({id:key,name,link});
+  else if(target.kind==='outfit')collection.push({id:key,characterId:target.characterId,name});
+  else collection.push({id:key,name})
+ },{after:()=>{
+  if(isNew){if(target.kind==='character'){prefs.character=key;prefs.outfit='';resetFilters()}
+   else if(target.kind==='outfit'){prefs.character=target.characterId;prefs.outfit=key;resetFilters()}
+   else {prefs.scenario=key;prefs.historyScenario=key;$('useFilter').value='all';pageIndex=0}}
+ }});
+ $('entitySubmit').disabled=false;$('entityDelete').disabled=false;
+ if(ok){$('entityDialog').close();entity=null;if(isNew&&target.kind==='character'&&page==='characters'){resetCharacterLibraryFilters();setPage('palette')}notify(isNew?'登録しました':'変更を保存しました')}else $('entityError').textContent='保存できませんでした。入力内容を確認して再試行してください。'
+};
+$('entityDelete').onclick=async()=>{
+ if(!entity||!entity.id||$('entitySubmit').disabled)return;const t={...entity};const lookup=t.kind==='character'?characterBy:t.kind==='outfit'?outfitBy:scenarioBy,x=lookup(state,t.id);if(!x)return;
+ let imageIds=[],uses=0;
+ if(t.kind==='character')imageIds=state.expressions.filter(e=>exprCharacter(state,e)===t.id).map(e=>e.id);
+ if(t.kind==='outfit')imageIds=state.expressions.filter(e=>e.outfitId===t.id).map(e=>e.id);
+ const set=new Set(imageIds);uses=state.usages.filter(u=>t.kind==='scenario'?u.scenarioId===t.id:set.has(u.expressionId)).length;
+ const msg='「'+x.name+'」を削除しますか？'+(imageIds.length?'\n画像 '+imageIds.length+' 件も削除されます。':'')+(uses?'\n使用記録 '+uses+' 件も削除されます。':'')+'\nこの操作は取り消せません。';
+ if(!await askConfirm(msg))return;
+ $('entitySubmit').disabled=true;$('entityDelete').disabled=true;
+ const ok=await queueMutation(s=>{if(t.kind==='character')removeCharacter(s,t.id);else if(t.kind==='outfit')removeOutfit(s,t.id);else removeScenario(s,t.id)},{deletes:imageIds,after:resetFilters});
+ $('entitySubmit').disabled=false;$('entityDelete').disabled=false;if(ok){$('entityDialog').close();entity=null;notify('削除しました')}
+};
+async function imageMime(blob){
+ const bytes=new Uint8Array(await blob.slice(0,12).arrayBuffer());
+ if(bytes.length>=8&&[137,80,78,71,13,10,26,10].every((v,i)=>bytes[i]===v))return 'image/png';
+ if(bytes.length>=3&&bytes[0]===255&&bytes[1]===216&&bytes[2]===255)return 'image/jpeg';
+ const str=String.fromCharCode(...bytes);if(str.startsWith('GIF87a')||str.startsWith('GIF89a'))return 'image/gif';
+ if(bytes.length>=12&&str.startsWith('RIFF')&&str.slice(8,12)==='WEBP')return 'image/webp';
+ throw Error('PNG・JPEG・GIF・WebPの画像を選択してください。')
+}
+function stem(fileName){return String(fileName).replace(/\.[^.]+$/,'')}
+function baseCandidate(fileName){
+ let raw=cleanExpression(stem(fileName)).replace(/[\\/:*?"<>|@\x00-\x1f\x7f]/g,'_').replace(/\.+$/,'').trim().slice(0,100);
+ if(!raw)raw='無題';if(/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(raw))raw='_'+raw;return raw.slice(0,100)
+}
+function uniqueCandidate(base,used){
+ let candidate=base,n=2;while(used.has(nameKey(candidate))){const suffix='_'+n++;candidate=base.slice(0,100-suffix.length)+suffix}
+ used.add(nameKey(candidate));return candidate
+}
+async function decodeImageUrl(url){
+ const img=new Image();img.src=url;
+ if(typeof img.decode==='function'){await img.decode();return}
+ if(img.complete&&img.naturalWidth)return;
+ await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('画像が破損しています。'))})
+}
+let pendingFileKind='expression',directoryDropBusy=false;
+function directoryPickerAvailable(){return 'webkitdirectory' in $('directoryFiles')}
+function requestDirectory(){
+ if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}
+ if(!ready||writeBlocked||!currentOutfit())return;
+ if(!directoryPickerAvailable()){notify('このブラウザではフォルダ選択に対応していません。画像を複数選択するか、PCでフォルダをドロップしてください。');return}
+ pendingFileKind=prefs.assetKind;$('directoryFiles').click()
+}
+$('emptyDirectoryAdd').onclick=$('importDirectoryTop').onclick=requestDirectory;
+$('directoryFiles').onchange=()=>{const files=[...$('directoryFiles').files];$('directoryFiles').value='';if(files.length)startImport(files,pendingFileKind,{directoryMode:true})};
+function relativePath(file,paths){return String(paths?.get(file)||file.webkitRelativePath||'').replace(/\\/g,'/').split('/').filter(Boolean).join('/')}
+function directoryCategory(path){
+ const parts=path.split('/').filter(Boolean);
+ if(parts.length<2)return '';
+ // The selected folder itself is the category for root files; descendants keep relative parent / child names.
+ let name=parts.length===2?parts[0]:parts.slice(1,-1).join(' / ');
+ name=cleanLabel(name.replace(/[\x00-\x1f\x7f]/g,' '));if(!name)return '';
+ if(['すべて','未分類'].some(n=>nameKey(n)===nameKey(name)))name+='（フォルダ）';
+ if(name.length>100){let hash=2166136261;for(const ch of name){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)}name=name.slice(0,88).trim()+'…'+(hash>>>0).toString(16).padStart(8,'0')}
+ return name
+}
+function autoFolderEnabled(){return !!importTarget?.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths&&$('importAutoFolder').checked}
+function refreshDirectorySettings(){
+ if(!importTarget)return;
+ const available=importTarget.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths;
+ $('importDirectorySettings').hidden=!available;
+ $('importAutoFolder').disabled=importBusy||!available;
+ $('importFolderField').hidden=importTarget.assetKind!=='expression'||autoFolderEnabled();
+ if(available){
+  const names=new Set(importDraft.map(d=>nameKey(d.categoryName)).filter(Boolean));
+  $('importDirectorySummary').textContent=autoFolderEnabled()?names.size+' カテゴリ / '+importDraft.length+' 件（同名カテゴリは再利用）':'すべての画像を指定したフォルダに登録します。'
+ }
+}
+$('importAutoFolder').onchange=()=>{refreshDirectorySettings();renderImportRows()};
+
+function requestFiles(){if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}if(!ready||writeBlocked||!currentOutfit()){notify('先にキャラクターと衣装を登録してください。');return}pendingFileKind=prefs.assetKind;$('files').click()}
+$('emptyAssetAdd').onclick=$('importTop').onclick=requestFiles;$('files').onchange=()=>{const files=[...$('files').files];$('files').value='';if(files.length)startImport(files,pendingFileKind)};
+function clearImport(){importGeneration++;for(const d of importDraft)URL.revokeObjectURL(d.url);importDraft=[];importTarget=null;$('importRows').replaceChildren();importBusy=false}
+function closeImport(){if(importBusy&&$('importSubmit').dataset.saving==='true')return;clearImport();$('importDialog').close()}
+$('importClose').onclick=$('importCancel').onclick=closeImport;
+$('importDialog').addEventListener('cancel',e=>{e.preventDefault();closeImport()});
+async function startImport(files,kind=prefs.assetKind,{directoryMode=false,paths=null}={}){
+ if(!ready||writeBlocked||!currentOutfit()||$('importDialog').open||directoryDropBusy)return;
+ clearImport();const generation=importGeneration,c=currentCharacter(),o=currentOutfit();importTarget={characterId:c.id,outfitId:o.id,assetKind:kind==='portrait'?'portrait':'expression',folderId:kind==='portrait'?'':(folderFilter()===FOLDER_NONE?'':folderFilter()),directoryMode:!!directoryMode,hasPaths:!!directoryMode&&files.some(file=>relativePath(file,paths).includes('/'))};
+ $('importAutoFolder').checked=importTarget.directoryMode&&importTarget.hasPaths;
+ setOptions($('importFolder'),folderChoices(o.id),importTarget.folderId);
+ $('importTitle').textContent=importTarget.directoryMode?'フォルダから'+kindLabel(importTarget.assetKind)+'を登録':kindLabel(importTarget.assetKind)+'を登録';
+ $('importDestination').textContent=c.name+' / '+o.name;$('importStatus').textContent='画像を確認しています…';$('importError').textContent='';$('importSubmit').disabled=true;$('importSubmit').dataset.saving='false';$('importDialog').showModal();importBusy=true;refreshDirectorySettings();
+ const used=new Set(state.expressions.filter(e=>exprCharacter(state,e)===c.id).map(e=>nameKey(e.name))),errors=[];
+ for(let i=0;i<files.length;i++){
+  if(generation!==importGeneration)return;
+  const file=files[i],path=directoryMode?relativePath(file,paths):'';$('importStatus').textContent=(i+1)+' / '+files.length+' 件を確認中…';
+  let url='';
+  try{const mime=await imageMime(file);const blob=new Blob([file],{type:mime});url=URL.createObjectURL(blob);await decodeImageUrl(url);
+   if(generation!==importGeneration){URL.revokeObjectURL(url);return}
+   const base=baseCandidate(file.name),candidate=uniqueCandidate(base,used);
+   importDraft.push({id:id(),originalName:file.name,relativePath:path,categoryName:directoryMode?directoryCategory(path):'',blob,url,mime,name:candidate,note:candidate!==cleanExpression(stem(file.name))?'使用可能な名前の候補に調整しました。':''});
+  }catch(e){if(url)URL.revokeObjectURL(url);if(generation!==importGeneration)return;errors.push((path||file.name)+'：画像を読み込めませんでした。')}
+ }
+ if(generation!==importGeneration)return;importBusy=false;refreshDirectorySettings();renderImportRows();
+ $('importStatus').textContent=importDraft.length+' 件の登録候補'+(errors.length?' / '+errors.length+' 件スキップ':'');
+ if(errors.length)$('importError').textContent=errors.slice(0,6).join('\n')+(errors.length>6?'\nほか '+(errors.length-6)+' 件':'');
+ if(directoryMode&&!importTarget.hasPaths)$('importError').textContent+=(errors.length?'\n':'')+'フォルダ構成を取得できなかったため、画像のみ登録できます。';
+}
+function renderImportRows(){
+ const frag=document.createDocumentFragment();
+ for(const d of importDraft){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';thumb.append(img);
+  const info=element('div','row-info');const orig=element('span','filename',d.relativePath||d.originalName);orig.title=d.relativePath||d.originalName;const field=element('input');field.value=d.name;field.maxLength=100;field.setAttribute('aria-label',d.originalName+' の画像名');const hint=element('div','row-note',d.note);field.oninput=()=>{d.name=field.value;d.note='';hint.textContent='';checkImportNames()};info.append(orig);if(autoFolderEnabled()){const label=element('span','import-category',d.categoryName?'フォルダ：'+d.categoryName:'未分類');label.title=label.textContent;info.append(label)}info.append(field,hint);d.hint=hint;
+  const remove=button('除外','remove',()=>{URL.revokeObjectURL(d.url);importDraft=importDraft.filter(x=>x!==d);refreshDirectorySettings();renderImportRows();$('importStatus').textContent=importDraft.length+' 件の登録候補'});row.append(thumb,info,remove);frag.append(row)
+ }$('importRows').replaceChildren(frag);checkImportNames()
+}
+function checkImportNames(){
+ if(!importTarget)return false;
+ const used=new Set(state.expressions.filter(e=>exprCharacter(state,e)===importTarget.characterId).map(e=>nameKey(e.name)));
+ let ok=!!importDraft.length&&!importBusy;
+ for(const d of importDraft){const n=cleanExpression(d.name),key=nameKey(n);const message=expressionNameError(n)||(used.has(key)?'同じキャラクター内で画像名が重複しています。':'');if(message)ok=false;else used.add(key);
+  if(d.hint){d.hint.textContent=message||d.note;d.hint.className='row-note'+(message?' error':'')}
+ }
+ $('importSubmit').disabled=!ok;$('importSubmit').textContent=importDraft.length?importDraft.length+' 件を登録':'登録する';return ok
+}
+$('importForm').onsubmit=async event=>{
+ event.preventDefault();if(!importTarget||!checkImportNames()||importBusy)return;
+ const automatic=autoFolderEnabled(),target={...importTarget,automatic,folderId:importTarget.assetKind==='expression'&&!automatic?$('importFolder').value:''},draft=importDraft.map(d=>({id:d.id,name:cleanExpression(d.name),mime:d.mime,originalName:d.originalName,categoryName:d.categoryName,blob:d.blob}));importBusy=true;$('importSubmit').disabled=true;$('importSubmit').dataset.saving='true';
+ $('importClose').disabled=true;$('importCancel').disabled=true;$('importFolder').disabled=true;$('importAutoFolder').disabled=true;$('importStatus').textContent='保存しています…';
+ const ok=await queueMutation(s=>{
+  const o=outfitBy(s,target.outfitId);if(!o||o.characterId!==target.characterId)throw Error('登録先の衣装が見つかりません。');
+  if(!automatic&&!validFolder(s,target.outfitId,target.folderId))throw Error('登録先フォルダが見つかりません。');
+  const categories=new Map(outfitFolders(s,o.id).map(f=>[nameKey(f.name),f.id]));
+  for(const d of draft){
+   if(expressionNameError(d.name)||nameConflict(s,target.characterId,d.name))throw Error('画像名が重複または無効です。');
+   let dest=target.folderId;
+   if(automatic){dest='';if(d.categoryName){const key=nameKey(d.categoryName);dest=categories.get(key)||'';if(!dest){const error=folderNameError(s,o.id,d.categoryName);if(error)throw Error(error);dest=id();s.folders.push({id:dest,outfitId:o.id,name:d.categoryName});categories.set(key,dest)}}}
+   s.expressions.push({id:d.id,outfitId:o.id,name:d.name,mime:d.mime,originalName:d.originalName,assetKind:target.assetKind,...(dest?{folderId:dest}:{})})
+  }
+ },{puts:draft.map(d=>[d.id,d.blob]),after:()=>{prefs.character=target.characterId;prefs.outfit=target.outfitId;prefs.assetKind=target.assetKind;resetOrganize();if(automatic)storeFolderFilter('');else if(target.assetKind==='expression'&&(target.folderId||folderFilter()))storeFolderFilter(target.folderId||FOLDER_NONE);resetFilters()}});
+ importBusy=false;$('importSubmit').dataset.saving='false';$('importClose').disabled=false;$('importCancel').disabled=false;$('importFolder').disabled=false;refreshDirectorySettings();
+ if(ok){clearImport();$('importDialog').close();notify(draft.length+' 件の'+kindLabel(target.assetKind)+'を登録しました')}else{$('importError').textContent='保存できませんでした。データは変更されていません。';$('importStatus').textContent='再試行できます。';checkImportNames()}
+};
+function transferDrag(event,expressionId){
+ const e=expressionBy(state,expressionId),entry=cache.get(expressionId),dt=event.dataTransfer;
+ if(!e||!entry||!dt){event.preventDefault();notify('画像の読み込み後にドラッグしてください。');return}
+ try{const file=new File([entry.blob],uploadName(e),{type:e.mime});let added=false,download=false;dt.effectAllowed='copy';try{dt.clearData()}catch{}
+  try{added=!!dt.items?.add(file)}catch{}
+  try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);download=true}catch{}
+  try{dt.setData('text/uri-list',entry.url)}catch{}
+  if(!added&&!download){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の画像保存を利用してください。');return}
+  cardDragActive=true;
+ }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から画像を保存してください。')}
+}
+document.addEventListener('dragover',event=>{if(!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
+document.addEventListener('dragleave',event=>{if(!event.relatedTarget)$('gallerySection').classList.remove('drag-over')});
+function readDropEntry(entry){return new Promise((resolve,reject)=>entry.file(resolve,reject))}
+function readDropBatch(reader){return new Promise((resolve,reject)=>reader.readEntries(resolve,reject))}
+async function collectDroppedEntries(entries){
+ const files=[],paths=new Map();
+ async function walk(entry,parents){
+  if(entry.isFile){const file=await readDropEntry(entry);files.push(file);if(parents.length)paths.set(file,[...parents,entry.name||file.name].join('/'));return}
+  if(!entry.isDirectory)return;
+  const reader=entry.createReader(),parts=[...parents,entry.name];
+  while(true){const batch=await readDropBatch(reader);if(!batch.length)break;for(const child of batch)await walk(child,parts)}
+ }
+ for(const entry of entries)await walk(entry,[]);
+ return {files,paths}
+}
+async function handleImportDrop(event){
+ if(cardDragActive){event.preventDefault();cardDragActive=false;return}
+ const dt=event.dataTransfer,files=[...(dt?.files||[])];
+ const entries=Array.from(dt?.items||[]).filter(item=>item.kind==='file').map(item=>{try{return item.webkitGetAsEntry?.()||null}catch{return null}}),directoryMode=entries.some(e=>e?.isDirectory);
+ if(!files.length&&!directoryMode)return;
+ event.preventDefault();$('gallerySection').classList.remove('drag-over');
+ if(page!=='palette'||!currentOutfit()||document.querySelector('dialog[open]')){notify('パレットで衣装を選んでから画像をドロップしてください。');return}
+ if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}
+ if(!directoryMode)return startImport(files);
+ const outfitId=prefs.outfit,kind=prefs.assetKind;directoryDropBusy=true;notify('フォルダを確認しています…');
+ let result;
+ try{
+  if(entries.some(e=>!e))throw Error('一部のファイルを読み取れませんでした。');
+  result=await collectDroppedEntries(entries);
+ }catch(e){notify('フォルダを読み込めませんでした。「フォルダ読込」から選択してください。');return}
+ finally{directoryDropBusy=false}
+ if(page!=='palette'||prefs.outfit!==outfitId||prefs.assetKind!==kind||document.querySelector('dialog[open]')){notify('選択先が変わったため、フォルダの読み込みを中止しました。');return}
+ if(!result.files.length){notify('フォルダに読み込めるファイルがありません。');return}
+ return startImport(result.files,kind,{directoryMode:true,paths:result.paths})
+}
+document.addEventListener('drop',handleImportDrop);
+async function copyText(value){
+ try{if(!navigator.clipboard?.writeText)throw Error('clipboard unavailable');await navigator.clipboard.writeText(value);return true}catch{}
+ const dialogs=[...document.querySelectorAll('dialog[open]')],host=dialogs.at(-1)||document.body,previous=document.activeElement,temp=element('textarea');
+ temp.value=value;temp.setAttribute('readonly','');Object.assign(temp.style,{position:'fixed',left:'0',top:'0',opacity:'0',pointerEvents:'none',fontSize:'16px'});host.append(temp);temp.focus({preventScroll:true});temp.select();temp.setSelectionRange?.(0,value.length);let ok=false;
+ try{ok=document.execCommand('copy')}catch{}temp.remove();previous?.focus?.({preventScroll:true});if(ok)return true;
+ $('manualValue').value=value;if(!$('manualDialog').open)$('manualDialog').showModal();$('manualValue').focus();$('manualValue').select();$('manualValue').setSelectionRange?.(0,value.length);return false
+}
+$('manualClose').onclick=()=>$('manualDialog').close();$('manualValue').onclick=()=>$('manualValue').select();
+function markCopyFeedback(key){
+ const previous=copyFeedback.get(key);if(previous)clearTimeout(previous.timer);
+ const token={timer:0};copyFeedback.set(key,token);
+ function update(active){
+  for(const card of $('gallery').children){if(card.dataset.expressionId!==key)continue;
+   card.classList.toggle('copied',active);const target=card.querySelector('.card-copy');if(target)target.textContent=active?'✓ 完了':'コピー';
+  }
+ }
+ update(true);
+ token.timer=setTimeout(()=>{if(copyFeedback.get(key)===token){copyFeedback.delete(key);update(false)}},1200);
+}
+async function copyExpression(key){
+ const e=expressionBy(state,key);if(!e)return false;
+ const text='@'+e.name,sc=currentScenario()?.id,record=prefs.autoRecord&&!!sc;
+ if(!await copyText(text))return false;
+ markCopyFeedback(key);notify(text+' をコピーしました');
+ if(record){
+  const ok=await queueMutation(s=>recordUse(s,sc,key,true));
+  if(ok)notify(text+' をコピー・使用済みに記録');else notify(text+' をコピーしました（使用記録は保存できませんでした）')
+ }return true
+}
+async function toggleUsed(scenarioId,expressionId){
+ const ok=await queueMutation(s=>{
+  if(!scenarioBy(s,scenarioId)||!expressionBy(s,expressionId))return false;
+  if(usedRecord(s,scenarioId,expressionId))removeUse(s,scenarioId,expressionId);else recordUse(s,scenarioId,expressionId)
+ });if(ok)notify(usedRecord(state,scenarioId,expressionId)?'使用済みに記録しました':'使用済みを解除しました')
+}
+function refreshDetailHistory(){
+ const e=expressionBy(state,detailId);if(!e)return;$('detailTitle').textContent='@'+e.name;renderCoverSettings(e);
+ const o=outfitBy(state,e.outfitId),c=characterBy(state,o.characterId);$('detailPath').textContent=c.name+' / '+o.name+' / '+kindLabel(assetKind(e))+(folderOf(e)?' / '+(folderBy(state,folderOf(e))?.name||''):'');
+ const rows=state.usages.filter(u=>u.expressionId===e.id).sort((a,b)=>b.updatedAt-a.updatedAt);const list=$('detailHistoryList');list.replaceChildren();
+ if(!rows.length)list.append(element('li','','まだ使用記録はありません'));
+ else for(const u of rows)list.append(element('li','',scenarioBy(state,u.scenarioId).name+'　'+formatTime(u.updatedAt)));
+}
+async function openDetail(key){
+ const e=expressionBy(state,key);if(!e)return;detailId=key;$('detailName').value=e.name;$('detailAssetKind').value=assetKind(e);$('detailError').textContent='';$('detailStatus').textContent='';$('detailImage').removeAttribute('src');$('detailImage').alt=e.name;
+ $('renameSubmit').disabled=writeBlocked;$('detailDelete').disabled=writeBlocked;setDetailFolder(e);refreshDetailHistory();
+ if(!$('detailDialog').open)$('detailDialog').showModal();
+ try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
+}
+$('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
+$('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=()=>{cardDragActive=false};
+$('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
+$('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
+function setDetailFolder(e){
+ const kind=$('detailAssetKind').value;$('detailFolderField').hidden=kind!=='expression';
+ setOptions($('detailFolder'),folderChoices(e.outfitId),folderOf(e));$('detailFolder').disabled=writeBlocked
+}
+$('detailAssetKind').onchange=()=>{const e=expressionBy(state,detailId);if(e){$('detailFolderField').hidden=$('detailAssetKind').value!=='expression'}};
+$('renameForm').onsubmit=async event=>{
+ event.preventDefault();const key=detailId,e=expressionBy(state,key);if(!e)return;const name=cleanExpression($('detailName').value),kind=$('detailAssetKind').value==='portrait'?'portrait':'expression';const error=expressionNameError(name)||(nameConflict(state,exprCharacter(state,e),name,key)?'同じキャラクター内で画像名が重複しています。':'');if(error){$('detailError').textContent=error;return}
+ const newFolder=kind==='expression'?$('detailFolder').value:'';
+ if(!validFolder(state,e.outfitId,newFolder)){$('detailError').textContent='フォルダが見つかりません。';return}
+ if(name===e.name&&kind===assetKind(e)&&newFolder===folderOf(e)){$('detailName').value=name;$('detailError').textContent='';return}
+ $('renameSubmit').disabled=true;
+ const ok=await queueMutation(s=>{const current=expressionBy(s,key);if(!current)throw Error('画像が見つかりません。');if(nameConflict(s,exprCharacter(s,current),name,key))throw Error('画像名が重複しています。');if(!validFolder(s,current.outfitId,newFolder))throw Error('フォルダが見つかりません。');current.name=name;current.assetKind=kind;assignFolder(current,newFolder)},{after:()=>{if(page==='palette'&&prefs.outfit===e.outfitId&&(kind!==assetKind(e)||newFolder!==folderOf(e))){prefs.assetKind=kind;resetOrganize();if(kind==='expression'&&folderFilter())storeFolderFilter(newFolder||FOLDER_NONE);resetFilters()}}});
+ $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
+};
+function downloadBlob(blob,name){
+ const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
+}
+$('detailDownload').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;try{const entry=await loadImage(e.id);downloadBlob(entry.blob,uploadName(e));$('detailStatus').textContent='画像の保存を開始しました。';notify('画像の保存を開始しました')}catch{notify('画像を保存できませんでした。')}};
+$('detailDelete').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;const uses=state.usages.filter(u=>u.expressionId===e.id).length;if(!await askConfirm('「@'+e.name+'」を削除しますか？'+(uses?'\n使用記録 '+uses+' 件も削除されます。':'')+'\nこの操作は取り消せません。'))return;
+ const ok=await queueMutation(s=>removeExpression(s,e.id),{deletes:[e.id]});if(ok){if($('detailDialog').open)$('detailDialog').close();notify('画像を削除しました')}};
+function blobDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
+function fromDataUrl(value,mime){
+ if(typeof value!=='string'||!value.startsWith('data:'+mime+';base64,'))throw Error('画像データの形式が正しくありません。');
+ const raw=atob(value.slice(value.indexOf(',')+1)),bytes=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)bytes[i]=raw.charCodeAt(i);return new Blob([bytes],{type:mime})
+}
+async function buildBackup(){
+ await mutationTail;const snapshot=clone(state),images=[];
+ for(let i=0;i<snapshot.expressions.length;i++){const e=snapshot.expressions[i];$('settingsStatus').textContent='画像 '+(i+1)+' / '+snapshot.expressions.length+' 件を書き出しています…';const blob=await readStore('images',e.id);if(!(blob instanceof Blob))throw Error(e.name+' の画像が見つかりません。');images.push({id:e.id,data:await blobDataUrl(blob)})}
+ return {kind:BACKUP_KIND,version:BACKUP_VERSION,exportedAt:new Date().toISOString(),state:snapshot,images}
+}
+async function validateBackup(raw){
+ if(!raw||raw.kind!==BACKUP_KIND||![1,BACKUP_VERSION].includes(raw.version)||!Array.isArray(raw.images))throw Error('この新規版で書き出したバックアップを選択してください。');
+ const s=validateState(clone(raw.state));const imageMap=new Map();for(const img of raw.images){if(!img||typeof img.id!=='string'||imageMap.has(img.id))throw Error('画像データが重複しています。');imageMap.set(img.id,img.data)}
+ if(imageMap.size!==s.expressions.length)throw Error('画像数が一致しません。');
+ const puts=[];for(let i=0;i<s.expressions.length;i++){const exp=s.expressions[i];$('settingsStatus').textContent='バックアップを確認中… '+(i+1)+' / '+s.expressions.length;const blob=fromDataUrl(imageMap.get(exp.id),exp.mime);if(await imageMime(blob)!==exp.mime)throw Error('画像形式が一致しません。');const url=URL.createObjectURL(blob);try{await decodeImageUrl(url)}finally{URL.revokeObjectURL(url)}puts.push([exp.id,blob])}
+ return {s,puts}
+}
+function settingsLock(on){settingsBusy=on;$('backupButton').disabled=on||!ready;$('restoreButton').disabled=on||!ready||writeBlocked;$('settingsClose').disabled=on}
+$('settingsOpen').onclick=()=>{$('settingsStatus').textContent='';settingsLock(false);$('settingsDialog').showModal()};
+$('settingsClose').onclick=()=>{if(!settingsBusy)$('settingsDialog').close()};$('settingsDialog').addEventListener('cancel',e=>{if(settingsBusy)e.preventDefault()});
+$('theme').onchange=()=>{prefs.theme=$('theme').value;putPrefs();applyTheme()};
+$('backupButton').onclick=async()=>{
+ if(settingsBusy||!ready)return;settingsLock(true);$('settingsStatus').textContent='バックアップを作成しています…';
+ try{const backup=await buildBackup(),stamp=new Date().toISOString().slice(0,10);downloadBlob(new Blob([JSON.stringify(backup)],{type:'application/json'}),'表情差分パレット_'+stamp+'.json');$('settingsStatus').textContent='ダウンロードを開始しました。'}catch(e){$('settingsStatus').textContent='書き出し失敗：'+e.message}finally{settingsLock(false)}
+};
+$('restoreButton').onclick=()=>{if(!settingsBusy&&ready&&!writeBlocked)$('restoreFile').click()};
+$('restoreFile').onchange=async()=>{
+ const file=$('restoreFile').files[0];$('restoreFile').value='';if(!file||settingsBusy)return;
+ settingsLock(true);$('settingsStatus').textContent='バックアップを確認しています…';
+ try{const {s,puts}=await validateBackup(JSON.parse(await file.text()));
+  if(!await askConfirm('バックアップから復元しますか？\nキャラクター '+s.characters.length+' 件、衣装 '+s.outfits.length+' 件、差分 '+s.expressions.length+' 件。\n現在のデータはすべて置き換わります。必要なら先にバックアップを保存してください。','復元する')){$('settingsStatus').textContent='復元をキャンセルしました。';return}
+  const ok=await queueMutation(next=>{for(const key of ['characters','outfits','expressions','scenarios','usages','folders'])next[key]=clone(s[key])},{puts,replaceImages:true,after:()=>{prefs.character='';prefs.outfit='';prefs.scenario='';prefs.historyScenario='';prefs.historyCharacter='';prefs.lastOutfits=Object.create(null);prefs.folderByOutfit=Object.create(null);resetOrganize();resetFilters()}});
+  $('settingsStatus').textContent=ok?'復元しました。':'復元できませんでした。現在のデータは変更されていません。'
+ }catch(e){$('settingsStatus').textContent='復元失敗：'+e.message}finally{settingsLock(false)}
+};
+function openGuide(){if(!$('guideDialog').open)$('guideDialog').showModal()}
+$('transferHelp').onclick=openGuide;$('guideFromSettings').onclick=openGuide;$('guideClose').onclick=()=>$('guideDialog').close();
+async function init(){
+ getPrefs();applyTheme();$('main').inert=true;updateSaveState();
+ try{db=await openDatabase();const data=await readStore('meta','state');state=data?validateState(data):emptyState();
+  db.onversionchange=()=>{db.close();db=null;writeBlocked=true;warn('保存先が別の画面で更新されました。再読み込みしてください。');updateSaveState()};
+  ready=true;syncSelection();render();$('main').inert=false;updateSaveState();reveal($(page+'Page'),{duration:240,offset:7})
+ }catch(e){console.error(e);writeBlocked=true;ready=false;warn('データを開けませんでした。ブラウザでHTMLを直接開き直してください。 '+e.message);$('main').inert=false;render();updateSaveState()}
+}
+// The visual navigation index derives from the same persisted metadata as the palette.
+
+let libraryIndexState=null,libraryIndexValue=null,pickerKind='',pickerPage=0,pickerSortByKind={character:'registration',outfit:'registration',scenario:'registration'};
+let selectionCoverIds=new Set(),pickerCoverIds=new Set(),thumbSequence=0;
+function libraryIndex(){
+ if(libraryIndexState===state&&libraryIndexValue)return libraryIndexValue;
+ const counters=()=>({count:0,portraitCount:0,expressionCount:0,first:null,firstPortrait:null});
+ const chars=new Map(state.characters.map(c=>[c.id,{item:c,outfits:[],...counters()}]));
+ const outfits=new Map(state.outfits.map(o=>[o.id,{item:o,...counters()}]));
+ const expressions=new Map(state.expressions.map(e=>[e.id,e]));
+ const scenarios=new Map(state.scenarios.map(sc=>[sc.id,{item:sc,count:0,characters:new Set(),byOutfit:new Map()}]));
+ const accumulate=(entry,e)=>{if(!entry)return;entry.count++;if(!entry.first)entry.first=e;if(assetKind(e)==='portrait'){entry.portraitCount++;if(!entry.firstPortrait)entry.firstPortrait=e}else entry.expressionCount++};
+ for(const o of state.outfits)chars.get(o.characterId)?.outfits.push(o);
+ for(const e of state.expressions){const o=outfits.get(e.outfitId);if(!o)continue;accumulate(o,e);accumulate(chars.get(o.item.characterId),e)}
+ for(const u of state.usages){const sc=scenarios.get(u.scenarioId),e=expressions.get(u.expressionId),o=e&&outfits.get(e.outfitId);if(!sc||!e||!o)continue;sc.count++;sc.characters.add(o.item.characterId);sc.byOutfit.set(e.outfitId,(sc.byOutfit.get(e.outfitId)||0)+1)}
+ libraryIndexState=state;libraryIndexValue={chars,outfits,expressions,scenarios};return libraryIndexValue
+}
+function coverExpression(kind,entry,idx=libraryIndex()){
+ if(!entry||kind==='scenario')return null;const selected=idx.expressions.get(entry.item.coverId);
+ if(selected&&(kind==='outfit'?selected.outfitId===entry.item.id:idx.outfits.get(selected.outfitId)?.item.characterId===entry.item.id))return selected;
+ return entry.firstPortrait||entry.first
+}
+function toneFor(key){let value=0;for(const ch of String(key||''))value=(value*31+ch.charCodeAt(0))>>>0;return value%6}
+function metadataText(kind,entry){
+ if(!entry)return '';
+ if(kind==='scenario')return '使用キャラ '+entry.characters.size+' 人 ・ 使用画像 '+entry.count+' 件';
+ const counts='立ち絵 '+entry.portraitCount+' 件 ・ 差分 '+entry.expressionCount+' 件';
+ return kind==='character'?'衣装 '+entry.outfits.length+' 件 ・ '+counts:counts
+}
+function drawCover(host,kind,entry,cover){
+ const token=++thumbSequence;host._thumbToken=token;host.dataset.tone=String(toneFor(entry?.item.id));host.classList.remove('has-image');
+ const fallback=()=>{const first=entry?Array.from(entry.item.name.trim()).slice(0,2).join('')||'—':'—';
+  const initials=element('span','cover-initial',first);initials.setAttribute('aria-hidden','true');host.classList.remove('has-image');host.replaceChildren(initials)};
+ fallback();
+ if(!cover)return;
+ function show(data){
+  if(host._thumbToken!==token)return;const image=element('img');image.alt='';image.draggable=false;image.loading='lazy';image.decoding='async';
+  image.onerror=()=>{if(host._thumbToken===token)fallback()};image.src=data.url;
+  host.classList.add('has-image');host.replaceChildren(image)
+ }
+ const cached=cache.get(cover.id);if(cached)show(cached);else loadImage(cover.id).then(show).catch(()=>{})
+}
+
+function resetCharacterLibraryFilters(){characterPageIndex=0;$('characterLibrarySearch').value=''}
+function selectCharacterFromGallery(key){
+ if(!chooseCharacter(key))return;
+ preferAvailableKind();putPrefs();setPage('palette');$('paletteHeading').focus?.({preventScroll:true})
+}
+function renderCharacterGallery(){
+ const idx=libraryIndex(),all=[...idx.chars.values()],query=nameKey($('characterLibrarySearch').value.trim());
+ const filtered=query?all.filter(e=>nameKey(e.item.name).includes(query)):all.slice();
+ if(prefs.characterSort==='name')filtered.sort((a,b)=>a.item.name.localeCompare(b.item.name,'ja',{numeric:true}));
+ const size=prefs.characterPageSize,pages=Math.max(1,Math.ceil(filtered.length/size));
+ characterPageIndex=Math.max(0,Math.min(characterPageIndex,pages-1));
+ const shown=filtered.slice(characterPageIndex*size,(characterPageIndex+1)*size);
+ $('characterLibraryCount').textContent=query?filtered.length+' / '+all.length+' 人':all.length+' 人';
+ $('characterLibraryTools').hidden=!all.length;$('characterLibrarySort').value=prefs.characterSort;$('characterLibraryPageSize').value=String(size);
+ $('characterLibraryEmpty').hidden=all.length>0;$('characterLibraryNoMatches').hidden=!all.length||filtered.length>0;
+ $('characterLibraryAdd').hidden=!all.length;$('characterLibraryAdd').disabled=$('characterEmptyAdd').disabled=!ready||writeBlocked;
+ $('characterLibraryPages').hidden=pages<=1;$('characterLibraryPrev').disabled=characterPageIndex===0;$('characterLibraryNext').disabled=characterPageIndex>=pages-1;
+ $('characterLibraryPageLabel').textContent=(characterPageIndex+1)+' / '+pages;
+ characterGalleryCoverIds=new Set(shown.map(entry=>coverExpression('character',entry,idx)?.id).filter(Boolean));
+ const grid=$('characterLibraryGrid'),fragment=document.createDocumentFragment(),focusKey=document.activeElement?.dataset?.characterId;
+ let restoreFocus=null;
+ for(const entry of shown){
+  const c=entry.item,cover=coverExpression('character',entry,idx),current=c.id===prefs.character;
+  const card=button('','character-library-card',()=>selectCharacterFromGallery(c.id));card.dataset.characterId=c.id;
+  card.setAttribute('aria-label',c.name+'、'+metadataText('character',entry)+(current?'、現在のパレット':'')+'。パレットを開く');
+  card.title=c.name;
+  const thumb=element('span','cover-thumb character-art');drawCover(thumb,'character',entry,cover);
+  const art=element('span','character-art-wrap');art.append(thumb);
+  if(!cover){art.append(element('span','art-empty-caption','立ち絵未登録'))}
+  else if(assetKind(cover)==='expression'){art.append(element('span','art-empty-caption','表情差分'))}
+  if(current){card.classList.add('current-character');art.append(element('span','character-current-label','✓ 選択中'))}
+  const info=element('span','character-info'),name=element('strong','character-name',c.name),meta=element('span','character-meta');
+  meta.append(element('span','','衣装 '+entry.outfits.length),element('span','','立ち絵 '+entry.portraitCount),element('span','','差分 '+entry.expressionCount));
+  info.append(name,meta);card.append(art,info);fragment.append(card);
+  if(focusKey===c.id)restoreFocus=card
+ }
+ grid.replaceChildren(fragment);if(restoreFocus)restoreFocus.focus({preventScroll:true});trimCache()
+}
+$('characterLibraryAdd').onclick=$('characterEmptyAdd').onclick=()=>openEntity('character');
+$('characterLibrarySearch').oninput=()=>{characterPageIndex=0;renderCharacterGallery()};
+$('characterLibrarySort').onchange=()=>{prefs.characterSort=$('characterLibrarySort').value==='name'?'name':'registration';characterPageIndex=0;putPrefs();renderCharacterGallery();revealGrid($('characterLibraryGrid'))};
+$('characterLibraryClear').onclick=()=>{resetCharacterLibraryFilters();renderCharacterGallery();$('characterLibrarySearch').focus()};
+$('characterLibraryPageSize').onchange=()=>{const old=prefs.characterPageSize;prefs.characterPageSize=validPageSize($('characterLibraryPageSize').value,TABLE_PAGE_SIZES,36);characterPageIndex=Math.floor(characterPageIndex*old/prefs.characterPageSize);putPrefs();renderCharacterGallery();revealGrid($('characterLibraryGrid'))};
+$('characterLibraryPrev').onclick=()=>{characterPageIndex--;renderCharacterGallery();revealGrid($('characterLibraryGrid'));window.scrollTo({top:0,behavior:'auto'})};
+$('characterLibraryNext').onclick=()=>{characterPageIndex++;renderCharacterGallery();revealGrid($('characterLibraryGrid'));window.scrollTo({top:0,behavior:'auto'})};
+function renderVisualSelection(c,o){
+ const idx=libraryIndex(),char=c?idx.chars.get(c.id):null,outfit=o?idx.outfits.get(o.id):null,sc=currentScenario(),scenario=sc?idx.scenarios.get(sc.id):null;
+ const charCover=coverExpression('character',char,idx),outfitCover=coverExpression('outfit',outfit,idx);
+ selectionCoverIds=new Set([charCover?.id,outfitCover?.id].filter(Boolean));
+ $('characterTotal').textContent=state.characters.length+' 件';
+ $('outfitTotal').textContent=(char?.outfits.length||0)+' 件';
+ $('scenarioTotal').textContent=state.scenarios.length+' 件';
+ $('selectedScenarioName').textContent=sc?.name||'記録しない';$('selectedScenarioName').title=sc?.name||'';
+ $('selectedScenarioMeta').textContent=sc?(o?'この衣装：使用済み '+(scenario.byOutfit.get(o.id)||0)+' / '+outfit.count+' 件':metadataText('scenario',scenario)):'シナリオを選択して記録';
+ $('selectedScenarioThumb').dataset.tone=String(toneFor(sc?.id));$('scenarioPickerOpen').disabled=!ready;
+ $('scenarioPickerOpen').classList.toggle('is-active',!!sc);
+ $('selectedCharacterName').textContent=c?.name||'未登録';$('selectedCharacterName').title=c?.name||'';
+ $('selectedOutfitName').textContent=o?.name||'未登録';$('selectedOutfitName').title=o?.name||'';
+ $('selectedCharacterMeta').textContent=char?metadataText('character',char):'先にキャラクターを登録';
+ $('selectedOutfitMeta').textContent=outfit?metadataText('outfit',outfit):c?'衣装を登録してください':'キャラクターを選択してください';
+ $('characterPickerOpen').disabled=!ready||!c;$('outfitPickerOpen').disabled=!ready||!o;
+ drawCover($('selectedCharacterThumb'),'character',char,charCover);drawCover($('selectedOutfitThumb'),'outfit',outfit,outfitCover);
+}
+function chooseCharacter(key){
+ if(!characterBy(state,key))return false;
+ if(prefs.character===key)return true;
+ const old=currentOutfit();if(old&&old.characterId===prefs.character)prefs.lastOutfits[prefs.character]=old.id;
+ resetOrganize();prefs.character=key;prefs.outfit=prefs.lastOutfits[key]||'';syncSelection();preferAvailableKind();resetFilters();putPrefs();if(page==='palette'){renderPalette();revealPaletteImages()}return true
+}
+function chooseOutfit(key){
+ const newOutfit=outfitBy(state,key);if(!newOutfit||newOutfit.characterId!==prefs.character)return false;
+ if(prefs.outfit===key)return true;
+ resetOrganize();prefs.outfit=key;prefs.lastOutfits[prefs.character]=key;preferAvailableKind();resetFilters();putPrefs();renderPalette();revealPaletteImages();return true
+}
+function chooseScenario(key){if(key&&!scenarioBy(state,key))return false;prefs.scenario=key;pageIndex=0;$('useFilter').value='all';putPrefs();renderPalette();return true}
+function pickerEntries(){
+ const idx=libraryIndex(),all=pickerKind==='character'?[...idx.chars.values()]:pickerKind==='scenario'?[...idx.scenarios.values()]:(idx.chars.get(prefs.character)?.outfits||[]).map(o=>idx.outfits.get(o.id));
+ const query=nameKey($('libraryPickerSearch').value.trim());
+ const list=query?all.filter(entry=>nameKey(entry.item.name).includes(query)):all.slice();
+ if($('libraryPickerSort').value==='name')list.sort((a,b)=>a.item.name.localeCompare(b.item.name,'ja',{numeric:true}));
+ return {all,list,idx}
+}
+function openLibraryPicker(kind){
+ if(!ready||!['character','outfit','scenario'].includes(kind)||kind==='outfit'&&!currentCharacter())return;
+ pickerKind=kind;$('libraryPickerSearch').value='';$('libraryPickerSort').value=pickerSortByKind[kind];
+ $('libraryPickerTitle').textContent=({character:'キャラクター一覧',outfit:'衣装一覧',scenario:'シナリオ一覧'})[kind];
+ $('libraryPickerContext').textContent=kind==='outfit'?(currentCharacter()?.name||''):'';
+ $('libraryPickerAdd').textContent=({character:'＋ キャラクター',outfit:'＋ 衣装',scenario:'＋ シナリオ'})[kind];$('libraryPickerAdd').disabled=writeBlocked;
+ const {list}=pickerEntries(),selected=prefs[kind],index=list.findIndex(x=>x.item.id===selected);
+ pickerPage=Math.max(0,Math.floor(index/prefs.pickerPageSize));
+ $('libraryPicker').showModal();renderLibraryPicker(true,true);revealGrid($('libraryPickerGrid'));
+ // Avoid unexpectedly opening the on-screen keyboard on phones.
+ if(window.innerWidth>620)$('libraryPickerSearch').focus({preventScroll:true})
+}
+function closeLibraryPicker(){
+ pickerKind='';pickerCoverIds.clear();$('libraryPickerGrid').replaceChildren();
+ if($('libraryPicker').open)$('libraryPicker').close();trimCache()
+}
+function selectFromPicker(key){
+ const kind=pickerKind;if(!kind)return;
+ const ok=kind==='character'?chooseCharacter(key):kind==='outfit'?chooseOutfit(key):chooseScenario(key);
+ if(ok){closeLibraryPicker();$(kind+'PickerOpen').focus({preventScroll:true})}
+}
+function renderLibraryPicker(resetScroll=false,revealSelected=false){
+ if(!pickerKind||!$('libraryPicker').open)return;
+ const {all,list,idx}=pickerEntries(),size=prefs.pickerPageSize,count=Math.max(1,Math.ceil(list.length/size));$('libraryPickerPageSize').value=String(size);
+ pickerPage=Math.max(0,Math.min(pickerPage,count-1));
+ const shown=list.slice(pickerPage*size,(pickerPage+1)*size),selected=prefs[pickerKind];
+ $('libraryPickerNoScenario').hidden=pickerKind!=='scenario';$('libraryPickerNoScenario').setAttribute('aria-pressed',String(!prefs.scenario));
+ $('libraryPickerCount').textContent=list.length===all.length?all.length+' 件':list.length+' / '+all.length+' 件';$('libraryPickerEmpty').hidden=list.length>0;$('libraryPickerPages').hidden=count<=1;
+ $('libraryPickerPrev').disabled=pickerPage===0;$('libraryPickerNext').disabled=pickerPage>=count-1;$('libraryPickerPageLabel').textContent=(pickerPage+1)+' / '+count;
+ pickerCoverIds=new Set(shown.map(x=>coverExpression(pickerKind,x,idx)?.id).filter(Boolean));
+ const grid=$('libraryPickerGrid');grid.dataset.kind=pickerKind;const fragment=document.createDocumentFragment(),focusId=document.activeElement?.dataset?.pickerId;
+ let activeCard=null,focusCard=null;
+ for(const entry of shown){
+  const c=entry.item,isCurrent=c.id===selected,meta=metadataText(pickerKind,entry);
+  const card=button('','library-card',()=>selectFromPicker(c.id));card.dataset.pickerId=c.id;card.setAttribute('aria-pressed',String(isCurrent));
+  card.setAttribute('aria-label',c.name+'、'+meta+(isCurrent?'、選択中':''));card.title=c.name;
+  const thumb=element('span','cover-thumb picker-thumb'),info=element('span','library-card-info');
+  info.append(element('strong','',c.name),element('span','library-card-meta',meta));card.append(thumb,info);
+  if(isCurrent){card.append(element('span','selected-marker','✓ 選択中'));activeCard=card}
+  if(c.id===focusId)focusCard=card;
+  if(pickerKind==='scenario'){card.classList.add('scenario-card');thumb.className='scenario-thumb picker-scenario-thumb';thumb.dataset.tone=String(toneFor(c.id));thumb.append(element('i','scenario-symbol'));thumb.setAttribute('aria-hidden','true')}
+  else drawCover(thumb,pickerKind,entry,coverExpression(pickerKind,entry,idx));fragment.append(card)
+ }
+ grid.replaceChildren(fragment);
+ if(resetScroll){grid.scrollTop=0;if(revealSelected&&activeCard)requestAnimationFrame(()=>{if(activeCard.isConnected&&$('libraryPicker').open)activeCard.scrollIntoView({block:'nearest'})})}
+ if(focusCard)focusCard.focus({preventScroll:true});trimCache()
+}
+$('characterPickerOpen').onclick=()=>openLibraryPicker('character');
+$('outfitPickerOpen').onclick=()=>openLibraryPicker('outfit');
+$('scenarioPickerOpen').onclick=()=>openLibraryPicker('scenario');$('libraryPickerNoScenario').onclick=()=>selectFromPicker('');
+$('libraryPickerClose').onclick=closeLibraryPicker;
+$('libraryPicker').addEventListener('cancel',e=>{e.preventDefault();closeLibraryPicker()});
+$('libraryPicker').addEventListener('close',()=>{if(!$('libraryPicker').open){pickerKind='';pickerCoverIds.clear();$('libraryPickerGrid').replaceChildren();trimCache()}});
+$('libraryPickerSearch').oninput=()=>{pickerPage=0;renderLibraryPicker(true)};
+$('libraryPickerClear').onclick=()=>{$('libraryPickerSearch').value='';pickerPage=0;renderLibraryPicker(true);$('libraryPickerSearch').focus()};
+$('libraryPickerSort').onchange=()=>{if(pickerKind)pickerSortByKind[pickerKind]=$('libraryPickerSort').value;pickerPage=0;renderLibraryPicker(true)};
+$('libraryPickerPageSize').onchange=()=>{const old=prefs.pickerPageSize;prefs.pickerPageSize=validPageSize($('libraryPickerPageSize').value,TABLE_PAGE_SIZES,24);pickerPage=Math.floor(pickerPage*old/prefs.pickerPageSize);putPrefs();renderLibraryPicker(true)};
+$('libraryPickerPrev').onclick=()=>{pickerPage--;renderLibraryPicker(true)};
+$('libraryPickerNext').onclick=()=>{pickerPage++;renderLibraryPicker(true)};
+$('libraryPickerAdd').onclick=()=>{const kind=pickerKind;if(kind){closeLibraryPicker();openEntity(kind)}};
+function renderCoverSettings(e){
+ const o=outfitBy(state,e.outfitId),c=o&&characterBy(state,o.characterId);
+ for(const [id,owner,label] of [['setCharacterCover',c,'キャラクター'],['setOutfitCover',o,'衣装']]){
+  const active=owner?.coverId===e.id;$(id).setAttribute('aria-pressed',String(active));$(id).disabled=writeBlocked||!owner;
+  $(id).textContent=active?'✓ '+label+'設定済み':label+'に設定';$(id).title=active?'押すと自動選択に戻ります':'この画像を'+label+'の代表画像に設定します'
+ }
+}
+async function toggleCover(kind){
+ const key=detailId,e=expressionBy(state,key);if(!e||writeBlocked)return false;
+ const o=outfitBy(state,e.outfitId),c=o&&characterBy(state,o.characterId),owner=kind==='character'?c:o;if(!owner)return false;
+ const unset=owner.coverId===key,label=kind==='character'?'キャラクター':'衣装',targetId=owner.id;
+ $('setCharacterCover').disabled=true;$('setOutfitCover').disabled=true;
+ const ok=await queueMutation(s=>{
+  const source=expressionBy(s,key),target=kind==='character'?characterBy(s,targetId):outfitBy(s,targetId);
+  if(!source||!target||(kind==='character'?exprCharacter(s,source)!==targetId:source.outfitId!==targetId))throw Error('代表画像の対象が見つかりません。');
+  if(unset)delete target.coverId;else target.coverId=key
+ });
+ const current=expressionBy(state,detailId);if(current)renderCoverSettings(current);
+ if(ok){const message=unset?label+'の代表画像を自動選択に戻しました。':label+'の代表画像を設定しました。';if(detailId===key)$('detailStatus').textContent=message;notify(message)}
+ return ok
+}
+$('setCharacterCover').onclick=()=>toggleCover('character');$('setOutfitCover').onclick=()=>toggleCover('outfit');
+
+window.addEventListener('beforeunload',e=>{if(savingCount||importBusy||importDraft.length||settingsBusy){e.preventDefault();e.returnValue=''}});
+init();
+</script>
+</body>
+</html>
