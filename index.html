@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
 <script src="./pwa.js" defer></script>
+<script src="./drive-config.js"></script>
 
 <style>:root{color-scheme:light;--page:#f5f6fa;--surface:#fff;--sub:#f8f9fc;--ink:#232d43;--muted:#657187;--line:#dfe4ed;--line-soft:#ebedf2;--accent:#4e609e;--accent-hover:#41518b;--accent-bg:#eef0fb;--accent-text:#42538e;--success:#287a5e;--success-bg:#e5f4ed;--danger:#aa3b49;--danger-bg:#fff0f0;--shadow:0 2px 8px #25334e0a;--dialog-shadow:0 18px 60px #17233135;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans JP","Meiryo",sans-serif;font-size:14px;line-height:1.55}
 :root[data-theme=dark]{color-scheme:dark;--page:#171e29;--surface:#222c3a;--sub:#293544;--ink:#e9eef8;--muted:#afbbce;--line:#3c4a5e;--line-soft:#303d4e;--accent:#7690cb;--accent-hover:#8ba3db;--accent-bg:#344661;--accent-text:#e2eaff;--success:#8bd4b3;--success-bg:#29483a;--danger:#ffadb4;--danger-bg:#503139;--shadow:0 2px 8px #0002;--dialog-shadow:0 18px 60px #0006}
@@ -1204,7 +1205,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <div class="settings-buttons"><button id="pwaInstall" type="button" class="button quiet" aria-controls="pwaHelp" aria-expanded="false">アプリの追加方法</button></div>
     <div id="pwaHelp" class="pwa-help" hidden><p id="pwaInstructions"></p><p class="muted">登録したデータはこのブラウザ・端末内に保存されます。追加後にデータが表示されない場合は、バックアップから復元してください。</p></div>
   </section>
-  <section class="settings-section"><h3>データ</h3><p class="subtle">画像や使用履歴は、このブラウザの中に保存されます。端末間の移行や紛失防止にはバックアップを使用してください。</p><div class="settings-buttons"><button id="backupButton" type="button" class="button quiet">バックアップを書き出す</button><button id="restoreButton" type="button" class="button quiet">バックアップから復元</button></div><p id="settingsStatus" class="subtle" role="status"></p></section>
+  <section class="settings-section"><h3>データ</h3><p class="subtle">画像や使用履歴は、このブラウザの中に保存されます。Googleドライブ同期で端末間の共有が可能です。紛失防止にはバックアップもご利用ください。</p><div class="settings-buttons"><button id="backupButton" type="button" class="button quiet">バックアップを書き出す</button><button id="restoreButton" type="button" class="button quiet">バックアップから復元</button></div><p id="settingsStatus" class="subtle" role="status"></p></section>
   <section class="settings-section"><h3>使い方</h3><button id="guideFromSettings" class="button quiet" type="button">操作ガイド</button></section>
 </dialog>
 <dialog id="guideDialog" aria-labelledby="guideTitle">
@@ -1216,7 +1217,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。差分名（例：笑顔）をファイル名（例：笑顔.png）として渡します。ブラウザやココフォリアの取り込み方法によって、直接転送やタイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で同じ名前の画像を保存して取り込んでください。必要なら「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
-    <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。別端末との自動同期はされません。設定からバックアップを保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
+    <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
   </div>
 </dialog>
 <dialog id="manualDialog" aria-labelledby="manualTitle">
@@ -1229,7 +1230,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <div id="toast" class="toast" role="status" hidden></div>
 <script>'use strict';
 const $=id=>document.getElementById(id);
-const DB_NAME='ExpressionPaletteFresh_2026', DB_VERSION=1, BACKUP_KIND='ExpressionPaletteFresh', BACKUP_VERSION=2;
+const DB_NAME='ExpressionPaletteFresh_2026', DB_VERSION=2, BACKUP_KIND='ExpressionPaletteFresh', BACKUP_VERSION=2;
 const TABLE_PAGE_SIZES=[12,24,36,60],GALLERY_PAGE_SIZES=[12,24,36,60,120];
 const TYPES={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
 const emptyState=()=>({rev:0,characters:[],outfits:[],expressions:[],scenarios:[],usages:[],folders:[]});
@@ -1385,7 +1386,7 @@ function openDatabase(){
  return new Promise((resolve,reject)=>{
   if(!globalThis.indexedDB){reject(Error('IndexedDBを利用できません。'));return}
   const req=indexedDB.open(DB_NAME,DB_VERSION);
-  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('images'))d.createObjectStore('images')};
+  req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta');if(!d.objectStoreNames.contains('images'))d.createObjectStore('images');for(const name of ['syncHashes','syncStage','syncRecovery'])if(!d.objectStoreNames.contains(name))d.createObjectStore(name)};
   req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||Error('保存先を開けません。'));req.onblocked=()=>reject(Error('別のタブを閉じて再読み込みしてください。'))
  })
 }
@@ -1397,20 +1398,31 @@ function readStore(store,key){return new Promise((resolve,reject)=>{
 function writeState(next,expected,{puts=[],deletes=[],replaceImages=false}={}){
  return new Promise((resolve,reject)=>{
   let tx,reason=null;
-  try{tx=db.transaction(['meta','images'],'readwrite')}catch(e){reject(e);return}
+  try{tx=db.transaction(['meta','images','syncHashes'],'readwrite')}catch(e){reject(e);return}
   tx.oncomplete=()=>resolve();tx.onabort=()=>reject(reason||tx.error||Error('保存できませんでした。'));tx.onerror=()=>{};
-  const meta=tx.objectStore('meta'),images=tx.objectStore('images'),req=meta.get('state');
+  const meta=tx.objectStore('meta'),images=tx.objectStore('images'),hashes=tx.objectStore('syncHashes'),req=meta.get('state');
   req.onsuccess=()=>{
    try{
     const actual=req.result?.rev??0;if(actual!==expected){reason=Error('別のタブでデータが変更されました。再読み込みしてから操作してください。');reason.code='conflict';tx.abort();return}
-    if(replaceImages)images.clear();for(const key of deletes)images.delete(key);for(const [key,blob] of puts)images.put(blob,key);
+    if(replaceImages){images.clear();hashes.clear()}for(const key of deletes){images.delete(key);hashes.delete(key)}for(const [key,blob] of puts){images.put(blob,key);hashes.delete(key)}
     meta.put(next,'state')
    }catch(e){reason=e;try{tx.abort()}catch{}}
   }
  })
 }
-function releaseImage(key){const entry=cache.get(key);if(entry)URL.revokeObjectURL(entry.url);cache.delete(key)}
-function resetImageCache(){for(const token of copyFeedback.values())clearTimeout(token.timer);copyFeedback.clear();imageGeneration++;for(const key of cache.keys())releaseImage(key);loadingImages.clear()}
+// Defer original image reads until the card is near the viewport. Keep drag transfers on original bytes.
+const lazyImageTasks=new Map(),lazyImageQueue=[];let lazyImageRunning=0;
+function flushLazyImages(){while(lazyImageRunning<3&&lazyImageQueue.length){const t=lazyImageQueue.shift();if(!t.host.isConnected||t.host._lazyImageToken!==t.token)continue;lazyImageRunning++;Promise.resolve().then(t.fn).catch(()=>{}).finally(()=>{lazyImageRunning--;flushLazyImages()})}}
+const lazyImageObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(!e.isIntersecting)continue;const t=lazyImageTasks.get(e.target);lazyImageObserver.unobserve(e.target);lazyImageTasks.delete(e.target);if(t){lazyImageQueue.push(t);flushLazyImages()}}},{rootMargin:'220px'}):null;
+let lazyImageToken=0;
+function nearViewport(host,fn){const token=++lazyImageToken;host._lazyImageToken=token;queueMicrotask(()=>{if(!host.isConnected||host._lazyImageToken!==token)return;for(const [node] of lazyImageTasks){if(!node.isConnected){lazyImageObserver?.unobserve(node);lazyImageTasks.delete(node)}}const t={host,token,fn};if(lazyImageObserver){lazyImageTasks.set(host,t);lazyImageObserver.observe(host)}else{lazyImageQueue.push(t);flushLazyImages()}})}
+// Only gallery cover art gets a display-only thumbnail. Originals remain untouched for drag and download.
+const coverThumbCache=new Map();
+function clearCoverThumb(key){const previous=coverThumbCache.get(key);if(previous){URL.revokeObjectURL(previous.url);coverThumbCache.delete(key)}}
+async function loadCoverThumb(key){if(coverThumbCache.has(key)){const c=coverThumbCache.get(key);coverThumbCache.delete(key);coverThumbCache.set(key,c);return c}if(!globalThis.createImageBitmap)return loadImage(key);const generation=imageGeneration,blob=await readStore('images',key);if(!(blob instanceof Blob))throw Error('画像が見つかりません。');let bitmap;try{bitmap=await createImageBitmap(blob);const ratio=Math.min(1,320/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=canvas.getContext('2d');if(!ctx)throw Error('サムネイル不可');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);const thumb=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));if(!thumb)throw Error('サムネイル不可');if(generation!==imageGeneration||!expressionBy(state,key))throw Error('画像が更新されました。');const entry={url:URL.createObjectURL(thumb)};clearCoverThumb(key);coverThumbCache.set(key,entry);for(const k of coverThumbCache.keys()){if(coverThumbCache.size<=160)break;if(!characterGalleryCoverIds.has(k)&&!selectionCoverIds.has(k)&&!pickerCoverIds.has(k))clearCoverThumb(k)}return entry}catch(e){if(generation!==imageGeneration)throw e;return loadImage(key)}finally{bitmap?.close()}}
+
+function releaseImage(key){clearCoverThumb(key);const entry=cache.get(key);if(entry)URL.revokeObjectURL(entry.url);cache.delete(key)}
+function resetImageCache(){for(const key of coverThumbCache.keys())clearCoverThumb(key);for(const token of copyFeedback.values())clearTimeout(token.timer);copyFeedback.clear();imageGeneration++;for(const key of cache.keys())releaseImage(key);loadingImages.clear()}
 function trimCache(){
  if(cache.size<=180)return;
  for(const key of cache.keys()){if(cache.size<=180)break;if(!galleryVisible.has(key)&&!characterGalleryCoverIds.has(key)&&!selectionCoverIds.has(key)&&!pickerCoverIds.has(key)&&key!==detailId)releaseImage(key)}
@@ -1550,7 +1562,7 @@ function buildCard(e,scId){
  wrap.append(img,placeholder);card.append(wrap);
  const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
  if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
- else loadImage(e.id).then(set).catch(()=>{placeholder.textContent='画像を表示できません'});
+ else nearViewport(card,()=>loadImage(e.id).then(set).catch(()=>{placeholder.textContent='画像を表示できません'}));
  img.onerror=()=>{img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
  const body=element('div','card-body'),name=element('div','card-name','@'+e.name);name.title='@'+e.name;
  if(assetKind(e)==='expression'&&!folderFilter()&&outfitFolders(state,e.outfitId).length){const tag=element('span','card-folder-name',folderBy(state,folderOf(e))?.name||'未分類');tag.title=tag.textContent;body.append(tag)}
@@ -1878,7 +1890,7 @@ async function startImport(files,kind=prefs.assetKind,{directoryMode=false,paths
 }
 function renderImportRows(){
  const frag=document.createDocumentFragment();
- for(const d of importDraft){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';thumb.append(img);
+ for(const d of importDraft){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';img.loading='lazy';img.decoding='async';thumb.append(img);
   const info=element('div','row-info');const orig=element('span','filename',d.relativePath||d.originalName);orig.title=d.relativePath||d.originalName;const field=element('input');field.value=d.name;field.maxLength=100;field.setAttribute('aria-label',d.originalName+' の画像名');const hint=element('div','row-note',d.note);field.oninput=()=>{d.name=field.value;d.note='';hint.textContent='';checkImportNames()};info.append(orig);if(autoFolderEnabled()){const label=element('span','import-category',d.categoryName?'フォルダ：'+d.categoryName:'未分類');label.title=label.textContent;info.append(label)}info.append(field,hint);d.hint=hint;
   const remove=button('除外','remove',()=>{URL.revokeObjectURL(d.url);importDraft=importDraft.filter(x=>x!==d);refreshDirectorySettings();renderImportRows();$('importStatus').textContent=importDraft.length+' 件の登録候補'});row.append(thumb,info,remove);frag.append(row)
  }$('importRows').replaceChildren(frag);checkImportNames()
@@ -2113,7 +2125,7 @@ function drawCover(host,kind,entry,cover){
   image.onerror=()=>{if(host._thumbToken===token)fallback()};image.src=data.url;
   host.classList.add('has-image');host.replaceChildren(image)
  }
- const cached=cache.get(cover.id);if(cached)show(cached);else loadImage(cover.id).then(show).catch(()=>{})
+ const cached=coverThumbCache.get(cover.id);if(cached)show(cached);else nearViewport(host,()=>loadCoverThumb(cover.id).then(show).catch(()=>{}))
 }
 
 function resetCharacterLibraryFilters(){characterPageIndex=0;$('characterLibrarySearch').value=''}
@@ -2283,6 +2295,332 @@ $('setCharacterCover').onclick=()=>toggleCover('character');$('setOutfitCover').
 
 window.addEventListener('beforeunload',e=>{if(savingCount||importBusy||importDraft.length||settingsBusy){e.preventDefault();e.returnValue=''}});
 init();
+/* Google Drive sync v3: staged large-image sync, retries, progress, account guard. */
+function installTRPGDriveSync(adapter){
+ const scope='https://www.googleapis.com/auth/drive.appdata', api='https://www.googleapis.com/drive/v3/', upload='https://www.googleapis.com/upload/drive/v3/files', key='trpg-drive-sync:'+adapter.app+':v1', clientKey='trpg-drive-sync:oauth-client-id';
+ const idRx=/^[\w-]{1,120}$/, hashRx=/^[a-f0-9]{64}$/;
+ const rawGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
+ const parseBase=()=>{try{return JSON.parse(rawGet(key))}catch{return null}};
+ let token='', expires=0, account=null, clientId='', busy=false, sdkPromise=null, conflict=null, connectedClient='';
+ const ownerKey=key+':owner',wifiKey=key+':wifi';let operationActive=false,cancelRequested=false,commitInProgress=false;const activeRequests=new Set();
+ const style=document.createElement('style');style.textContent=`
+ #trpgDriveDialog{box-sizing:border-box;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--panel,var(--surface,#fff));color:var(--ink,#223);overflow:auto;font:inherit;line-height:1.55}
+ #trpgDriveDialog::backdrop{background:#17233188} #trpgDriveDialog h2{font-size:18px;letter-spacing:0;color:inherit;margin:0} #trpgDriveDialog p{font-size:13px;margin:9px 0;overflow-wrap:anywhere} #trpgDriveDialog .drive-muted{color:var(--muted,#687889)} #trpgDriveDialog .drive-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px} #trpgDriveDialog .drive-head{display:flex;justify-content:space-between;align-items:center;gap:8px} #trpgDriveDialog button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--line,#ddd);color:inherit;background:var(--panel,var(--surface,#fff));cursor:pointer} #trpgDriveDialog button:hover:not(:disabled){border-color:var(--accent,#426b83)} #trpgDriveDialog button:disabled{opacity:.45;cursor:not-allowed} #trpgDriveDialog .drive-main{background:var(--accent,#426b83);border-color:var(--accent,#426b83);color:white;font-weight:700} #trpgDriveDialog input,#trpgDriveDialog select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;color:inherit;background:var(--panel,var(--surface,#fff));font:inherit;font-size:13px} #trpgDriveDialog label{font-size:13px;font-weight:600;display:block;margin-top:12px} #trpgDriveDialog [hidden]{display:none!important} #trpgDriveDialog .drive-panel{border-top:1px solid var(--line,#ddd);margin-top:14px;padding-top:12px} #trpgDriveDialog #trpgDriveConflict{border:1px solid var(--line,#ddd);border-radius:10px;padding:12px;margin-top:12px} #trpgDriveDialog #trpgDriveStatus{min-height:24px;white-space:pre-wrap} #trpgDriveDialog a{color:var(--accent,#426b83)} #trpgDriveDialog input[type=checkbox]{width:18px;height:18px;min-height:18px;vertical-align:middle;margin:0 6px 0 0} #trpgDriveDialog #trpgDriveCleanPreview{white-space:pre-wrap;font-weight:600} #trpgDriveDialog h3{font-size:15px;margin:0 0 6px} #trpgDriveDialog progress{width:100%;height:12px;accent-color:var(--accent,#426b83)}
+ `;document.head.append(style);
+ const dialog=document.createElement('dialog');dialog.id='trpgDriveDialog';dialog.setAttribute('aria-labelledby','trpgDriveTitle');dialog.innerHTML=`
+ <div class="drive-head"><h2 id="trpgDriveTitle">Googleドライブ同期</h2><button type="button" id="trpgDriveClose" aria-label="閉じる">閉じる</button></div>
+ <p class="drive-muted">同じGoogleアカウント・クライアントIDのPCとスマホでデータを共有します。Googleドライブのアプリ専用領域に保存し、GitHubには送信しません。</p>
+ <label for="trpgDriveClient">OAuthクライアントID（初回設定）</label><input id="trpgDriveClient" type="text" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
+ <p class="drive-muted">IDが入力済みの場合はそのままGoogleに接続できます。空欄の場合は管理者から案内されたウェブアプリ用IDを入力してください。パスワードやクライアントシークレットは不要です。</p>
+ <div class="drive-row"><button type="button" id="trpgDriveConnect">Googleに接続</button><button type="button" id="trpgDriveDisconnect">接続を解除</button></div><p id="trpgDriveAccount" class="drive-muted"></p>
+ <div class="drive-panel"><div class="drive-row"><button type="button" id="trpgDriveNow" class="drive-main">今すぐ同期</button><button type="button" id="trpgDriveHistory">クラウド履歴</button><button type="button" id="trpgDriveStop" hidden>一時中断</button></div><div id="trpgDriveProgressBox" hidden><progress id="trpgDriveProgress" max="1" value="0" aria-label="同期の進捗"></progress><p id="trpgDriveProgressText" class="drive-muted"></p></div><label><input id="trpgDriveWifi" type="checkbox"> Wi-Fi等の接続を確認してから同期</label><p class="drive-muted">同期はボタンを押したときに実行します。両端末で変更した場合は選択画面を表示します。</p><p id="trpgDriveLast" class="drive-muted"></p><p id="trpgDriveStatus" role="status" aria-live="polite"></p></div>
+ <div id="trpgDriveConflict" hidden><strong id="trpgDriveConflictTitle">同期するデータを選択</strong><p id="trpgDriveConflictText"></p><label for="trpgDriveVersion">クラウドの保存データ</label><select id="trpgDriveVersion"></select><div class="drive-row"><button type="button" id="trpgDriveUseLocal">この端末を採用</button><button type="button" id="trpgDriveUseRemote">選択したクラウドを採用</button><button type="button" id="trpgDriveCancel">中止</button></div><p class="drive-muted">採用しなかったクラウド履歴は容量整理を行うまで残ります。</p></div>
+ <div class="drive-panel"><h3>クラウド容量管理</h3><p class="drive-muted">画像やログ本体は内容が同じ場合に再利用します。画質やログ内容は変更しません。</p><p id="trpgDriveCapacityUsage">容量未確認</p><p id="trpgDriveGoogleUsage" class="drive-muted"></p><button type="button" id="trpgDriveCapacityCheck">容量確認</button>
+ <label for="trpgDriveKeep">保持する異なる履歴数（目安）</label><select id="trpgDriveKeep"><option value="3">3件</option><option value="5" selected>5件（推奨）</option><option value="10">10件</option><option value="20">20件</option></select><label><input id="trpgDriveAuto" type="checkbox"> 同期後に自動整理する</label><p class="drive-muted">初期設定は手動整理です。最新候補・直近24時間の履歴とその親・新規ファイルは保護されるため、設定件数を超える場合があります。クラウドの削除は取り消せません。</p><div class="drive-row"><button type="button" id="trpgDriveCleanPlan">整理案を確認</button><button type="button" id="trpgDriveCleanApply" disabled>整理を実行</button></div><p id="trpgDriveCleanPreview" aria-live="polite"></p></div>
+ <div class="drive-panel"><button type="button" id="trpgDriveRecovery">受信直前の端末バックアップを保存</button><button type="button" id="trpgDriveRecoveryRestore" hidden>受信直前のデータに戻す</button><p class="drive-muted">クラウド受信前のデータを端末内に1世代保管します。ファイルとして保存し、従来のバックアップ復元機能で戻せます。</p></div>`;
+ document.body.append(dialog);const q=id=>dialog.querySelector('#trpgDrive'+id);
+ const entry=document.createElement('button');entry.type='button';entry.className=adapter.buttonClass||'';entry.textContent='Googleドライブ同期';adapter.anchor.append(entry);
+ function status(value){q('Status').textContent=value}
+ const validClient=value=>/^[0-9]+-[\w-]+\.apps\.googleusercontent\.com$/.test(value);
+ const live=()=>!!token&&Date.now()<expires&&!!account&&connectedClient===q('Client').value.trim();
+ function render(){
+  q('Account').textContent=live()?'接続中：'+account.label:'未接続（同期にはGoogle認証が必要です）';
+  q('Client').disabled=busy;q('Connect').disabled=busy||!globalThis.google?.accounts?.oauth2||!validClient(q('Client').value.trim());q('Disconnect').disabled=busy||!token;
+  for(const name of ['Now','History','UseLocal','UseRemote'])q(name).disabled=busy||!live();q('UseRemote').disabled=busy||!live()||!q('Version').options.length;
+  q('Stop').hidden=!operationActive;q('Stop').disabled=cancelRequested||commitInProgress;q('Wifi').disabled=busy;q('RecoveryRestore').hidden=!adapter.restoreRecovery;q('RecoveryRestore').disabled=busy;q('Close').disabled=busy;q('Cancel').disabled=busy;q('Recovery').disabled=busy;q('Version').disabled=busy;q('Keep').disabled=busy;q('Auto').disabled=busy||!live();for(const name of ['CapacityCheck','CleanPlan'])q(name).disabled=busy||!live();q('CleanApply').disabled=busy||!live()||!capacityPlan||!(capacityPlan.remove.length||capacityPlan.unused.length);
+  const b=parseBase();q('Last').textContent=b?.at?'この端末の最終同期：'+new Date(b.at).toLocaleString('ja-JP'):'この端末ではまだ同期していません。';
+ }
+ function clearConnection(){token='';expires=0;account=null;connectedClient='';conflict=null;q('Conflict').hidden=true;clearPlan();q('CapacityUsage').textContent='容量未確認';q('GoogleUsage').textContent='';q('Auto').checked=false;render()}
+ function loadSDK(){if(globalThis.google?.accounts?.oauth2)return Promise.resolve();if(sdkPromise)return sdkPromise;
+  sdkPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;let done=false;const end=error=>{if(done)return;done=true;clearTimeout(timer);if(error){script.remove();sdkPromise=null;reject(error)}else resolve()};const timer=setTimeout(()=>end(Error('Google認証を読み込めませんでした。通信状態を確認してください。')),20000);script.onload=()=>end(globalThis.google?.accounts?.oauth2?null:Error('Google認証を初期化できませんでした。'));script.onerror=()=>end(Error('Google認証を読み込めませんでした。'));document.head.append(script)});return sdkPromise;
+ }
+ entry.onclick=()=>{if(!adapter.available()){alert('アプリの処理が終わってから再試行してください。');return}const saved=rawGet(clientKey).trim(),published=typeof globalThis.TRPG_DRIVE_CLIENT_ID==='string'?globalThis.TRPG_DRIVE_CLIENT_ID.trim():'';q('Client').value=validClient(saved)?saved:validClient(published)?published:'';dialog.showModal();q('Wifi').checked=rawGet(wifiKey)==='1';restoreCapacityPrefs();render();loadSDK().then(()=>{if(dialog.open)render()}).catch(e=>{if(dialog.open)status(e.message)});};
+ q('Client').oninput=()=>{if(q('Client').value.trim()!==connectedClient)clearConnection();render()};
+ q('Close').onclick=()=>{if(!busy)dialog.close()};dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
+ q('Disconnect').onclick=()=>{clearConnection();status('この画面のGoogle接続を解除しました。保存データは削除していません。')};
+ function lock(on){busy=on;adapter.lock(on);render()}
+ function authError(e){return e?.type==='popup_closed'?'Google認証がキャンセルされました。':e?.type==='popup_failed_to_open'?'ポップアップを許可して、ブラウザで開き直してください。':'Google認証に失敗しました。設定と通信状態を確認してください。'}
+ q('Connect').onclick=()=>{
+  const value=q('Client').value.trim();if(!validClient(value)||busy)return;
+  try{localStorage.setItem(clientKey,value)}catch{status('クライアントIDを端末に保存できません。');return}
+  clearConnection();clientId=value;lock(true);status('Googleへの接続を待っています…');
+  const finish=message=>{clearTimeout(authTimer);lock(false);status(message)};
+  let settled=false;const authTimer=setTimeout(()=>{if(settled)return;settled=true;clearConnection();finish('認証がタイムアウトしました。もう一度接続してください。')},180000);
+  try{const tc=google.accounts.oauth2.initTokenClient({client_id:value,scope,include_granted_scopes:false,callback:async response=>{
+   if(settled)return;settled=true;
+   if(response.error||!response.access_token||!String(response.scope||'').split(' ').includes(scope)){clearConnection();finish('Google認証またはドライブ権限の許可が完了していません。');return}
+   try{token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in||0)-30)*1000;const about=await apiJSON(api+'about?fields=user(permissionId,emailAddress,displayName)',{},true);if(!about.user?.permissionId)throw Error('Googleアカウントを確認できません。');account={id:about.user.permissionId,label:about.user.emailAddress||about.user.displayName||'Googleアカウント'};connectedClient=value;restoreCapacityPrefs();finish('接続しました。「今すぐ同期」でデータを照合できます。')}
+   catch(e){clearConnection();finish(e.message)}
+  },error_callback:e=>{if(settled)return;settled=true;clearConnection();finish(authError(e))}});tc.requestAccessToken({prompt:'select_account'})}catch(e){settled=true;clearConnection();finish(authError(e))}
+ };
+ function stopped(){const e=Error('同期を中断しました。次回の同期で送受信済みのファイルを再利用します。');e.code='stopped';return e}
+ function checkStop(){if(cancelRequested)throw stopped()}
+ function progress(label,done,total,detail=''){q('ProgressBox').hidden=false;q('Progress').max=Math.max(1,total);q('Progress').value=Math.min(done,Math.max(1,total));q('ProgressText').textContent=label+' '+done+' / '+total+' 件'+(detail?'　'+detail:'');}
+ function canCancel(on){commitInProgress=!on;render()}
+ const nap=ms=>new Promise(resolve=>setTimeout(resolve,ms));
+ async function retryDelay(n,e){const delay=Math.max(Math.min(Number(e?.retryAfter||0)*1000,30000),700*2**n+Math.random()*200);for(let t=0;t<delay;t+=200){checkStop();await nap(Math.min(200,delay-t))}}
+ function networkGate(){if(!q('Wifi').checked)return;const typ=globalThis.navigator?.connection?.type;if(typ==='wifi'||typ==='ethernet')return;if(typ==='cellular')throw Error('モバイル回線と判定されたため同期を停止しました。Wi-Fiへ接続してください。');if(!confirm('このブラウザではWi-Fi接続を判定できません。Wi-Fiに接続していることを確認して同期しますか？'))throw stopped()}
+ q('Wifi').onchange=()=>{try{localStorage.setItem(wifiKey,q('Wifi').checked?'1':'0')}catch{q('Wifi').checked=false;status('通信設定を保存できませんでした。')}};
+ q('Stop').onclick=()=>{if(!operationActive||commitInProgress)return;cancelRequested=true;for(const c of activeRequests)c.abort();q('Stop').disabled=true;status('中断しています。処理の安全な終了を待っています…')};
+ async function requestOnce(url,options={},duringAuth=false,allow308=false){
+  checkStop();const u=new URL(url);if(u.protocol!=='https:'||u.origin!=='https://www.googleapis.com')throw Error('不正なドライブ接続先です。');
+  if(!token||Date.now()>=expires||(!duringAuth&&!live())){clearConnection();throw Error('Google接続の有効期限が切れました。再接続してください。')}
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),180000);activeRequests.add(controller);try{
+   const response=await fetch(u.href,{...options,headers:{...(options.headers||{}),Authorization:'Bearer '+token},signal:controller.signal,cache:'no-store'});
+   if(response.status===401){clearConnection();throw Error('Google接続の有効期限が切れました。再接続してください。')}
+   if(allow308&&response.status===308)return response;
+   if(!response.ok){let message='Googleドライブとの通信に失敗しました（'+response.status+'）。';let reason='';if(response.status===403){try{reason=(await response.clone().json()).error?.errors?.[0]?.reason||''}catch{}message+=reason==='storageQuotaExceeded'?' Googleドライブの容量不足です。容量整理または空き容量確認を行ってください。':' API有効化・アクセス権・空き容量を確認してください。'}if(response.status===429)message+=' 時間をおいて再試行してください。';const error=Error(message);error.httpStatus=response.status;error.retryAfter=response.headers.get('Retry-After');error.retryable=response.status===429||response.status>=500||['rateLimitExceeded','userRateLimitExceeded'].includes(reason);throw error}return response;
+  }catch(e){if(cancelRequested)throw stopped();if(e.name==='AbortError'||e instanceof TypeError){const error=Error('通信が中断されました。ネット接続を確認してください。');error.retryable=true;throw error}throw e}finally{clearTimeout(timer);activeRequests.delete(controller)}
+ }
+ async function request(url,options={},duringAuth=false,allow308=false){const method=options.method||'GET';for(let i=0;;i++){try{return await requestOnce(url,options,duringAuth,allow308)}catch(e){if(method!=='GET'||!e.retryable||i>=3)throw e;await retryDelay(i,e)}}}
+ async function transferBlob(url){for(let i=0;;i++){try{const ret=await request(url);const blob=await ret.blob();checkStop();return blob}catch(e){if(cancelRequested)throw stopped();if(!(e.retryable||e instanceof TypeError||e.name==='AbortError')||i>=2)throw e;await retryDelay(i,e)}}}
+ async function apiJSON(url,options={},duringAuth=false){return (await request(url,options,duringAuth)).json()}
+ async function sha(blob){const bytes=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer());return Array.from(new Uint8Array(bytes),n=>n.toString(16).padStart(2,'0')).join('')}
+ const stable=value=>{if(value===null||typeof value!=='object')return value;if(Array.isArray(value))return value.map(stable);return Object.fromEntries(Object.keys(value).sort().map(k=>[k,stable(value[k])]))};
+ async function snapshot(){checkStop();if(adapter.streamSnapshot){const stream=await adapter.streamSnapshot({sha,progress,checkStop});const blob=jsonBlob(stream.data);return {...stream,blob,hash:await sha(blob),empty:adapter.empty(stream.data),stream:true}}const data=await adapter.snapshot();const blob=new Blob([JSON.stringify(stable(data))],{type:'application/json'});const hash=await sha(blob);return {data,blob,hash,empty:adapter.empty(data)}}
+ // V2 stores complete revision manifests but keeps large immutable payloads apart.
+ // The canonical full-snapshot hash remains compatible with V1.
+ const JSONTYPE='application/json',GIB=1073741824,MIB=1048576,GRACE=24*60*60*1000;
+ const sizeLabel=n=>n>=GIB?(n/GIB).toFixed(2)+' GB':n>=MIB?(n/MIB).toFixed(1)+' MB':(n/1024).toFixed(1)+' KB';
+ const fileSize=f=>Number.isFinite(Number(f.size))&&Number(f.size)>=0?Number(f.size):0;
+ const totalSize=files=>files.reduce((n,f)=>n+fileSize(f),0);
+ const v2=f=>f.appProperties.schema==='2'||(adapter.streamSnapshot&&f.appProperties.schema==='3');
+ const isAsset=f=>f.appProperties.schema==='2'&&f.appProperties.kind==='asset';
+ const isRev=f=>f.appProperties.schema==='1'||(v2(f)&&f.appProperties.kind==='revision');
+ const parentIds=f=>Object.entries(f.appProperties).filter(([k,v])=>/^p\d+$/.test(k)&&idRx.test(v)).map(([,v])=>v);
+ const signature=items=>items.map(f=>f.id).sort().join(',');
+ const headsOf=all=>{const parents=new Set(all.flatMap(parentIds));return all.filter(f=>!parents.has(f.id))};
+ const jsonBlob=o=>new Blob([JSON.stringify(stable(o))],{type:JSONTYPE});
+ const hex=/^[a-f0-9]{64}$/;
+ const imageMime=/^image\/(?:png|jpeg|gif|webp|bmp|svg\+xml|avif|x-icon|vnd\.microsoft\.icon)$/;
+ const capacityKey=key+':capacity';let capacityPlan=null;
+ function getCapacityPrefs(){try{const p=JSON.parse(rawGet(capacityKey));return {keep:[3,5,10,20].includes(Number(p?.keep))?Number(p.keep):5,auto:p?.auto===true&&!!account&&p.account===account.id&&p.client===clientId}}catch{return {keep:5,auto:false}}}
+ function putCapacityPrefs(p){localStorage.setItem(capacityKey,JSON.stringify({...p,account:account?.id||'',client:clientId}))}
+ function clearPlan(){capacityPlan=null;q('CleanApply').disabled=true;q('CleanPreview').textContent=''}
+ async function list(){
+  let pageToken='',files=[];const seen=new Set(),tokens=new Set();do{
+   const params=new URLSearchParams({spaces:'appDataFolder',q:"trashed = false and appProperties has { key='trpgSyncApp' and value='"+adapter.app+"' }",fields:'nextPageToken,incompleteSearch,files(id,createdTime,size,appProperties)',pageSize:'1000'});if(pageToken)params.set('pageToken',pageToken);
+   const r=await apiJSON(api+'files?'+params);if(r.incompleteSearch)throw Error('クラウドの履歴を完全に取得できませんでした。再試行してください。');
+   for(const f of r.files||[]){const p=f.appProperties;if(!idRx.test(f.id)||seen.has(f.id)||p?.trpgSyncApp!==adapter.app||!hashRx.test(p?.hash||'')||!Number.isFinite(Date.parse(f.createdTime))||!Number.isSafeInteger(Number(f.size))||Number(f.size)<0||!(p.schema==='1'||(p.schema==='2'&&(p.kind==='asset'||(p.kind==='revision'&&hashRx.test(p.manifestHash||''))))||(adapter.streamSnapshot&&p.schema==='3'&&p.kind==='revision'&&hashRx.test(p.manifestHash||''))))throw Error('互換性のないクラウド保存データがあります。整理せず処理を中止しました。');seen.add(f.id);files.push(f)}
+   pageToken=r.nextPageToken||'';if(pageToken&&tokens.has(pageToken))throw Error('クラウドの一覧を取得できませんでした。');tokens.add(pageToken);
+   if(files.length>50000)throw Error('保存件数が多すぎます。従来のバックアップを保存してから管理してください。');
+  }while(pageToken);
+  files.sort((a,b)=>String(b.createdTime).localeCompare(String(a.createdTime))||b.id.localeCompare(a.id));const all=files.filter(isRev),assets=files.filter(isAsset),heads=headsOf(all);if(all.length&&!heads.length)throw Error('クラウド履歴の関係を確認できません。');return {files,all,assets,heads};
+ }
+ function saveBase(file,localHash){try{localStorage.setItem(ownerKey,account.id);localStorage.setItem(key,JSON.stringify({id:file.id,hash:localHash,schema:adapter.streamSnapshot?'3':file.appProperties.schema,account:account.id,client:clientId,at:new Date().toISOString()}))}catch{throw Error('データ処理は完了しましたが、端末の同期履歴を保存できませんでした。再同期時には確認してください。')}render()}
+ async function saveFile(meta,blob){
+  let file;const type=meta.mimeType,fields='id,createdTime,size,appProperties';
+  if(blob.size<=5*1024*1024){
+   const boundary='trpgsync'+crypto.randomUUID().replaceAll('-','');const body=new Blob(['--'+boundary+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+boundary+'\r\nContent-Type: '+type+'\r\n\r\n',blob,'\r\n--'+boundary+'--\r\n']);
+   // A POST could have succeeded even when its response was lost. Do not blindly retry a revision creation.
+   for(let i=0;;i++){try{file=await apiJSON(upload+'?uploadType=multipart&fields='+fields,{method:'POST',headers:{'Content-Type':'multipart/related; boundary='+boundary},body});break}catch(e){if(!e.retryable||i>=2||meta.appProperties.kind!=='asset')throw e;await retryDelay(i,e);const listing=await list();const known=listing.assets.find(f=>f.appProperties.hash===meta.appProperties.hash&&fileSize(f)===blob.size&&Date.now()-Date.parse(f.createdTime)<GRACE/2);if(known){file=known;break}}}
+  }else{
+   const start=await request(upload+'?uploadType=resumable&fields='+fields,{method:'POST',headers:{'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':type,'X-Upload-Content-Length':String(blob.size)},body:JSON.stringify(meta)});const url=start.headers.get('Location');if(!url)throw Error('アップロード用の接続先が取得できませんでした。');
+   // Upload in 4 MiB chunks (a multiple of 256 KiB). On failure query the server's committed offset.
+   const chunkSize=4*1024*1024;let offset=0,attempt=0;
+   const nextOffset=response=>{const r=response.headers.get('Range');if(!r)return 0;const m=/^bytes=0-(\d+)$/.exec(r);if(!m)throw Error('再開位置を確認できませんでした。');const n=Number(m[1])+1;if(!Number.isSafeInteger(n)||n>blob.size)throw Error('不正な再開位置です。');return n};
+   while(!file){checkStop();const end=Math.min(offset+chunkSize,blob.size);if(end<=offset)throw Error('アップロードの完了を確認できません。再同期してください。');
+    try{const response=await request(url,{method:'PUT',headers:{'Content-Type':type,'Content-Range':'bytes '+offset+'-'+(end-1)+'/'+blob.size},body:blob.slice(offset,end,type)},false,true);
+     if(response.status!==308){file=await response.json();break}const next=nextOffset(response);if(next<=offset){if(++attempt>3)throw Error('アップロードが進みません。再同期してください。');await retryDelay(attempt)}else attempt=0;offset=next;
+    }catch(e){if(!e.retryable||attempt>=3)throw e;await retryDelay(attempt++,e);let queried;for(let i=0;;i++){try{queried=await request(url,{method:'PUT',headers:{'Content-Range':'bytes */'+blob.size},body:new Blob([])},false,true);break}catch(err){if(!err.retryable||i>=2)throw err;await retryDelay(i,err)}}if(queried.status!==308){file=await queried.json();break}offset=nextOffset(queried)}
+   }
+  }
+  if(!idRx.test(file?.id||'')||Object.entries(meta.appProperties).some(([k,v])=>file.appProperties?.[k]!==v)||Number(file.size)!==blob.size)throw Error('送信結果を検証できません。もう一度同期して確認してください。');return file;
+ }
+ // The exact same binary payload is stored once in a snapshot even if different image IDs reference it.
+ // Store log raw strings as JSON strings so a leading BOM and exact CR/LF text survive round trips.
+ async function splitData(data){
+  const assets=new Map();
+  async function add(blob){const hash=await sha(blob);if(!assets.has(hash))assets.set(hash,blob);return hash}
+  if(adapter.app==='LOG_Viewer'&&Array.isArray(data.logs)){
+   const logs=[];for(const row of data.logs){if(typeof row.raw!=='string')throw Error('ログ本文が正しくありません。');const hash=await add(jsonBlob(row.raw));logs.push({...row,raw:{asset:hash}})}return {skeleton:{...data,logs},assets};
+  }
+  if(adapter.app==='TRPG_Palette'&&Array.isArray(data.images)){
+   const images=[];let i=0;for(const image of data.images){if(typeof image.data!=='string')throw Error('画像データが正しくありません。');const match=/^data:([^;,]+);base64,([A-Za-z0-9+/]*={0,2})$/.exec(image.data);if(!match||!imageMime.test(match[1]))throw Error('同期に対応しない画像形式です。');const raw=atob(match[2]),bytes=new Uint8Array(raw.length);for(let j=0;j<raw.length;j++)bytes[j]=raw.charCodeAt(j);const hash=await add(new Blob([bytes],{type:'application/octet-stream'}));images.push({...image,data:{asset:hash,mime:match[1]}});if(++i%20===0)status('画像を照合中… '+i+' / '+data.images.length+' 件');}return {skeleton:{...data,images},assets};
+  }
+  throw Error('このアプリの保存データ形式が正しくありません。');
+ }
+ function neededHashes(data){
+  const refs=adapter.app==='LOG_Viewer'&&Array.isArray(data?.logs)?data.logs.map(r=>r?.raw):adapter.app==='TRPG_Palette'&&Array.isArray(data?.images)?data.images.map(r=>r?.data):null;
+  if(!refs)throw Error('クラウドの同期形式が正しくありません。');const hashes=new Set();for(const ref of refs){if(!ref||!hex.test(ref.asset||'')||(adapter.app==='TRPG_Palette'&&!imageMime.test(ref.mime||'')))throw Error('クラウドのファイル参照が正しくありません。');hashes.add(ref.asset)}return hashes;
+ }
+ async function readManifest(file,assetMap){
+  if(!isRev(file)||!v2(file))throw Error('同期マニフェストではありません。');const blob=await transferBlob(api+'files/'+encodeURIComponent(file.id)+'?alt=media');if(await sha(blob)!==file.appProperties.manifestHash)throw Error('クラウド履歴の検証に失敗しました。');
+  const m=JSON.parse(await blob.text());if(m?.format!==(file.appProperties.schema==='3'?'trpg-drive-v3':'trpg-drive-v2')||m.app!==adapter.app||m.fullHash!==file.appProperties.hash||!Array.isArray(m.assets))throw Error('クラウド履歴の形式が正しくありません。');
+  if(file.appProperties.schema==='3'&&await sha(jsonBlob(m.data))!==m.fullHash)throw Error('クラウドの管理情報の整合性検証に失敗しました。');const hashes=neededHashes(m.data),map=new Map(),ids=new Set();for(const a of m.assets){const registered=assetMap.get(a?.id);if(!hex.test(a?.hash||'')||!hashes.has(a.hash)||map.has(a.hash)||ids.has(a.id)||!idRx.test(a.id)||!Number.isSafeInteger(a.size)||a.size<0||!registered||registered.appProperties.hash!==a.hash||fileSize(registered)!==a.size)throw Error('クラウドに必要なファイルが見つからないか、参照が正しくありません。');map.set(a.hash,a);ids.add(a.id)}if(map.size!==hashes.size)throw Error('クラウド履歴の必要ファイルが不足しています。');return {data:m.data,assets:map};
+ }
+ const assetMapOf=listing=>new Map(listing.assets.map(a=>[a.id,a]));
+ const fresh=f=>Date.now()-Date.parse(f.createdTime)<GRACE;
+ async function push(local,heads){
+  guardOwner(local);if(!rawGet(ownerKey)&&!parseBase()?.account&&!confirm('この端末の登録データを '+account.label+' のGoogleドライブへ保存しますか？'))throw stopped();
+  if(heads.length>25)throw Error('競合する履歴が多すぎるため、安全に統合できません。');
+  clearPlan();const listing=await list();if(signature(listing.heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');
+  status('画像・ログ本体の重複を確認中…');const split=local.stream?{skeleton:local.data,assets:local.assets}:await splitData(local.data),known=new Map(),cloudAssets=assetMapOf(listing);
+  // Only reuse assets from current heads or recent uploads (a 24 h GC grace protects these).
+  // Old, unreferenced files may be concurrently cleaned, so are not reused.
+  for(const head of heads){if(!v2(head))continue;const manifest=await readManifest(head,cloudAssets);for(const a of manifest.assets.values())known.set(a.hash,a)}
+  for(const f of listing.assets){const h=f.appProperties.hash;if(Date.now()-Date.parse(f.createdTime)<GRACE/2&&!known.has(h))known.set(h,{id:f.id,hash:h,size:fileSize(f)})}
+  const refs=[];let sent=0,reused=0,sentBytes=0,index=0;let needBytes=0;for(const [hash,asset] of split.assets){if(!known.has(hash))needBytes+=asset.size}
+  await cloudCapacity(needBytes+Math.max(local.blob.size,1024));progress('送信ファイルを確認中',0,split.assets.size,sizeLabel(needBytes));
+  for(const [hash,asset] of split.assets){checkStop();let ref=known.get(hash);if(ref&&ref.size!==asset.size)throw Error('クラウドのファイル容量が一致しません。');if(!ref){progress('変更ファイルを送信中',index,split.assets.size,sizeLabel(sentBytes)+' / '+sizeLabel(needBytes));const blob=local.stream?await adapter.readAsset(asset,hash,{sha,checkStop}):asset;const props={trpgSyncApp:adapter.app,schema:'2',kind:'asset',hash};const file=await saveFile({name:adapter.app+'-asset-'+hash,mimeType:'application/octet-stream',parents:['appDataFolder'],appProperties:props},blob);ref={id:file.id,hash,size:blob.size};sent++;sentBytes+=blob.size}else reused++;refs.push(ref);index++;progress('送信・再利用',index,split.assets.size,'送信 '+sent+' 件 / 再利用 '+reused+' 件')}
+  // Check the device and heads again before publishing the new revision.
+  checkStop();if(local.stream?!(await adapter.sameRevision(local)):((await snapshot()).hash!==local.hash))throw Error('端末のデータが同期中に変更されました。もう一度同期してください。');
+  let check=await list();if(signature(check.heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');const map=assetMapOf(check);for(const a of refs){const f=map.get(a.id);if(!f||f.appProperties.hash!==a.hash||fileSize(f)!==a.size)throw Error('送信ファイルを確認できません。少し待ってから再同期してください。')}
+  const manifest=jsonBlob({format:local.stream?'trpg-drive-v3':'trpg-drive-v2',app:adapter.app,fullHash:local.hash,data:split.skeleton,assets:refs}),props={trpgSyncApp:adapter.app,schema:local.stream?'3':'2',kind:'revision',hash:local.hash,manifestHash:await sha(manifest)};heads.forEach((f,i)=>props['p'+i]=f.id);
+  checkStop();canCancel(false);status('同期履歴を保存中…');const file=await saveFile({name:adapter.app+'-revision-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:JSONTYPE,parents:['appDataFolder'],appProperties:props},manifest);saveBase(file,local.hash);canCancel(true);
+  const after=await list();const msg='この端末のデータをGoogleドライブに保存しました。\n送信 '+sent+' 件・再利用 '+reused+' 件（送信量 '+sizeLabel(sentBytes+manifest.size)+'）';updateCapacity(after);
+  if(after.heads.length>1){status(msg+'\nほかの端末も同時に保存しました。再同期して採用するデータを選んでください。');return}
+  status(msg);if(getCapacityPrefs().auto)try{const plan=await makePlan(after);const result=await executeCleanup(plan);status(msg+'\n'+result)}catch(e){status(msg+'\n履歴整理は中止しました：'+e.message)}
+ }
+ async function b64(blob){const bytes=new Uint8Array(await blob.arrayBuffer());let str='';const block=24576;for(let i=0;i<bytes.length;i+=block)str+=btoa(String.fromCharCode(...bytes.subarray(i,i+block)));return str}
+ async function readRevision(file,local){
+  if(!v2(file)){const blob=await transferBlob(api+'files/'+encodeURIComponent(file.id)+'?alt=media');if(await sha(blob)!==file.appProperties.hash)throw Error('受信データの検証に失敗しました。端末データは変更していません。');return JSON.parse(await blob.text())}
+  const listing=await list(),m=await readManifest(file,assetMapOf(listing)),split=await splitData(local.data),payloads=new Map();let received=0,reused=0,i=0;
+  for(const a of m.assets.values()){let blob=split.assets.get(a.hash);if(blob&&blob.size===a.size){reused++}else{status('変更ファイルを受信中… '+(++received)+' 件（'+(i+1)+' / '+m.assets.size+'）');blob=await transferBlob(api+'files/'+encodeURIComponent(a.id)+'?alt=media');if(blob.size!==a.size||await sha(blob)!==a.hash)throw Error('画像・ログ本体の検証に失敗しました。端末データは変更していません。')}payloads.set(a.hash,blob);i++}
+  let data;if(adapter.app==='LOG_Viewer'){const logs=[];for(const r of m.data.logs){const raw=JSON.parse(await payloads.get(r.raw.asset).text());if(typeof raw!=='string')throw Error('ログ本文が正しくありません。');logs.push({...r,raw})}data={...m.data,logs}}
+  else{const images=[],encoded=new Map();for(const img of m.data.images){const {asset,mime}=img.data;if(!encoded.has(asset))encoded.set(asset,await b64(payloads.get(asset)));images.push({...img,data:'data:'+mime+';base64,'+encoded.get(asset)})}data={...m.data,images}}
+  if(await sha(jsonBlob(data))!==file.appProperties.hash)throw Error('復元データの整合性検証に失敗しました。端末データは変更していません。');return data;
+ }
+ // Capacity tools. Never prune heads, a revision from the last 24 hours, or parents of those revisions.
+ // Keep a path to every retained ancestor so pruning never manufactures artificial conflict heads.
+ function retention(listing,keep){
+  const all=listing.all,byId=new Map(all.map(f=>[f.id,f])),children=new Map();for(const f of all)for(const p of parentIds(f)){if(!children.has(p))children.set(p,[]);children.get(p).push(f)}
+  const retained=new Set(listing.heads.map(f=>f.id)),distinct=new Set();for(const f of all){const hash=f.appProperties.hash;if(!distinct.has(hash)&&distinct.size<keep){retained.add(f.id);distinct.add(hash)}}for(const f of all)if(fresh(f)){retained.add(f.id);for(const p of parentIds(f))if(byId.has(p))retained.add(p)}
+  let changed=true;while(changed){changed=false;for(const id of [...retained]){const kids=children.get(id)||[];if(kids.length&&!kids.some(f=>retained.has(f.id))){retained.add(kids[0].id);changed=true}}}
+  const remain=all.filter(f=>retained.has(f.id)),remove=all.filter(f=>!retained.has(f.id));if(signature(headsOf(remain))!==signature(listing.heads))throw Error('安全な履歴整理を計算できませんでした。');return {remain,remove};
+ }
+ async function usedAssets(revisions,listing){const map=assetMapOf(listing),used=new Set();for(const f of revisions){if(!v2(f))continue;const m=await readManifest(f,map);for(const a of m.assets.values())used.add(a.id)}return used}
+ async function makePlan(listing){const {remain,remove}=retention(listing,getCapacityPrefs().keep),used=await usedAssets(remain,listing),unused=listing.assets.filter(f=>!used.has(f.id)&&!fresh(f));return {listing,remain,remove,unused,keep:getCapacityPrefs().keep}}
+ function updateCapacity(listing){q('CapacityUsage').textContent='このアプリ：'+sizeLabel(totalSize(listing.files))+'（履歴 '+listing.all.length+' 件／画像・ログ本体 '+listing.assets.length+' 件）'}
+ function pruneOrder(remove){const remaining=new Map(remove.map(f=>[f.id,f])),ordered=[];while(remaining.size){let found=false;for(const [id,f] of remaining){if(parentIds(f).some(p=>remaining.has(p)))continue;ordered.push(f);remaining.delete(id);found=true}if(!found)throw Error('履歴の並びを確認できないため削除を中止しました。')}return ordered}
+ function planLabel(p){return '保持予定：'+p.remain.length+' 履歴　削除候補：'+p.remove.length+' 履歴・未使用ファイル '+p.unused.length+' 件\n削減見込み：'+sizeLabel(totalSize([...p.remove,...p.unused]))+'（最新候補、直近24時間の履歴とその親・新規ファイルは保護）'}
+ const sameListing=(a,b)=>signature(a.files)===signature(b.files)&&signature(a.heads)===signature(b.heads);
+ async function executeCleanup(p){
+  if(p.keep!==getCapacityPrefs().keep)throw Error('保持件数が変更されました。整理案を確認し直してください。');const before=await list();if(!sameListing(before,p.listing))throw Error('別の端末がクラウドを変更しました。整理案を確認し直してください。');
+  let deleted=0,freed=0;const erase=async f=>{await request(api+'files/'+encodeURIComponent(f.id),{method:'DELETE'});deleted++;freed+=fileSize(f)};
+  // Delete only non-head revisions first. A failed/partial deletion must NEVER lead to orphan cleanup.
+  try{for(const f of pruneOrder(p.remove)){status('古い履歴を整理中… '+deleted+' 件');await erase(f)}
+   const after=await list(),deletedIds=new Set(p.remove.map(f=>f.id)),expected=p.listing.files.filter(f=>!deletedIds.has(f.id));if(signature(after.files)!==signature(expected)||signature(after.heads)!==signature(p.listing.heads))throw Error('クラウドが変更されたため、未使用ファイルの削除を中止しました。');
+   // Read every remaining manifest again, and delete only the confirmed original plan candidates.
+   const used=await usedAssets(after.all,after),planned=new Set(p.unused.map(f=>f.id)),candidates=after.assets.filter(f=>planned.has(f.id)&&!used.has(f.id)&&!fresh(f));
+   for(let i=0;i<candidates.length;i++){if(i%20===0){const current=await list();if(signature(current.all)!==signature(after.all)||signature(current.heads)!==signature(after.heads))throw Error('別の端末が同期したため、未使用ファイルの削除を中止しました。')}status('未使用ファイルを整理中… '+deleted+' 件');await erase(candidates[i])}
+  }catch(e){throw Error('整理済み '+deleted+' 件（'+sizeLabel(freed)+'）。'+e.message)}
+  updateCapacity(await list());return deleted?'整理完了：'+deleted+' 件・約 '+sizeLabel(freed)+' を削減しました。':'今すぐ削除できる古い履歴・未使用ファイルはありません。';
+ }
+ function restoreCapacityPrefs(){const p=getCapacityPrefs();q('Keep').value=String(p.keep);q('Auto').checked=p.auto;clearPlan()}
+ q('Keep').onchange=()=>{try{putCapacityPrefs({keep:Number(q('Keep').value),auto:q('Auto').checked});clearPlan();status('履歴保持数を変更しました。容量整理で削除対象を確認できます。')}catch(e){restoreCapacityPrefs();status('設定を保存できません。')}};
+ q('Auto').onchange=()=>{const requested=q('Auto').checked;if(requested&&!confirm('同期後に古いクラウド履歴と未使用ファイルを自動で完全削除します。最新・競合中・直近24時間の履歴は保護します。他端末で同時に同期しないでください。自動整理を有効にしますか？')){q('Auto').checked=false;return}try{putCapacityPrefs({keep:Number(q('Keep').value),auto:requested});clearPlan();status(requested?'自動整理を有効にしました。':'自動整理を無効にしました。')}catch(e){restoreCapacityPrefs();status('設定を保存できません。')}};
+ q('CapacityCheck').onclick=()=>run(async()=>{clearPlan();status('クラウド容量を確認中…');const listing=await list();updateCapacity(listing);try{const a=await apiJSON(api+'about?fields=storageQuota(limit,usage,usageInDrive)');const quota=a.storageQuota;if(quota&&Number.isFinite(Number(quota.usage))){q('GoogleUsage').textContent='Googleアカウント全体：'+sizeLabel(Number(quota.usage))+(quota.limit?' / '+sizeLabel(Number(quota.limit)):'')}}catch(e){q('GoogleUsage').textContent='Googleアカウント全体の容量は確認できませんでした。'}status('クラウド容量を確認しました。');});
+ q('CleanPlan').onclick=()=>run(async()=>{clearPlan();status('安全に削除できる履歴と未使用ファイルを確認中…');const listing=await list();updateCapacity(listing);capacityPlan=await makePlan(listing);q('CleanPreview').textContent=planLabel(capacityPlan);status('削除予定を確認してください。履歴・ファイルはまだ削除していません。')});
+ q('CleanApply').onclick=()=>run(async()=>{if(!capacityPlan)return;const p=capacityPlan;if(!confirm(planLabel(p)+'\n\nGoogleドライブから完全に削除します（取り消し不可）。他の端末のアプリを閉じ、従来のバックアップを保存していることを確認してください。実行しますか？'))return;clearPlan();const result=await executeCleanup(p);q('CleanPreview').textContent=result;status(result)});
+ function recoveryDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('trpg-drive-sync-recovery-v1',1);req.onupgradeneeded=()=>req.result.createObjectStore('snapshots');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);req.onblocked=()=>reject(Error('復元用保存領域が使用中です。'))})}
+ async function recovery(mode,value){const d=await recoveryDB();try{return await new Promise((resolve,reject)=>{const tx=d.transaction('snapshots',mode),s=tx.objectStore('snapshots'),r=mode==='readwrite'?s.put(value,adapter.app):s.get(adapter.app);tx.oncomplete=()=>resolve(r.result);tx.onabort=()=>reject(tx.error||Error('受信前のバックアップを保存できません。'));tx.onerror=()=>reject(tx.error||Error('バックアップに失敗しました。'))})}finally{d.close()}}
+ async function pull(file,local,heads){
+  guardOwner(local);if(adapter.streamSnapshot)return pullStream(file,local,heads);clearPlan();status('クラウドからデータを受信中…');const data=await readRevision(file,local);const prepared=await adapter.validate(data);
+  if(signature((await list()).heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');
+  if((await snapshot()).hash!==local.hash)throw Error('端末のデータが変更されました。もう一度同期してください。');
+  await recovery('readwrite',{data:local.data,at:new Date().toISOString()});
+  await adapter.apply(prepared);const actual=await snapshot();saveBase(file,actual.hash);status('クラウドのデータをこの端末に反映しました。受信前の端末データは復元用に保存しました。');return actual;
+ }
+ function guardOwner(local){const owner=rawGet(ownerKey)||parseBase()?.account;if(owner&&owner!==account.id&&!local.empty)throw Error('このブラウザには別のGoogleアカウントの同期データがあります。誤送信防止のため、別のブラウザプロファイルまたは別端末を使用してください。')}
+ async function cloudCapacity(bytes){if(!bytes)return;let qv;try{qv=(await apiJSON(api+'about?fields=storageQuota(limit,usage)')).storageQuota}catch(e){checkStop();if(!live())throw e;return}if(qv?.limit&&Number.isFinite(Number(qv.usage))&&Number(qv.limit)-Number(qv.usage)<bytes)throw Error('Googleドライブの空き容量が不足しています（送信予定 '+sizeLabel(bytes)+'）。容量確認または整理を行ってください。')}
+ async function logicalHash(file,listing){if(adapter.streamSnapshot&&file.appProperties.schema==='2'&&isRev(file)){const m=await readManifest(file,assetMapOf(listing));return sha(jsonBlob(m.data))}return file.appProperties.hash}
+ async function pullStream(file,local,heads){
+  clearPlan();const namespace=await sha(jsonBlob({account:account.id,client:clientId,file:file.id}));const ctx={sha,progress,checkStop,namespace,canCancel};let prepared;
+  if(!v2(file)){
+   if(fileSize(file)>128*1024*1024)throw Error('旧形式の一括データが大きいため、元のデータがある端末を最新版に更新して先に同期してください。');const raw=await readRevision(file,local);prepared=await adapter.stageLegacy(raw,ctx);
+  }else{
+   const listing=await list(),m=await readManifest(file,assetMapOf(listing));prepared=await adapter.prepareStream(m.data,ctx);const refs=[...m.assets.values()];let received=0,reused=0,done=0,bytes=0;await adapter.prepareStage(ctx,refs,local);progress('受信ファイルを確認中',0,refs.length);
+   for(const a of refs){checkStop();let blob=await adapter.getStaged(ctx,a);if(!blob){const localAsset=local.assets.get(a.hash);if(localAsset&&localAsset.size===a.size){blob=await adapter.readAsset(localAsset,a.hash,ctx);reused++}else{progress('変更ファイルを受信中',done,refs.length,sizeLabel(bytes));blob=await transferBlob(api+'files/'+encodeURIComponent(a.id)+'?alt=media');if(blob.size!==a.size||await sha(blob)!==a.hash)throw Error('画像本体の検証に失敗しました。端末データは変更していません。');received++;bytes+=blob.size}await adapter.stageAsset(ctx,a,blob,prepared,!!localAsset&&localAsset.size===a.size)}else reused++;done++;progress('受信・再利用',done,refs.length,'受信 '+received+' 件 / 再利用 '+reused+' 件')}
+  }
+  checkStop();if(signature((await list()).heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');if(!(await adapter.sameRevision(local)))throw Error('端末のデータが変更されました。もう一度同期してください。');checkStop();canCancel(false);status('受信前のデータを保護し、端末へ反映中…');await adapter.commitStream(prepared,local,ctx);const actual=await snapshot();saveBase(file,actual.hash);canCancel(true);status('クラウドのデータをこの端末に反映しました。受信前のデータは端末内に保管しました。');return actual;
+ }
+ function showChoice(local,listing,history=false){conflict={localHash:local.hash,heads:signature(listing.heads),history};q('Conflict').hidden=false;q('ConflictTitle').textContent=history?'クラウド履歴':'同期データの競合';q('ConflictText').textContent=history?'受信する保存時点を選べます。採用前のクラウド履歴も残ります。':'両端末の変更または初回データが競合しています。自動上書きは行いません。どちらを共通データにするか選んでください。';const select=q('Version');select.replaceChildren();for(const f of (history?listing.all:listing.heads)){const opt=document.createElement('option');opt.value=f.id;opt.textContent=new Date(f.createdTime).toLocaleString('ja-JP')+' / '+sizeLabel(fileSize(f))+(v2(f)?'（差分参照）':'（旧形式）')+(listing.heads.some(h=>h.id===f.id)?'（最新候補）':'');select.append(opt)}q('UseRemote').disabled=!select.options.length;q('UseLocal').hidden=history;status('採用するデータを選んでください。');}
+ async function run(fn,needsNetwork=true){if(busy)return;if(needsNetwork&&!live()){clearConnection();status('Googleに再接続してから同期してください。');return;}if(!adapter.available()){status('アプリの処理が完了してから再試行してください。');return}operationActive=true;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(true);try{if(needsNetwork)networkGate();if(globalThis.navigator?.locks?.request){await navigator.locks.request('trpg-drive-sync:'+adapter.app,{ifAvailable:true},async lock=>{if(!lock)throw Error('別のタブで同期中です。完了を待ってください。');await fn()})}else await fn()}catch(e){status(e.code==='stopped'?stopped().message:e.message||'同期に失敗しました。')}finally{operationActive=false;cancelRequested=false;commitInProgress=false;lock(false)}}
+ q('Cancel').onclick=()=>{conflict=null;q('Conflict').hidden=true;status('同期を中止しました。')};
+ q('Now').onclick=()=>run(async()=>{clearPlan();conflict=null;q('Conflict').hidden=true;status('端末データとクラウド履歴を確認中…');const local=await snapshot(),listing=await list(),heads=listing.heads,b=parseBase(),base=b?.account===account.id&&b.client===clientId?b:null;guardOwner(local);
+  if(!heads.length){if(local.empty){status('この端末とクラウドにまだ登録データがありません。');return}if(base){showChoice(local,listing);q('ConflictText').textContent='以前のクラウド履歴が見つかりません。この端末のデータを再送信できます。';return}await push(local,heads);return}
+  if(heads.length!==1){showChoice(local,listing);return}const head=heads[0];if(await logicalHash(head,listing)===local.hash){if(!v2(head)||(local.stream&&head.appProperties.schema!=='3')){await push(local,heads);return}saveBase(head,local.hash);updateCapacity(listing);status('この端末とクラウドは一致しています。');if(getCapacityPrefs().auto)try{status('この端末とクラウドは一致しています。\n'+await executeCleanup(await makePlan(listing)))}catch(e){status('データは一致していますが整理は中止しました：'+e.message)}return}
+  if(base?.id===head.id){if(base.hash===local.hash){if(!v2(head)||(local.stream&&head.appProperties.schema!=='3')){await push(local,heads);return}status('最新のデータです。');return}await push(local,heads);return}
+  const baseFile=base&&listing.all.find(f=>f.id===base.id);if(base?.hash===local.hash||(local.stream&&baseFile&&base?.schema!=='3'&&v2(baseFile)&&baseFile.appProperties.hash===base.hash&&await logicalHash(baseFile,listing)===local.hash)||(!base&&local.empty)){await pull(head,local,heads);return}showChoice(local,listing);
+ });
+ q('History').onclick=()=>run(async()=>{const local=await snapshot(),listing=await list();if(!listing.all.length){status('クラウドに保存履歴がありません。');return}showChoice(local,listing,true)});
+ q('UseLocal').onclick=()=>run(async()=>{if(!conflict)return;const local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');if(!confirm('この端末のデータを共通データとしてGoogleドライブに保存しますか？ クラウドの過去履歴は容量整理まで残ります。'))return;await push(local,listing.heads);conflict=null;q('Conflict').hidden=true});
+ q('UseRemote').onclick=()=>run(async()=>{if(!conflict)return;const selected=q('Version').value,local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');const file=listing.all.find(f=>f.id===selected);if(!file)throw Error('選択した保存履歴がありません。');if(!confirm('選択したクラウドデータでこの端末の登録内容を置き換え、共通データにしますか？ 受信直前の端末データは復元用に保存します。'))return;const actual=await pull(file,local,listing.heads);conflict=null;q('Conflict').hidden=true;if(listing.heads.length!==1||listing.heads[0].id!==file.id){try{await push(actual,listing.heads);status('クラウドの履歴を採用して共通データにしました。受信前のデータも端末内に残っています。')}catch(e){status('端末への受信は完了しましたが、共通データへの採用は失敗しました。'+e.message+' 再同期してください。')}}});
+ q('Recovery').onclick=async()=>{if(busy)return;if(adapter.downloadRecovery){return run(async()=>{const found=await adapter.downloadRecovery({progress,checkStop});if(found){status('受信前バックアップの保存を開始しました。');return}await downloadOldRecovery()},false)}return downloadOldRecovery()};
+ async function downloadOldRecovery(){try{const rec=await recovery('readonly');if(!rec){status('受信前のバックアップはまだありません。');return}const blob=new Blob([JSON.stringify(rec.data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=adapter.app+'_同期受信前_'+rec.at.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('バックアップの保存を開始しました。')}catch(e){status('バックアップを保存できません：'+e.message)}}
+ q('RecoveryRestore').onclick=()=>run(async()=>{if(!adapter.restoreRecovery)return;if(!confirm('受信前のデータへ戻しますか？ 現在の端末データは代わりに復元用として保管します。'))return;await adapter.restoreRecovery({sha,progress,checkStop,canCancel});status('受信前のデータへ戻しました。必要に応じて同期してください。')},false);
+ setInterval(()=>{if(dialog.open&&!busy&&token&&Date.now()>=expires){clearConnection();status('Google接続の有効期限が切れました。再接続してください。')}},15000);restoreCapacityPrefs();render();
+}
+
+
+/* Palette large-library adapter. The current images are never cleared until all remote files have been staged and validated. */
+const SYNC_HASH='syncHashes',SYNC_STAGE='syncStage',SYNC_RECOVERY='syncRecovery',SYNC_REC_META='syncRecoveryMeta';
+const syncHashPattern=/^[a-f0-9]{64}$/;
+function syncTx(stores,mode,work){return new Promise((resolve,reject)=>{let tx,reason,result;try{tx=db.transaction(stores,mode)}catch(e){reject(e);return}const fail=e=>{reason=e;try{tx.abort()}catch{}};tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(reason||tx.error||Error('同期用の端末保存に失敗しました。'));tx.onerror=()=>{};try{work(tx,fail,value=>{result=value})}catch(e){fail(e)}})}
+function syncPut(store,key,value){return syncTx([store],'readwrite',tx=>tx.objectStore(store).put(value,key))}
+function syncHashMap(){return syncTx([SYNC_HASH],'readonly',(tx,fail,done)=>{const map=new Map(),req=tx.objectStore(SYNC_HASH).openCursor();req.onsuccess=()=>{const c=req.result;if(c){map.set(c.key,c.value);c.continue()}else done(map)}})}
+async function syncRev(){return (await readStore('meta','state'))?.rev??0}
+async function scanPalette(ctx){
+ await mutationTail;const rev=await syncRev();if(rev!==state.rev)throw Error('別のタブでデータが変更されました。再読み込みしてください。');const current=clone(state);current.rev=0;const hashes=await syncHashMap(),assets=new Map(),images=[];let i=0,computed=0;
+ ctx.progress('端末の画像を照合中',0,current.expressions.length);
+ for(const e of current.expressions){ctx.checkStop();let ref=hashes.get(e.id);if(!ref||!syncHashPattern.test(ref.hash)||ref.mime!==e.mime||!Number.isSafeInteger(ref.size)){
+   const blob=await readStore('images',e.id);if(!(blob instanceof Blob)||await imageMime(blob)!==e.mime)throw Error(e.name+' の画像データを確認できません。');ref={hash:await ctx.sha(blob),size:blob.size,mime:e.mime};computed++;
+   // A normal edit invalidates the hash in the same transaction that changes image bytes.
+   await syncTx(['meta',SYNC_HASH],'readwrite',(tx,fail)=>{const req=tx.objectStore('meta').get('state');req.onsuccess=()=>{if((req.result?.rev??0)!==rev)return fail(Error('別のタブでデータが変更されました。'));tx.objectStore(SYNC_HASH).put(ref,e.id)}});
+  }
+  if(!assets.has(ref.hash))assets.set(ref.hash,{id:e.id,size:ref.size,mime:e.mime});images.push({id:e.id,data:{asset:ref.hash,mime:e.mime}});ctx.progress('端末の画像を照合中',++i,current.expressions.length,'新規計算 '+computed+' 件');
+ }
+ if(await syncRev()!==rev)throw Error('データが変更されました。再同期してください。');return {data:{kind:BACKUP_KIND,version:BACKUP_VERSION,state:current,images},assets,revision:rev};
+}
+function validateStreamPack(pack){
+ if(!pack||pack.kind!==BACKUP_KIND||pack.version!==BACKUP_VERSION||!Array.isArray(pack.images))throw Error('パレットの同期データ形式が正しくありません。');const s=validateState(clone(pack.state)),refs=new Map(),mimeByHash=new Map();
+ for(const img of pack.images){if(!img||typeof img.id!=='string'||refs.has(img.id)||!syncHashPattern.test(img.data?.asset||'')||!Object.hasOwn(TYPES,img.data?.mime||''))throw Error('画像参照が正しくありません。');refs.set(img.id,img.data);if(mimeByHash.has(img.data.asset)&&mimeByHash.get(img.data.asset)!==img.data.mime)throw Error('画像の形式が一致しません。');mimeByHash.set(img.data.asset,img.data.mime)}
+ if(refs.size!==s.expressions.length||s.expressions.some(e=>refs.get(e.id)?.mime!==e.mime))throw Error('画像とキャラクター情報が一致しません。');return {state:s,refs,mimeByHash};
+}
+async function clearOtherStage(ctx){await syncTx([SYNC_STAGE],'readwrite',(tx,fail)=>{const req=tx.objectStore(SYNC_STAGE).openKeyCursor();req.onsuccess=()=>{const c=req.result;if(!c)return;if(!Array.isArray(c.key)||c.key[0]!==ctx.namespace)tx.objectStore(SYNC_STAGE).delete(c.primaryKey);c.continue()}})}
+async function stageBlob(ctx,a,blob,prepared,alreadyValidated=false){
+ ctx.checkStop();const mime=prepared.mimeByHash.get(a.hash);if(!(blob instanceof Blob)||blob.size!==a.size||!mime||await imageMime(blob)!==mime)throw Error('画像形式または容量が一致しません。');const typed=blob.type===mime?blob:blob.slice(0,blob.size,mime);
+ if(!alreadyValidated){const url=URL.createObjectURL(typed);try{await decodeImageUrl(url)}finally{URL.revokeObjectURL(url)}}
+ await syncPut(SYNC_STAGE,[ctx.namespace,a.hash],typed);
+}
+async function getStagedBlob(ctx,a){ctx.checkStop();const v=await readStore(SYNC_STAGE,[ctx.namespace,a.hash]);return v instanceof Blob&&v.size===a.size&&await ctx.sha(v)===a.hash?v:null}
+async function readAssetBlob(asset,hash,ctx){ctx.checkStop();const b=await readStore('images',asset.id);if(!(b instanceof Blob)||b.size!==asset.size||await ctx.sha(b)!==hash)throw Error('画像が変更されたか、端末上にありません。再同期してください。');return b}
+async function prepareStage(ctx,refs,local){
+ await clearOtherStage(ctx);const estimate=await globalThis.navigator?.storage?.estimate?.().catch(()=>null);if(estimate?.quota&&Number.isFinite(estimate.usage)){
+  // Estimate the worst case for new staging and the previous-image recovery generation. Browsers may share blob backing storage.
+  let remaining=refs.reduce((n,r)=>n+r.size,0),current=[...local.assets.values()].reduce((n,a)=>n+a.size,0);if(estimate.quota-estimate.usage<remaining+current){if(!confirm('端末の空き保存容量が少ない可能性があります。途中で失敗しても現在のデータは維持します。受信を続けますか？'))throw Error('端末容量を確認してから再同期してください。')}
+ }
+}
+async function commitPalette(prepared,local,ctx){
+ const previous=clone(state),next=clone(prepared.state);next.rev=local.revision+1;validateState(next);
+ await syncTx(['meta','images',SYNC_HASH,SYNC_STAGE,SYNC_RECOVERY],'readwrite',(tx,fail)=>{
+  const meta=tx.objectStore('meta'),images=tx.objectStore('images'),stage=tx.objectStore(SYNC_STAGE),cacheStore=tx.objectStore(SYNC_HASH),recoveryStore=tx.objectStore(SYNC_RECOVERY),req=meta.get('state');
+  req.onsuccess=()=>{if((req.result?.rev??0)!==local.revision)return fail(Error('別のタブでデータが変更されました。再読み込みしてください。'));
+   // The complete recovery, replacement images and new metadata are one IndexedDB transaction.
+   recoveryStore.clear();const old=images.openCursor();old.onsuccess=()=>{const c=old.result;if(c){const written=recoveryStore.put(c.value,c.key);written.onsuccess=()=>c.continue();return}images.clear();cacheStore.clear();let i=0;
+    function copyNext(){if(i>=next.expressions.length){meta.put({state:previous,at:new Date().toISOString()},SYNC_REC_META);meta.put(next,'state');const cur=stage.openKeyCursor();cur.onsuccess=()=>{const c=cur.result;if(!c)return;if(Array.isArray(c.key)&&c.key[0]===ctx.namespace)stage.delete(c.primaryKey);c.continue()};return}
+     const e=next.expressions[i],ref=prepared.refs.get(e.id),r=stage.get([ctx.namespace,ref.asset]);r.onsuccess=()=>{const b=r.result;if(!(b instanceof Blob)||b.type!==e.mime)return fail(Error('受信済み画像が見つかりません。再同期してください。'));const w=images.put(b,e.id);cacheStore.put({hash:ref.asset,size:b.size,mime:e.mime},e.id);w.onsuccess=()=>{i++;ctx.progress('端末に反映中',i,next.expressions.length);copyNext()}}
+    }copyNext()
+   }
+  }
+ });
+ state=next;saveError=false;resetImageCache();try{prefs.character='';prefs.outfit='';prefs.scenario='';prefs.historyScenario='';prefs.historyCharacter='';prefs.lastOutfits=Object.create(null);prefs.folderByOutfit=Object.create(null);resetOrganize();resetFilters();syncSelection();putPrefs();render();updateSaveState()}catch(e){console.error(e);warn('同期データを保存しましたが、画面更新に失敗しました。再読み込みしてください。')}
+}
+async function stageLegacyPack(raw,ctx){
+ if(!raw||raw.kind!==BACKUP_KIND||![1,BACKUP_VERSION].includes(raw.version)||!Array.isArray(raw.images))throw Error('旧形式のパレットデータではありません。');const s=validateState(clone(raw.state)),byId=new Map(raw.images.map(e=>[e.id,e]));if(byId.size!==raw.images.length||byId.size!==s.expressions.length)throw Error('画像数が一致しません。');await clearOtherStage(ctx);const refs=new Map(),mimeByHash=new Map(),prepared={state:s,refs,mimeByHash};let i=0;for(const e of s.expressions){ctx.checkStop();const b=fromDataUrl(byId.get(e.id)?.data,e.mime),hash=await ctx.sha(b);refs.set(e.id,{asset:hash,mime:e.mime});mimeByHash.set(hash,e.mime);const a={hash,size:b.size};await stageBlob(ctx,a,b,prepared);ctx.progress('旧形式の画像を仮保存中',++i,s.expressions.length)}return prepared;
+}
+async function exportRecovery(ctx){const rec=await readStore('meta',SYNC_REC_META);if(!rec)return false;const recoveryState=validateState(clone(rec.state)),parts=[new Blob(['{"kind":'+JSON.stringify(BACKUP_KIND)+',"version":'+BACKUP_VERSION+',"exportedAt":'+JSON.stringify(rec.at)+',"state":'+JSON.stringify(recoveryState)+',"images":['],{type:'application/json'})];let i=0;for(const e of recoveryState.expressions){ctx.checkStop();const blob=await readStore(SYNC_RECOVERY,e.id);if(!(blob instanceof Blob))throw Error('復元用画像がありません。');const data=await blobDataUrl(blob);parts.push(new Blob([(i?',':'')+JSON.stringify({id:e.id,data})]));ctx.progress('バックアップを書き出し中',++i,recoveryState.expressions.length)}parts.push(new Blob([']}']));downloadBlob(new Blob(parts,{type:'application/json'}),'表情差分パレット_同期受信前_'+rec.at.slice(0,10)+'.json');return true}
+async function restorePaletteRecovery(ctx){const rec=await readStore('meta',SYNC_REC_META);if(!rec)throw Error('受信前のバックアップはまだありません。');const local=await scanPalette(ctx),s=validateState(clone(rec.state)),namespace='recovery-'+id(),prepared={state:s,refs:new Map(),mimeByHash:new Map()};ctx={...ctx,namespace};await clearOtherStage(ctx);let i=0;for(const e of s.expressions){ctx.checkStop();const blob=await readStore(SYNC_RECOVERY,e.id);if(!(blob instanceof Blob))throw Error('復元用画像がありません。');const hash=await ctx.sha(blob);prepared.refs.set(e.id,{asset:hash,mime:e.mime});prepared.mimeByHash.set(hash,e.mime);await stageBlob(ctx,{hash,size:blob.size},blob,prepared,true);ctx.progress('復元画像を準備中',++i,s.expressions.length)}ctx.checkStop();ctx.canCancel(false);try{await commitPalette(prepared,local,ctx)}finally{ctx.canCancel(true)}}
+installTRPGDriveSync({
+ app:'TRPG_Palette',anchor:$('backupButton').parentElement,buttonClass:'button quiet',
+ available:()=>ready&&!writeBlocked&&!settingsBusy&&!savingCount&&!importBusy,
+ lock:on=>settingsLock(on),empty:p=>['characters','outfits','expressions','scenarios','usages','folders'].every(k=>p.state[k].length===0),
+ streamSnapshot:scanPalette,readAsset:readAssetBlob,sameRevision:async local=>state.rev===local.revision&&await syncRev()===local.revision,
+ prepareStream:async pack=>validateStreamPack(pack),prepareStage,getStaged:getStagedBlob,stageAsset:stageBlob,stageLegacy:stageLegacyPack,commitStream:commitPalette,
+ downloadRecovery:exportRecovery,restoreRecovery:restorePaletteRecovery
+});
+
 </script>
 </body>
 </html>
