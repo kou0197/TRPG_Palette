@@ -1000,6 +1000,23 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
  .selection-end-actions .button{min-height:42px;padding-inline:9px}
 }
 
+/* Image ordering: compact controls with separate, wrapped rows on narrow screens. */
+.gallery-status-left{flex-wrap:wrap}
+.gallery-sort-label,.import-sort-label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap;min-width:0}
+#gallerySort{width:auto;min-width:132px;max-width:100%;font-size:12px;min-height:32px;padding:5px 7px}
+.import-sort-bar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:5px 0 7px}
+.import-sort-bar .import-status{margin-right:auto;padding:4px 0;min-width:0}
+.import-sort-label{font-size:12px;max-width:100%}
+#importSort{width:auto;max-width:100%;min-width:150px;min-height:40px;font-size:13px;padding:6px 8px}
+@media(max-width:620px){
+ .gallery-status-left{flex:1 1 100%;gap:6px 8px}
+ .gallery-sort-label{font-size:10px}
+ #gallerySort{min-height:40px;min-width:126px;padding:5px 4px}
+ .import-sort-bar{gap:5px}
+ .import-sort-label{flex:1 1 100%;justify-content:space-between}
+ #importSort{min-height:44px;min-width:0;flex:1 1 auto;font-size:14px}
+}
+@media(max-width:350px){.gallery-status-left{gap:4px 6px}.gallery-sort-label{flex:0 1 auto}#gallerySort{min-width:120px}}
 /* PWA controls reuse the existing settings design. */
 .pwa-settings p{line-height:1.65;overflow-wrap:anywhere}
 .pwa-settings .button{min-height:42px}
@@ -1096,7 +1113,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
         </div>
       </section>
       <div class="gallery-status">
-        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
+        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順（古い順）</option><option value="newest">登録順（新しい順）</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
         <div class="gallery-status-right"><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグしてココフォリアに転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
@@ -1161,13 +1178,13 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <dialog id="importDialog" class="wide-dialog" aria-labelledby="importTitle">
   <form id="importForm">
     <div class="dialog-head"><div><h2 id="importTitle">差分を登録</h2><p id="importDestination" class="subtle"></p></div><button id="importClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
-    <p class="subtle">画像のファイル名から登録名を作成します。登録前に名前を確認できます。</p>
+    <p class="subtle">画像のファイル名から登録名を作成します。確認画面の並び順で登録されます。</p>
     <div id="importDirectorySettings" class="directory-settings" hidden>
       <label class="check-label"><input id="importAutoFolder" type="checkbox" checked> フォルダ構成をカテゴリに反映</label>
       <p id="importDirectorySummary" class="subtle" role="status"></p>
     </div>
     <label id="importFolderField" class="form-field" hidden><span>登録先フォルダ</span><select id="importFolder"></select></label>
-    <div id="importStatus" class="import-status" role="status"></div>
+    <div class="import-sort-bar"><div id="importStatus" class="import-status" role="status"></div><label class="import-sort-label"><span>登録する順番</span><select id="importSort" aria-label="画像を登録する順番" disabled><option value="registration">読み込み順</option><option value="newest">読み込み順（逆順）</option><option value="name">ファイル名順（昇順）</option><option value="name-desc">ファイル名順（降順）</option></select></label></div>
     <div id="importRows" class="import-rows"></div>
     <p id="importError" class="error" role="alert"></p>
     <div class="dialog-actions"><button id="importCancel" type="button" class="button quiet">キャンセル</button><button id="importSubmit" type="submit" class="button primary" disabled>登録する</button></div>
@@ -1235,7 +1252,7 @@ const TABLE_PAGE_SIZES=[12,24,36,60],GALLERY_PAGE_SIZES=[12,24,36,60,120];
 const TYPES={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
 const emptyState=()=>({rev:0,characters:[],outfits:[],expressions:[],scenarios:[],usages:[],folders:[]});
 let state=emptyState(),db=null,ready=false,writeBlocked=false,mutationTail=Promise.resolve(),savingCount=0,saveError=false;
-let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null)};
+let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',gallerySort:'registration',importSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null)};
 let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false;
 const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
 let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false;
@@ -1247,6 +1264,18 @@ const id=()=>globalThis.crypto?.randomUUID?.()||('p-'+Date.now().toString(36)+'-
 const cleanLabel=value=>String(value??'').trim();
 const nameKey=value=>String(value).normalize('NFKC').toLocaleLowerCase('ja');
 const cleanExpression=value=>cleanLabel(value).replace(/^@+/,'').trim();
+const IMAGE_SORT_MODES=['registration','newest','name','name-desc'];
+const imageNameCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+function validImageSort(value){return IMAGE_SORT_MODES.includes(value)?value:'registration'}
+function orderedImages(items,mode,getName=e=>e.name){
+ const result=[...items];
+ if(mode==='newest')return result.reverse();
+ if(mode==='name'||mode==='name-desc'){
+  const direction=mode==='name'?1:-1;
+  result.sort((a,b)=>direction*imageNameCollator.compare(nameKey(getName(a)),nameKey(getName(b))));
+ }
+ return result;
+}
 const assetKind=e=>e?.assetKind==='portrait'?'portrait':'expression';
 const kindLabel=k=>k==='portrait'?'立ち絵':'表情差分';
 const characterBy=(s,x)=>s.characters.find(c=>c.id===x),outfitBy=(s,x)=>s.outfits.find(o=>o.id===x),expressionBy=(s,x)=>s.expressions.find(e=>e.id===x),scenarioBy=(s,x)=>s.scenarios.find(c=>c.id===x);
@@ -1298,6 +1327,7 @@ function getPrefs(){
  prefs.characterPageSize=validPageSize(raw.characterPageSize,TABLE_PAGE_SIZES,36);
  prefs.pickerPageSize=validPageSize(raw.pickerPageSize,TABLE_PAGE_SIZES,24);
  if(['registration','name'].includes(raw.characterSort))prefs.characterSort=raw.characterSort;
+ prefs.gallerySort=validImageSort(raw.gallerySort);prefs.importSort=validImageSort(raw.importSort);
  if(['portrait','expression'].includes(raw.assetKind))prefs.assetKind=raw.assetKind;
  if(typeof raw.autoRecord==='boolean')prefs.autoRecord=raw.autoRecord;
  if(['small','medium','large'].includes(raw.density))prefs.density=raw.density;
@@ -1528,12 +1558,13 @@ function renderPalette(){
 }
 function filteredExpressions(){
  const text=nameKey(cleanExpression($('search').value)),sc=currentScenario(),mode=$('useFilter').value;
- return state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')))
+ const matches=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')));
+ return orderedImages(matches,prefs.gallerySort)
 }
 function renderGallery(){
  const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
  const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
- $('galleryPageSize').value=String(size);
+ $('galleryPageSize').value=String(size);$('gallerySort').value=prefs.gallerySort;
  if(organizeScope===prefs.outfit&&organizeKind===prefs.assetKind){
   const eligible=new Set(list.map(e=>e.id));for(const key of moveSelection)if(!eligible.has(key))moveSelection.delete(key);
   if(total===0&&!moveBusy)resetOrganize();
@@ -1606,6 +1637,7 @@ $('historyScenario').onchange=()=>{prefs.historyScenario=$('historyScenario').va
 $('historyCharacter').onchange=()=>{prefs.historyCharacter=$('historyCharacter').value;putPrefs();renderHistory()};
 $('search').oninput=()=>{pageIndex=0;renderGallery()};$('useFilter').onchange=()=>{pageIndex=0;renderGallery()};
 $('clearSearch').onclick=()=>{resetFilters();renderGallery()};$('density').onchange=()=>{prefs.density=$('density').value;putPrefs();$('gallery').dataset.density=prefs.density};
+$('gallerySort').onchange=()=>{prefs.gallerySort=validImageSort($('gallerySort').value);pageIndex=0;putPrefs();renderGallery()};
 $('galleryPageSize').onchange=()=>{const old=prefs.galleryPageSize;prefs.galleryPageSize=validPageSize($('galleryPageSize').value,GALLERY_PAGE_SIZES,60);pageIndex=Math.floor(pageIndex*old/prefs.galleryPageSize);putPrefs();renderGallery();revealPaletteImages()};
 $('prevPage').onclick=()=>{pageIndex--;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};$('nextPage').onclick=()=>{pageIndex++;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};
 async function askConfirm(message,action='削除する'){
@@ -1847,6 +1879,7 @@ function directoryCategory(path){
 }
 function autoFolderEnabled(){return !!importTarget?.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths&&$('importAutoFolder').checked}
 function refreshDirectorySettings(){
+ $('importSort').disabled=importBusy||!importDraft.length||!importTarget;
  if(!importTarget)return;
  const available=importTarget.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths;
  $('importDirectorySettings').hidden=!available;
@@ -1858,6 +1891,8 @@ function refreshDirectorySettings(){
  }
 }
 $('importAutoFolder').onchange=()=>{refreshDirectorySettings();renderImportRows()};
+function orderedImportDraft(){return orderedImages(importDraft,prefs.importSort,d=>d.originalName)}
+$('importSort').onchange=()=>{if(importBusy||!importTarget)return;prefs.importSort=validImageSort($('importSort').value);putPrefs();$('importRows').scrollTop=0;renderImportRows()};
 
 function requestFiles(){if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}if(!ready||writeBlocked||!currentOutfit()){notify('先にキャラクターと衣装を登録してください。');return}pendingFileKind=prefs.assetKind;$('files').click()}
 $('emptyAssetAdd').onclick=$('importTop').onclick=requestFiles;$('files').onchange=()=>{const files=[...$('files').files];$('files').value='';if(files.length)startImport(files,pendingFileKind)};
@@ -1869,6 +1904,7 @@ async function startImport(files,kind=prefs.assetKind,{directoryMode=false,paths
  if(!ready||writeBlocked||!currentOutfit()||$('importDialog').open||directoryDropBusy)return;
  clearImport();const generation=importGeneration,c=currentCharacter(),o=currentOutfit();importTarget={characterId:c.id,outfitId:o.id,assetKind:kind==='portrait'?'portrait':'expression',folderId:kind==='portrait'?'':(folderFilter()===FOLDER_NONE?'':folderFilter()),directoryMode:!!directoryMode,hasPaths:!!directoryMode&&files.some(file=>relativePath(file,paths).includes('/'))};
  $('importAutoFolder').checked=importTarget.directoryMode&&importTarget.hasPaths;
+ $('importSort').value=prefs.importSort;
  setOptions($('importFolder'),folderChoices(o.id),importTarget.folderId);
  $('importTitle').textContent=importTarget.directoryMode?'フォルダから'+kindLabel(importTarget.assetKind)+'を登録':kindLabel(importTarget.assetKind)+'を登録';
  $('importDestination').textContent=c.name+' / '+o.name;$('importStatus').textContent='画像を確認しています…';$('importError').textContent='';$('importSubmit').disabled=true;$('importSubmit').dataset.saving='false';$('importDialog').showModal();importBusy=true;refreshDirectorySettings();
@@ -1890,7 +1926,7 @@ async function startImport(files,kind=prefs.assetKind,{directoryMode=false,paths
 }
 function renderImportRows(){
  const frag=document.createDocumentFragment();
- for(const d of importDraft){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';img.loading='lazy';img.decoding='async';thumb.append(img);
+ for(const d of orderedImportDraft()){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';img.loading='lazy';img.decoding='async';thumb.append(img);
   const info=element('div','row-info');const orig=element('span','filename',d.relativePath||d.originalName);orig.title=d.relativePath||d.originalName;const field=element('input');field.value=d.name;field.maxLength=100;field.setAttribute('aria-label',d.originalName+' の画像名');const hint=element('div','row-note',d.note);field.oninput=()=>{d.name=field.value;d.note='';hint.textContent='';checkImportNames()};info.append(orig);if(autoFolderEnabled()){const label=element('span','import-category',d.categoryName?'フォルダ：'+d.categoryName:'未分類');label.title=label.textContent;info.append(label)}info.append(field,hint);d.hint=hint;
   const remove=button('除外','remove',()=>{URL.revokeObjectURL(d.url);importDraft=importDraft.filter(x=>x!==d);refreshDirectorySettings();renderImportRows();$('importStatus').textContent=importDraft.length+' 件の登録候補'});row.append(thumb,info,remove);frag.append(row)
  }$('importRows').replaceChildren(frag);checkImportNames()
@@ -1906,8 +1942,8 @@ function checkImportNames(){
 }
 $('importForm').onsubmit=async event=>{
  event.preventDefault();if(!importTarget||!checkImportNames()||importBusy)return;
- const automatic=autoFolderEnabled(),target={...importTarget,automatic,folderId:importTarget.assetKind==='expression'&&!automatic?$('importFolder').value:''},draft=importDraft.map(d=>({id:d.id,name:cleanExpression(d.name),mime:d.mime,originalName:d.originalName,categoryName:d.categoryName,blob:d.blob}));importBusy=true;$('importSubmit').disabled=true;$('importSubmit').dataset.saving='true';
- $('importClose').disabled=true;$('importCancel').disabled=true;$('importFolder').disabled=true;$('importAutoFolder').disabled=true;$('importStatus').textContent='保存しています…';
+ const automatic=autoFolderEnabled(),target={...importTarget,automatic,folderId:importTarget.assetKind==='expression'&&!automatic?$('importFolder').value:''},draft=orderedImportDraft().map(d=>({id:d.id,name:cleanExpression(d.name),mime:d.mime,originalName:d.originalName,categoryName:d.categoryName,blob:d.blob}));importBusy=true;$('importSubmit').disabled=true;$('importSubmit').dataset.saving='true';
+ $('importClose').disabled=true;$('importCancel').disabled=true;$('importFolder').disabled=true;$('importAutoFolder').disabled=true;$('importSort').disabled=true;$('importStatus').textContent='保存しています…';
  const ok=await queueMutation(s=>{
   const o=outfitBy(s,target.outfitId);if(!o||o.characterId!==target.characterId)throw Error('登録先の衣装が見つかりません。');
   if(!automatic&&!validFolder(s,target.outfitId,target.folderId))throw Error('登録先フォルダが見つかりません。');
