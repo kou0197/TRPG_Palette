@@ -2337,40 +2337,134 @@ function installTRPGDriveSync(adapter){
  const idRx=/^[\w-]{1,120}$/, hashRx=/^[a-f0-9]{64}$/;
  const rawGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
  const parseBase=()=>{try{return JSON.parse(rawGet(key))}catch{return null}};
- let token='', expires=0, account=null, clientId='', busy=false, sdkPromise=null, conflict=null, connectedClient='';
+ let token='', expires=0, account=null, clientId='', busy=false, sdkPromise=null, conflict=null, connectedClient='',sdkPreparing=false,sdkFailed=false,detailResult='';
  const ownerKey=key+':owner',wifiKey=key+':wifi';let operationActive=false,cancelRequested=false,commitInProgress=false;const activeRequests=new Set();
  const style=document.createElement('style');style.textContent=`
- #trpgDriveDialog{box-sizing:border-box;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--panel,var(--surface,#fff));color:var(--ink,#223);overflow:auto;font:inherit;line-height:1.55}
- #trpgDriveDialog::backdrop{background:#17233188} #trpgDriveDialog h2{font-size:18px;letter-spacing:0;color:inherit;margin:0} #trpgDriveDialog p{font-size:13px;margin:9px 0;overflow-wrap:anywhere} #trpgDriveDialog .drive-muted{color:var(--muted,#687889)} #trpgDriveDialog .drive-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px} #trpgDriveDialog .drive-head{display:flex;justify-content:space-between;align-items:center;gap:8px} #trpgDriveDialog button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--line,#ddd);color:inherit;background:var(--panel,var(--surface,#fff));cursor:pointer} #trpgDriveDialog button:hover:not(:disabled){border-color:var(--accent,#426b83)} #trpgDriveDialog button:disabled{opacity:.45;cursor:not-allowed} #trpgDriveDialog .drive-main{background:var(--accent,#426b83);border-color:var(--accent,#426b83);color:white;font-weight:700} #trpgDriveDialog input,#trpgDriveDialog select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;color:inherit;background:var(--panel,var(--surface,#fff));font:inherit;font-size:13px} #trpgDriveDialog label{font-size:13px;font-weight:600;display:block;margin-top:12px} #trpgDriveDialog [hidden]{display:none!important} #trpgDriveDialog .drive-panel{border-top:1px solid var(--line,#ddd);margin-top:14px;padding-top:12px} #trpgDriveDialog #trpgDriveConflict{border:1px solid var(--line,#ddd);border-radius:10px;padding:12px;margin-top:12px} #trpgDriveDialog #trpgDriveStatus{min-height:24px;white-space:pre-wrap} #trpgDriveDialog a{color:var(--accent,#426b83)} #trpgDriveDialog input[type=checkbox]{width:18px;height:18px;min-height:18px;vertical-align:middle;margin:0 6px 0 0} #trpgDriveDialog #trpgDriveCleanPreview{white-space:pre-wrap;font-weight:600} #trpgDriveDialog h3{font-size:15px;margin:0 0 6px} #trpgDriveDialog progress{width:100%;height:12px;accent-color:var(--accent,#426b83)}
+ #trpgDriveDialog{box-sizing:border-box;width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line,#ddd);border-radius:18px;background:var(--panel,var(--surface,#fff));color:var(--ink,#223);overflow:auto;font:inherit;line-height:1.5}
+ #trpgDriveDialog *{box-sizing:border-box}
+ #trpgDriveDialog::backdrop{background:#17233188}
+ #trpgDriveDialog h2{font-size:20px;letter-spacing:0;color:inherit;margin:0}
+ #trpgDriveDialog h3{font-size:15px;margin:0;color:inherit}
+ #trpgDriveDialog p{font-size:13px;margin:6px 0;overflow-wrap:anywhere}
+ #trpgDriveDialog .drive-muted{color:var(--muted,#687889)}
+ #trpgDriveDialog .drive-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
+ #trpgDriveDialog .drive-intro{margin:4px 0 14px}
+ #trpgDriveDialog .drive-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px;margin-top:10px}
+ #trpgDriveDialog .drive-step{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+ #trpgDriveDialog .drive-state{font-size:11px;border:1px solid var(--line,#ddd);border-radius:999px;padding:3px 9px;color:var(--muted,#687889);white-space:nowrap}
+ #trpgDriveDialog .drive-state[data-connected=true]{color:var(--accent-text,var(--accent,#426b83));border-color:var(--accent,var(--line,#ddd));background:var(--accent-bg,var(--bg,#f0f6f6))}
+ #trpgDriveDialog #trpgDriveAccount{font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+ #trpgDriveDialog .drive-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+ #trpgDriveDialog button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--line,#ddd);color:inherit;background:var(--panel,var(--surface,#fff));cursor:pointer;white-space:normal;text-align:center}
+ #trpgDriveDialog button:hover:not(:disabled){border-color:var(--accent,#426b83)}
+ #trpgDriveDialog button:focus-visible,#trpgDriveDialog summary:focus-visible,#trpgDriveDialog input:focus-visible,#trpgDriveDialog select:focus-visible{outline:2px solid var(--accent,#426b83);outline-offset:3px}
+ #trpgDriveDialog button:disabled{opacity:.48;cursor:not-allowed}
+ #trpgDriveDialog .drive-main{background:var(--accent,#426b83);border-color:var(--accent,#426b83);color:white;font-weight:700;font-size:14px;min-height:46px}
+ #trpgDriveDialog .drive-main:not([hidden]){flex:1 1 100%}
+ #trpgDriveDialog #trpgDriveNow{min-height:50px;font-size:16px}
+ #trpgDriveDialog .drive-guide{display:grid;gap:5px;border-radius:10px;background:var(--sub,var(--bg,#f4f7f8));padding:11px;margin-top:10px;font-size:12px}
+ #trpgDriveDialog .drive-guide b{font-size:12px}
+ #trpgDriveDialog .drive-guide p{margin:0;font-size:12px}
+ #trpgDriveDialog .drive-next{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:650;font-size:12px}
+ #trpgDriveDialog .drive-next span{border:1px solid var(--line,#ddd);background:var(--panel,var(--surface,#fff));border-radius:6px;padding:4px 7px}
+ #trpgDriveDialog input,#trpgDriveDialog select{min-width:0;max-width:100%;width:100%;min-height:44px;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;color:inherit;background:var(--panel,var(--surface,#fff));font:inherit;font-size:13px}
+ #trpgDriveDialog label{font-size:13px;font-weight:600;display:block;margin-top:9px}
+ #trpgDriveDialog input[type=checkbox]{width:18px;height:18px;min-height:18px;vertical-align:middle;margin:0 6px 0 0}
+ #trpgDriveDialog [hidden]{display:none!important}
+ #trpgDriveDialog #trpgDriveLast{font-size:12px;margin-top:9px}
+ #trpgDriveDialog .drive-status{border:1px solid var(--line,#ddd);border-left:3px solid var(--accent,#426b83);border-radius:9px;background:var(--sub,var(--bg,#f4f7f8));padding:10px 12px;margin:12px 0 0}
+ #trpgDriveDialog #trpgDriveStatus{margin:0;font-size:13px;white-space:pre-wrap;font-weight:550}
+ #trpgDriveDialog #trpgDriveProgressBox{margin-top:10px}
+ #trpgDriveDialog progress{width:100%;height:9px;accent-color:var(--accent,#426b83)}
+ #trpgDriveDialog #trpgDriveConflict{border:1px solid var(--accent,var(--line,#ddd));border-radius:12px;padding:14px;margin-top:12px}
+ #trpgDriveDialog .drive-choice{display:grid;gap:6px;margin-top:12px}
+ #trpgDriveDialog .drive-choice button{width:100%;font-weight:650}
+ #trpgDriveDialog .drive-choice p{font-size:12px;margin:0}
+ #trpgDriveDialog .drive-tools{margin-top:17px;border-top:1px solid var(--line,#ddd);padding-top:11px}
+ #trpgDriveDialog details{border:1px solid var(--line,#ddd);border-radius:10px;margin-top:7px;background:var(--panel,var(--surface,#fff))}
+ #trpgDriveDialog summary{min-height:43px;padding:11px 12px;cursor:pointer;font-size:13px;font-weight:650;line-height:1.5}
+ #trpgDriveDialog details[open]>summary{border-bottom:1px solid var(--line,#ddd)}
+ #trpgDriveDialog .drive-detail-body{padding:11px 12px}
+ #trpgDriveDialog .drive-detail-body p:first-child{margin-top:0}
+ #trpgDriveDialog .drive-detail-body .drive-row button{flex:1 1 auto}
+ #trpgDriveDialog .drive-detail-body #trpgDriveCleanPreview{white-space:pre-wrap;font-weight:600}
+ #trpgDriveDialog #trpgDriveClient{font-family:monospace;font-size:12px}
+ #trpgDriveDialog .drive-detail-result{white-space:pre-wrap;font-size:12px;color:var(--muted,#687889);margin-top:9px}
+ @media(max-width:460px){#trpgDriveDialog{padding:14px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}#trpgDriveDialog .drive-card{padding:12px}#trpgDriveDialog h2{font-size:18px}#trpgDriveDialog .drive-detail-body{padding:10px}#trpgDriveDialog #trpgDriveClient{font-size:13px}}
  `;document.head.append(style);
  const dialog=document.createElement('dialog');dialog.id='trpgDriveDialog';dialog.setAttribute('aria-labelledby','trpgDriveTitle');dialog.innerHTML=`
  <div class="drive-head"><h2 id="trpgDriveTitle">Googleドライブ同期</h2><button type="button" id="trpgDriveClose" aria-label="閉じる">閉じる</button></div>
- <p class="drive-muted">同じGoogleアカウント・クライアントIDのPCとスマホでデータを共有します。Googleドライブのアプリ専用領域に保存し、GitHubには送信しません。</p>
- <label for="trpgDriveClient">OAuthクライアントID（初回設定）</label><input id="trpgDriveClient" type="text" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
- <p class="drive-muted">IDが入力済みの場合はそのままGoogleに接続できます。空欄の場合は管理者から案内されたウェブアプリ用IDを入力してください。パスワードやクライアントシークレットは不要です。</p>
- <div class="drive-row"><button type="button" id="trpgDriveConnect">Googleに接続</button><button type="button" id="trpgDriveDisconnect">接続を解除</button></div><p id="trpgDriveAccount" class="drive-muted"></p>
- <div class="drive-panel"><div class="drive-row"><button type="button" id="trpgDriveNow" class="drive-main">今すぐ同期</button><button type="button" id="trpgDriveHistory">クラウド履歴</button><button type="button" id="trpgDriveStop" hidden>一時中断</button></div><div id="trpgDriveProgressBox" hidden><progress id="trpgDriveProgress" max="1" value="0" aria-label="同期の進捗"></progress><p id="trpgDriveProgressText" class="drive-muted"></p></div><label><input id="trpgDriveWifi" type="checkbox"> Wi-Fi等の接続を確認してから同期</label><p class="drive-muted">同期はボタンを押したときに実行します。両端末で変更した場合は選択画面を表示します。</p><p id="trpgDriveLast" class="drive-muted"></p><p id="trpgDriveStatus" role="status" aria-live="polite"></p></div>
- <div id="trpgDriveConflict" hidden><strong id="trpgDriveConflictTitle">同期するデータを選択</strong><p id="trpgDriveConflictText"></p><label for="trpgDriveVersion">クラウドの保存データ</label><select id="trpgDriveVersion"></select><div class="drive-row"><button type="button" id="trpgDriveUseLocal">この端末を採用</button><button type="button" id="trpgDriveUseRemote">選択したクラウドを採用</button><button type="button" id="trpgDriveCancel">中止</button></div><p class="drive-muted">採用しなかったクラウド履歴は容量整理を行うまで残ります。</p></div>
- <div class="drive-panel"><h3>クラウド容量管理</h3><p class="drive-muted">画像やログ本体は内容が同じ場合に再利用します。画質やログ内容は変更しません。</p><p id="trpgDriveCapacityUsage">容量未確認</p><p id="trpgDriveGoogleUsage" class="drive-muted"></p><button type="button" id="trpgDriveCapacityCheck">容量確認</button>
- <label for="trpgDriveKeep">保持する異なる履歴数（目安）</label><select id="trpgDriveKeep"><option value="3">3件</option><option value="5" selected>5件（推奨）</option><option value="10">10件</option><option value="20">20件</option></select><label><input id="trpgDriveAuto" type="checkbox"> 同期後に自動整理する</label><p class="drive-muted">初期設定は手動整理です。最新候補・直近24時間の履歴とその親・新規ファイルは保護されるため、設定件数を超える場合があります。クラウドの削除は取り消せません。</p><div class="drive-row"><button type="button" id="trpgDriveCleanPlan">整理案を確認</button><button type="button" id="trpgDriveCleanApply" disabled>整理を実行</button></div><p id="trpgDriveCleanPreview" aria-live="polite"></p></div>
- <div class="drive-panel"><button type="button" id="trpgDriveRecovery">受信直前の端末バックアップを保存</button><button type="button" id="trpgDriveRecoveryRestore" hidden>受信直前のデータに戻す</button><p class="drive-muted">クラウド受信前のデータを端末内に1世代保管します。ファイルとして保存し、従来のバックアップ復元機能で戻せます。</p></div>`;
+ <p class="drive-muted drive-intro">同じGoogleアカウントでPC・スマホのデータを共有できます。</p>
+ <section class="drive-card" aria-labelledby="trpgDriveConnectHeading">
+  <div class="drive-step"><h3 id="trpgDriveConnectHeading">1. Googleに接続</h3><span id="trpgDriveConnectionBadge" class="drive-state">未接続</span></div>
+  <p id="trpgDriveAccount"></p><p id="trpgDriveConnectHint" class="drive-muted"></p>
+  <div class="drive-row"><button type="button" id="trpgDriveConnect" class="drive-main">Googleに接続</button><button type="button" id="trpgDriveDisconnect" hidden>接続を解除</button><button type="button" id="trpgDriveRetrySDK" hidden>認証を再読み込み</button></div>
+ </section>
+ <section class="drive-card" aria-labelledby="trpgDriveSyncHeading">
+  <div class="drive-step"><h3 id="trpgDriveSyncHeading">2. データを同期</h3><span class="drive-state">手動同期</span></div>
+  <p id="trpgDriveSyncHint" class="drive-muted"></p>
+  <div class="drive-row"><button type="button" id="trpgDriveNow" class="drive-main">今すぐ同期</button><button type="button" id="trpgDriveStop" hidden>一時中断</button></div>
+  <div id="trpgDriveProgressBox" hidden><progress id="trpgDriveProgress" max="1" value="0" aria-label="同期の進捗"></progress><p id="trpgDriveProgressText" class="drive-muted"></p></div>
+  <p id="trpgDriveLast" class="drive-muted"></p>
+  <div id="trpgDriveStatusPanel" class="drive-status" hidden><p id="trpgDriveStatus" role="status" aria-live="polite"></p></div>
+  <div class="drive-guide"><b>PC・スマホで共通データを見るには</b><div class="drive-next"><span>データがある／編集した端末</span> → <span>もう一方の端末</span></div><p>先に編集した端末で「今すぐ同期」。完了後、もう一方でも同じGoogleアカウントで「今すぐ同期」します。</p></div>
+ </section>
+ <section id="trpgDriveConflict" hidden aria-labelledby="trpgDriveConflictTitle"><h3 id="trpgDriveConflictTitle">同期するデータを選択</h3><p id="trpgDriveConflictText"></p>
+  <div class="drive-choice" id="trpgDriveLocalChoice"><button type="button" id="trpgDriveUseLocal">この端末の内容をクラウドへ保存</button><p class="drive-muted">この端末のデータを残したい場合。</p></div>
+  <div class="drive-choice" id="trpgDriveCloudChoice"><label for="trpgDriveVersion">使用するクラウドの保存時点</label><select id="trpgDriveVersion"></select><button type="button" id="trpgDriveUseRemote">クラウドの内容をこの端末へ反映</button><p class="drive-muted">選んだクラウドのデータでこの端末を置き換えます。受信前の端末データは復元用に保管します。</p></div>
+  <div class="drive-row"><button type="button" id="trpgDriveCancel">選ばずに中止</button></div><p class="drive-muted">採用しなかったクラウド履歴は容量整理まで残ります。</p>
+ </section>
+ <div class="drive-tools">
+  <h3>詳細設定</h3>
+  <details id="trpgDriveHistoryDetails"><summary>過去の保存履歴・復元</summary><div class="drive-detail-body">
+   <p class="drive-muted">クラウドの過去履歴を選んで復元できます。通常の同期では操作不要です。</p>
+   <div class="drive-row"><button type="button" id="trpgDriveHistory">クラウド履歴を確認</button></div>
+   <p class="drive-muted">クラウド受信前の端末データを1世代保管します。</p>
+   <div class="drive-row"><button type="button" id="trpgDriveRecovery">受信直前のバックアップを保存</button><button type="button" id="trpgDriveRecoveryRestore" hidden>受信直前のデータに戻す</button></div>
+   <p id="trpgDriveHistoryResult" class="drive-detail-result" hidden></p>
+  </div></details>
+  <details id="trpgDriveCapacityDetails"><summary>クラウド容量管理・履歴整理</summary><div class="drive-detail-body">
+   <p class="drive-muted">同じ画像・ログ本体は再利用します。画質・ログ内容は変更しません。</p>
+   <p id="trpgDriveCapacityUsage">容量未確認</p><p id="trpgDriveGoogleUsage" class="drive-muted"></p><button type="button" id="trpgDriveCapacityCheck">容量確認</button>
+   <label for="trpgDriveKeep">保持する異なる履歴数（目安）</label><select id="trpgDriveKeep"><option value="3">3件</option><option value="5" selected>5件（推奨）</option><option value="10">10件</option><option value="20">20件</option></select>
+   <label><input id="trpgDriveAuto" type="checkbox"> 同期後に自動整理する</label><p class="drive-muted">初期設定は手動整理です。最新候補・直近24時間の履歴とその親・新規ファイルは保護されます。クラウドから削除した履歴は取り消せません。</p>
+   <div class="drive-row"><button type="button" id="trpgDriveCleanPlan">整理案を確認</button><button type="button" id="trpgDriveCleanApply" disabled>整理を実行</button></div><p id="trpgDriveCleanPreview" aria-live="polite"></p>
+   <p id="trpgDriveCapacityResult" class="drive-detail-result" hidden></p>
+  </div></details>
+  <details id="trpgDriveConnectionDetails"><summary>接続・通信設定</summary><div class="drive-detail-body">
+   <label for="trpgDriveClient">OAuthクライアントID</label><input id="trpgDriveClient" type="text" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
+   <p class="drive-muted">通常は設定済みです。変更する必要はありません。空欄の場合のみ管理者へ確認してください。</p>
+   <label><input id="trpgDriveWifi" type="checkbox"> Wi-Fi等の接続を確認してから同期</label>
+   <p class="drive-muted">大量の画像はWi-Fiでの初回同期をおすすめします。回線種類を判定できない場合は同期前に確認します。</p>
+  </div></details>
+  <p class="drive-muted">データは本人のGoogleドライブのアプリ専用領域に保存されます。GitHubには送信しません。</p>
+ </div>`;
  document.body.append(dialog);const q=id=>dialog.querySelector('#trpgDrive'+id);
  const entry=document.createElement('button');entry.type='button';entry.className=adapter.buttonClass||'';entry.textContent='Googleドライブ同期';adapter.anchor.append(entry);
- function status(value){q('Status').textContent=value}
+ function status(value){q('Status').textContent=value;q('StatusPanel').hidden=!value;if(detailResult){const result=q(detailResult);result.textContent=value;result.hidden=!value}}
  const validClient=value=>/^[0-9]+-[\w-]+\.apps\.googleusercontent\.com$/.test(value);
  const live=()=>!!token&&Date.now()<expires&&!!account&&connectedClient===q('Client').value.trim();
  function render(){
-  q('Account').textContent=live()?'接続中：'+account.label:'未接続（同期にはGoogle認証が必要です）';
-  q('Client').disabled=busy;q('Connect').disabled=busy||!globalThis.google?.accounts?.oauth2||!validClient(q('Client').value.trim());q('Disconnect').disabled=busy||!token;
-  for(const name of ['Now','History','UseLocal','UseRemote'])q(name).disabled=busy||!live();q('UseRemote').disabled=busy||!live()||!q('Version').options.length;
-  q('Stop').hidden=!operationActive;q('Stop').disabled=cancelRequested||commitInProgress;q('Wifi').disabled=busy;q('RecoveryRestore').hidden=!adapter.restoreRecovery;q('RecoveryRestore').disabled=busy;q('Close').disabled=busy;q('Cancel').disabled=busy;q('Recovery').disabled=busy;q('Version').disabled=busy;q('Keep').disabled=busy;q('Auto').disabled=busy||!live();for(const name of ['CapacityCheck','CleanPlan'])q(name).disabled=busy||!live();q('CleanApply').disabled=busy||!live()||!capacityPlan||!(capacityPlan.remove.length||capacityPlan.unused.length);
-  const b=parseBase();q('Last').textContent=b?.at?'この端末の最終同期：'+new Date(b.at).toLocaleString('ja-JP'):'この端末ではまだ同期していません。';
+  const connected=live(),valid=validClient(q('Client').value.trim()),sdkReady=!!globalThis.google?.accounts?.oauth2;
+  q('ConnectionBadge').textContent=connected?'接続済み':'未接続';q('ConnectionBadge').dataset.connected=String(connected);
+  q('Account').textContent=connected?account.label:'Googleアカウントが未接続です';
+  q('ConnectHint').textContent=connected?'もう一方の端末でもこのアカウントを使用してください。':!valid?'接続・通信設定でクライアントIDを確認してください。':busy&&!operationActive?'Googleの認証画面でアカウントを選択して許可してください。':sdkPreparing?'Google認証を準備しています…':sdkFailed?'認証を読み込めませんでした。再読み込みしてください。':'同期に使うご自身のGoogleアカウントを選んでください。';
+  q('SyncHint').textContent=connected?'端末とクラウドのデータを確認し、必要な内容だけ送受信します。':'先にGoogleに接続すると同期できるようになります。';
+  q('Client').disabled=busy;q('Connect').hidden=connected;q('Connect').disabled=busy||!sdkReady||!valid;q('Disconnect').hidden=!connected;q('Disconnect').disabled=busy||!token;
+  q('RetrySDK').hidden=!sdkFailed||sdkReady;q('RetrySDK').disabled=busy||sdkPreparing;
+  for(const name of ['Now','History','UseLocal','UseRemote'])q(name).disabled=busy||!connected;q('UseRemote').disabled=busy||!connected||!q('Version').options.length;
+  q('Now').textContent=operationActive?'処理中…':'今すぐ同期';
+  q('Stop').hidden=!operationActive;q('Stop').disabled=cancelRequested||commitInProgress;q('Wifi').disabled=busy;q('RecoveryRestore').hidden=!adapter.restoreRecovery;q('RecoveryRestore').disabled=busy;q('Close').disabled=busy;q('Cancel').disabled=busy;q('Recovery').disabled=busy;q('Version').disabled=busy;q('Keep').disabled=busy;q('Auto').disabled=busy||!connected;
+  for(const name of ['CapacityCheck','CleanPlan'])q(name).disabled=busy||!connected;q('CleanApply').disabled=busy||!connected||!capacityPlan||!(capacityPlan.remove.length||capacityPlan.unused.length);
+  const b=parseBase();q('Last').textContent=b?.at?(connected&&b.account!==account.id?'この端末は以前に別のアカウントで同期しています。':'この端末の最終同期：'+new Date(b.at).toLocaleString('ja-JP')):'この端末ではまだ同期していません。';
  }
- function clearConnection(){token='';expires=0;account=null;connectedClient='';conflict=null;q('Conflict').hidden=true;clearPlan();q('CapacityUsage').textContent='容量未確認';q('GoogleUsage').textContent='';q('Auto').checked=false;render()}
+ function clearConnection(){token='';expires=0;account=null;connectedClient='';conflict=null;q('Conflict').hidden=true;clearPlan();q('CapacityUsage').textContent='容量未確認';q('GoogleUsage').textContent='';q('Auto').checked=false;for(const name of ['HistoryResult','CapacityResult']){q(name).textContent='';q(name).hidden=true}render()}
  function loadSDK(){if(globalThis.google?.accounts?.oauth2)return Promise.resolve();if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;let done=false;const end=error=>{if(done)return;done=true;clearTimeout(timer);if(error){script.remove();sdkPromise=null;reject(error)}else resolve()};const timer=setTimeout(()=>end(Error('Google認証を読み込めませんでした。通信状態を確認してください。')),20000);script.onload=()=>end(globalThis.google?.accounts?.oauth2?null:Error('Google認証を初期化できませんでした。'));script.onerror=()=>end(Error('Google認証を読み込めませんでした。'));document.head.append(script)});return sdkPromise;
  }
- entry.onclick=()=>{if(!adapter.available()){alert('アプリの処理が終わってから再試行してください。');return}const saved=rawGet(clientKey).trim(),published=typeof globalThis.TRPG_DRIVE_CLIENT_ID==='string'?globalThis.TRPG_DRIVE_CLIENT_ID.trim():'';q('Client').value=validClient(saved)?saved:validClient(published)?published:'';dialog.showModal();q('Wifi').checked=rawGet(wifiKey)==='1';restoreCapacityPrefs();render();loadSDK().then(()=>{if(dialog.open)render()}).catch(e=>{if(dialog.open)status(e.message)});};
+ function prepareSDK(){if(sdkPreparing)return;sdkPreparing=true;sdkFailed=false;render();loadSDK().then(()=>{sdkPreparing=false;render()}).catch(e=>{sdkPreparing=false;sdkFailed=true;render();if(dialog.open)status(e.message)});}
+ entry.onclick=()=>{if(!adapter.available()){alert('アプリの処理が終わってから再試行してください。');return}const saved=rawGet(clientKey).trim(),published=typeof globalThis.TRPG_DRIVE_CLIENT_ID==='string'?globalThis.TRPG_DRIVE_CLIENT_ID.trim():'';q('Client').value=validClient(saved)?saved:validClient(published)?published:'';detailResult='';q('ConnectionDetails').open=!validClient(q('Client').value.trim());q('HistoryDetails').open=false;q('CapacityDetails').open=false;dialog.showModal();dialog.scrollTop=0;q('Wifi').checked=rawGet(wifiKey)==='1';restoreCapacityPrefs();render();prepareSDK();};
+ q('RetrySDK').onclick=prepareSDK;
  q('Client').oninput=()=>{if(q('Client').value.trim()!==connectedClient)clearConnection();render()};
  q('Close').onclick=()=>{if(!busy)dialog.close()};dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
  q('Disconnect').onclick=()=>{clearConnection();status('この画面のGoogle接続を解除しました。保存データは削除していません。')};
@@ -2385,7 +2479,7 @@ function installTRPGDriveSync(adapter){
   try{const tc=google.accounts.oauth2.initTokenClient({client_id:value,scope,include_granted_scopes:false,callback:async response=>{
    if(settled)return;settled=true;
    if(response.error||!response.access_token||!String(response.scope||'').split(' ').includes(scope)){clearConnection();finish('Google認証またはドライブ権限の許可が完了していません。');return}
-   try{token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in||0)-30)*1000;const about=await apiJSON(api+'about?fields=user(permissionId,emailAddress,displayName)',{},true);if(!about.user?.permissionId)throw Error('Googleアカウントを確認できません。');account={id:about.user.permissionId,label:about.user.emailAddress||about.user.displayName||'Googleアカウント'};connectedClient=value;restoreCapacityPrefs();finish('接続しました。「今すぐ同期」でデータを照合できます。')}
+   try{token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in||0)-30)*1000;const about=await apiJSON(api+'about?fields=user(permissionId,emailAddress,displayName)',{},true);if(!about.user?.permissionId)throw Error('Googleアカウントを確認できません。');account={id:about.user.permissionId,label:about.user.emailAddress||about.user.displayName||'Googleアカウント'};connectedClient=value;restoreCapacityPrefs();finish('Googleに接続しました。続けて「今すぐ同期」を押してください。')}
    catch(e){clearConnection();finish(e.message)}
   },error_callback:e=>{if(settled)return;settled=true;clearConnection();finish(authError(e))}});tc.requestAccessToken({prompt:'select_account'})}catch(e){settled=true;clearConnection();finish(authError(e))}
  };
@@ -2504,7 +2598,7 @@ function installTRPGDriveSync(adapter){
   let check=await list();if(signature(check.heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');const map=assetMapOf(check);for(const a of refs){const f=map.get(a.id);if(!f||f.appProperties.hash!==a.hash||fileSize(f)!==a.size)throw Error('送信ファイルを確認できません。少し待ってから再同期してください。')}
   const manifest=jsonBlob({format:local.stream?'trpg-drive-v3':'trpg-drive-v2',app:adapter.app,fullHash:local.hash,data:split.skeleton,assets:refs}),props={trpgSyncApp:adapter.app,schema:local.stream?'3':'2',kind:'revision',hash:local.hash,manifestHash:await sha(manifest)};heads.forEach((f,i)=>props['p'+i]=f.id);
   checkStop();canCancel(false);status('同期履歴を保存中…');const file=await saveFile({name:adapter.app+'-revision-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:JSONTYPE,parents:['appDataFolder'],appProperties:props},manifest);saveBase(file,local.hash);canCancel(true);
-  const after=await list();const msg='この端末のデータをGoogleドライブに保存しました。\n送信 '+sent+' 件・再利用 '+reused+' 件（送信量 '+sizeLabel(sentBytes+manifest.size)+'）';updateCapacity(after);
+  const after=await list();const msg='この端末のデータをGoogleドライブに保存しました。\nもう一方の端末でも同じアカウントで「今すぐ同期」を押してください。\n送信 '+sent+' 件・再利用 '+reused+' 件（送信量 '+sizeLabel(sentBytes+manifest.size)+'）';updateCapacity(after);
   if(after.heads.length>1){status(msg+'\nほかの端末も同時に保存しました。再同期して採用するデータを選んでください。');return}
   status(msg);if(getCapacityPrefs().auto)try{const plan=await makePlan(after);const result=await executeCleanup(plan);status(msg+'\n'+result)}catch(e){status(msg+'\n履歴整理は中止しました：'+e.message)}
  }
@@ -2571,8 +2665,8 @@ function installTRPGDriveSync(adapter){
   }
   checkStop();if(signature((await list()).heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');if(!(await adapter.sameRevision(local)))throw Error('端末のデータが変更されました。もう一度同期してください。');checkStop();canCancel(false);status('受信前のデータを保護し、端末へ反映中…');await adapter.commitStream(prepared,local,ctx);const actual=await snapshot();saveBase(file,actual.hash);canCancel(true);status('クラウドのデータをこの端末に反映しました。受信前のデータは端末内に保管しました。');return actual;
  }
- function showChoice(local,listing,history=false){conflict={localHash:local.hash,heads:signature(listing.heads),history};q('Conflict').hidden=false;q('ConflictTitle').textContent=history?'クラウド履歴':'同期データの競合';q('ConflictText').textContent=history?'受信する保存時点を選べます。採用前のクラウド履歴も残ります。':'両端末の変更または初回データが競合しています。自動上書きは行いません。どちらを共通データにするか選んでください。';const select=q('Version');select.replaceChildren();for(const f of (history?listing.all:listing.heads)){const opt=document.createElement('option');opt.value=f.id;opt.textContent=new Date(f.createdTime).toLocaleString('ja-JP')+' / '+sizeLabel(fileSize(f))+(v2(f)?'（差分参照）':'（旧形式）')+(listing.heads.some(h=>h.id===f.id)?'（最新候補）':'');select.append(opt)}q('UseRemote').disabled=!select.options.length;q('UseLocal').hidden=history;status('採用するデータを選んでください。');}
- async function run(fn,needsNetwork=true){if(busy)return;if(needsNetwork&&!live()){clearConnection();status('Googleに再接続してから同期してください。');return;}if(!adapter.available()){status('アプリの処理が完了してから再試行してください。');return}operationActive=true;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(true);try{if(needsNetwork)networkGate();if(globalThis.navigator?.locks?.request){await navigator.locks.request('trpg-drive-sync:'+adapter.app,{ifAvailable:true},async lock=>{if(!lock)throw Error('別のタブで同期中です。完了を待ってください。');await fn()})}else await fn()}catch(e){status(e.code==='stopped'?stopped().message:e.message||'同期に失敗しました。')}finally{operationActive=false;cancelRequested=false;commitInProgress=false;lock(false)}}
+ function showChoice(local,listing,history=false){conflict={localHash:local.hash,heads:signature(listing.heads),history};q('Conflict').hidden=false;q('ConflictTitle').textContent=history?'クラウドの保存履歴':'残すデータを選んでください';q('ConflictText').textContent=history?'保存時点を選択すると、その時点の内容をこの端末に反映して共通データにできます。':'この端末とクラウドの登録内容が異なります。自動で結合・上書きせず停止しています。どちらの内容を共通データにするか選んでください。';const select=q('Version');select.replaceChildren();for(const f of (history?listing.all:listing.heads)){const opt=document.createElement('option');opt.value=f.id;opt.textContent=new Date(f.createdTime).toLocaleString('ja-JP')+' / '+sizeLabel(fileSize(f))+(v2(f)?'（差分参照）':'（旧形式）')+(listing.heads.some(h=>h.id===f.id)?'（最新候補）':'');select.append(opt)}q('UseRemote').disabled=!select.options.length;q('LocalChoice').hidden=history;q('UseLocal').hidden=history;q('CloudChoice').hidden=!select.options.length;status(history?'復元する保存時点を選んでください。':'どちらのデータを採用するか確認してください。');}
+ async function run(fn,needsNetwork=true){if(busy)return;if(needsNetwork&&!live()){clearConnection();status('Googleに再接続してから同期してください。');return;}if(!adapter.available()){status('アプリの処理が完了してから再試行してください。');return}operationActive=true;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(true);try{if(needsNetwork)networkGate();if(globalThis.navigator?.locks?.request){await navigator.locks.request('trpg-drive-sync:'+adapter.app,{ifAvailable:true},async lock=>{if(!lock)throw Error('別のタブで同期中です。完了を待ってください。');await fn()})}else await fn()}catch(e){status(e.code==='stopped'?stopped().message:e.message||'同期に失敗しました。')}finally{operationActive=false;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(false);if(!q('Conflict').hidden)requestAnimationFrame(()=>{if(dialog.open)q('Conflict').scrollIntoView({block:'nearest'})});detailResult=''}}
  q('Cancel').onclick=()=>{conflict=null;q('Conflict').hidden=true;status('同期を中止しました。')};
  q('Now').onclick=()=>run(async()=>{clearPlan();conflict=null;q('Conflict').hidden=true;status('端末データとクラウド履歴を確認中…');const local=await snapshot(),listing=await list(),heads=listing.heads,b=parseBase(),base=b?.account===account.id&&b.client===clientId?b:null;guardOwner(local);
   if(!heads.length){if(local.empty){status('この端末とクラウドにまだ登録データがありません。');return}if(base){showChoice(local,listing);q('ConflictText').textContent='以前のクラウド履歴が見つかりません。この端末のデータを再送信できます。';return}await push(local,heads);return}
@@ -2580,12 +2674,14 @@ function installTRPGDriveSync(adapter){
   if(base?.id===head.id){if(base.hash===local.hash){if(!v2(head)||(local.stream&&head.appProperties.schema!=='3')){await push(local,heads);return}status('最新のデータです。');return}await push(local,heads);return}
   const baseFile=base&&listing.all.find(f=>f.id===base.id);if(base?.hash===local.hash||(local.stream&&baseFile&&base?.schema!=='3'&&v2(baseFile)&&baseFile.appProperties.hash===base.hash&&await logicalHash(baseFile,listing)===local.hash)||(!base&&local.empty)){await pull(head,local,heads);return}showChoice(local,listing);
  });
- q('History').onclick=()=>run(async()=>{const local=await snapshot(),listing=await list();if(!listing.all.length){status('クラウドに保存履歴がありません。');return}showChoice(local,listing,true)});
+ q('History').onclick=()=>{detailResult='HistoryResult';return run(async()=>{const local=await snapshot(),listing=await list();if(!listing.all.length){status('クラウドに保存履歴がありません。');return}showChoice(local,listing,true)})};
  q('UseLocal').onclick=()=>run(async()=>{if(!conflict)return;const local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');if(!confirm('この端末のデータを共通データとしてGoogleドライブに保存しますか？ クラウドの過去履歴は容量整理まで残ります。'))return;await push(local,listing.heads);conflict=null;q('Conflict').hidden=true});
  q('UseRemote').onclick=()=>run(async()=>{if(!conflict)return;const selected=q('Version').value,local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');const file=listing.all.find(f=>f.id===selected);if(!file)throw Error('選択した保存履歴がありません。');if(!confirm('選択したクラウドデータでこの端末の登録内容を置き換え、共通データにしますか？ 受信直前の端末データは復元用に保存します。'))return;const actual=await pull(file,local,listing.heads);conflict=null;q('Conflict').hidden=true;if(listing.heads.length!==1||listing.heads[0].id!==file.id){try{await push(actual,listing.heads);status('クラウドの履歴を採用して共通データにしました。受信前のデータも端末内に残っています。')}catch(e){status('端末への受信は完了しましたが、共通データへの採用は失敗しました。'+e.message+' 再同期してください。')}}});
  q('Recovery').onclick=async()=>{if(busy)return;if(adapter.downloadRecovery){return run(async()=>{const found=await adapter.downloadRecovery({progress,checkStop});if(found){status('受信前バックアップの保存を開始しました。');return}await downloadOldRecovery()},false)}return downloadOldRecovery()};
  async function downloadOldRecovery(){try{const rec=await recovery('readonly');if(!rec){status('受信前のバックアップはまだありません。');return}const blob=new Blob([JSON.stringify(rec.data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=adapter.app+'_同期受信前_'+rec.at.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('バックアップの保存を開始しました。')}catch(e){status('バックアップを保存できません：'+e.message)}}
  q('RecoveryRestore').onclick=()=>run(async()=>{if(!adapter.restoreRecovery)return;if(!confirm('受信前のデータへ戻しますか？ 現在の端末データは代わりに復元用として保管します。'))return;await adapter.restoreRecovery({sha,progress,checkStop,canCancel});status('受信前のデータへ戻しました。必要に応じて同期してください。')},false);
+ for(const [names,target] of [[['CapacityCheck','CleanPlan','CleanApply'],'CapacityResult'],[['Recovery','RecoveryRestore'],'HistoryResult']])for(const name of names){const original=q(name).onclick;q(name).onclick=async()=>{if(busy)return;detailResult=target;try{return await original()}finally{detailResult=''}}}
+ const nowHandler=q('Now').onclick;q('Now').onclick=()=>{detailResult='';return nowHandler()};
  setInterval(()=>{if(dialog.open&&!busy&&token&&Date.now()>=expires){clearConnection();status('Google接続の有効期限が切れました。再接続してください。')}},15000);restoreCapacityPrefs();render();
 }
 
