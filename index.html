@@ -973,6 +973,25 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .page-size-select{
  width:auto!important;flex:none;min-width:72px;font-size:12px;min-height:32px;padding:5px 7px;
 }
+.gallery-status{flex-wrap:wrap}
+.gallery-status-left,.gallery-status-right{flex-wrap:wrap}
+.gallery-sort-label{display:flex;align-items:center;gap:5px;white-space:nowrap;font-size:11px;color:var(--muted)}
+.gallery-sort-label select{width:auto;max-width:178px;min-height:34px;padding:5px 8px;font-size:12px}
+#imageOrderToggle{white-space:nowrap;min-height:34px;padding:5px 11px;font-size:12px;border-color:var(--line)}
+#imageOrderToggle[aria-pressed=true]{color:var(--accent-text);background:var(--accent-bg);border-color:var(--accent)}
+.image-order-panel{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap;margin:0 0 12px;padding:10px 12px;border:1px solid var(--line);border-radius:9px;background:var(--accent-bg);color:var(--accent-text);font-size:12px}
+.image-order-panel strong{font-weight:700}
+.image-order-card .card-image{cursor:grab;border-color:var(--line)}
+.image-order-card .card-image img{cursor:grab}
+.image-order-card.image-order-dragging{opacity:.4}
+.image-order-card.order-drop-before{box-shadow:-4px 0 0 var(--accent)}
+.image-order-card.order-drop-after{box-shadow:4px 0 0 var(--accent)}
+.image-order-card.order-drop-before.order-vertical{box-shadow:0 -4px 0 var(--accent)}
+.image-order-card.order-drop-after.order-vertical{box-shadow:0 4px 0 var(--accent)}
+.image-order-controls{display:flex;align-items:center;gap:4px;width:100%}
+.image-order-controls .button{flex:1;min-width:0;padding:5px 3px;min-height:33px;font-size:12px}
+.image-order-position{flex:none;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+@media(max-width:620px){.gallery-sort-label select,#imageOrderToggle,.image-order-controls .button{min-height:40px}.gallery-status-right{flex:1 1 100%;justify-content:flex-end}}
 .gallery-status #folderOrganize{white-space:nowrap;min-height:34px;padding:5px 13px;font-size:12px;border-color:var(--line)}
 .gallery-status #folderOrganize[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
 #folderMovePanel{margin-top:0;margin-bottom:12px}
@@ -1121,8 +1140,9 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
       <div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div>
       <div class="gallery-status">
         <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
-        <div class="gallery-status-right"><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
+        <div class="gallery-status-right"><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
+      <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
         <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">表示中を選択</button><button id="folderSelectFiltered" class="text-button" type="button">該当全件を選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
@@ -1226,7 +1246,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   <div class="guide-text">
     <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
     <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の現在の選択カードを押すと、画像付きの一覧が開きます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
-    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。重複する画像名には連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
+    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。重複する画像名には連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
     <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。登録時の元ファイル名（拡張子も含む）で渡します。パレット内の画像名を変更しても元ファイル名は維持されます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で元ファイル名の画像を保存して取り込んでください。パレット内の画像名とココフォリアの差分名を一致させたい場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
@@ -1245,12 +1265,15 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 const $=id=>document.getElementById(id);
 const DB_NAME='ExpressionPaletteFresh_2026', DB_VERSION=2, BACKUP_KIND='ExpressionPaletteFresh', BACKUP_VERSION=2;
 const TABLE_PAGE_SIZES=[12,24,36,60],GALLERY_PAGE_SIZES=[12,24,36,60,120];
+const GALLERY_SORTS=['registration','registration-desc','name','name-desc','filename','filename-desc','manual'];
+const galleryNameCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
 const TYPES={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
 const emptyState=()=>({rev:0,characters:[],outfits:[],expressions:[],scenarios:[],usages:[],folders:[]});
 let state=emptyState(),db=null,ready=false,writeBlocked=false,mutationTail=Promise.resolve(),savingCount=0,saveError=false;
-let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null),transferChecks:Object.create(null)};
+let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',gallerySort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null),transferChecks:Object.create(null)};
 let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false,cardDragId='';
 const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
+let imageOrderMode=false,imageOrderBusy=false,imageOrderDrag=null;
 let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false,folderOrderBusy=false,folderDrag=null;
 const copyFeedback=new Map(),regionAnimations=new WeakMap();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1312,6 +1335,7 @@ function getPrefs(){
  prefs.characterPageSize=validPageSize(raw.characterPageSize,TABLE_PAGE_SIZES,36);
  prefs.pickerPageSize=validPageSize(raw.pickerPageSize,TABLE_PAGE_SIZES,24);
  if(['registration','name'].includes(raw.characterSort))prefs.characterSort=raw.characterSort;
+ if(GALLERY_SORTS.includes(raw.gallerySort))prefs.gallerySort=raw.gallerySort;
  if(['portrait','expression'].includes(raw.assetKind))prefs.assetKind=raw.assetKind;
  if(typeof raw.autoRecord==='boolean')prefs.autoRecord=raw.autoRecord;
  if(['small','medium','large'].includes(raw.density))prefs.density=raw.density;
@@ -1388,6 +1412,7 @@ function validateState(input){
  const names=new Set();
  for(const e of input.expressions){
   if((e.assetKind!==undefined&&!['portrait','expression'].includes(e.assetKind))||!outfits.has(e.outfitId)||!Object.hasOwn(TYPES,e.mime)||expressionNameError(e.name)||cleanExpression(e.name)!==e.name||typeof e.originalName!=='string')throw Error('画像データの形式が正しくありません。');
+  if(e.manualOrder!==undefined&&(!Number.isSafeInteger(e.manualOrder)||e.manualOrder<0))throw Error('画像の並び順データが正しくありません。');
   if(e.folderId!==undefined&&(!e.folderId||assetKind(e)!=='expression'||folders.get(e.folderId)?.outfitId!==e.outfitId))throw Error('画像のフォルダ参照が正しくありません。');
   const key=JSON.stringify([outfits.get(e.outfitId).characterId,nameKey(e.name)]);
   if(names.has(key))throw Error('同一キャラクター内で画像名が重複しています。');names.add(key)
@@ -1547,10 +1572,115 @@ function renderPalette(){
  $('density').value=prefs.density;
  if(o)renderGallery();else {resetOrganize();$('folderPanel').hidden=true;$('gallery').replaceChildren();galleryVisible.clear();trimCache()}
 }
+// Registration order stays intact. Optional manual ranks live with image metadata for backups and sync.
+function manualOrderList(list){
+ return list.slice().sort((a,b)=>(Number.isSafeInteger(a.manualOrder)?a.manualOrder:Number.MAX_SAFE_INTEGER)-(Number.isSafeInteger(b.manualOrder)?b.manualOrder:Number.MAX_SAFE_INTEGER))
+}
+function sortGalleryList(list,mode){
+ if(mode==='manual')return manualOrderList(list);
+ if(mode==='registration-desc')return list.slice().reverse();
+ if(mode==='name'||mode==='name-desc'||mode==='filename'||mode==='filename-desc'){
+  const field=mode.startsWith('filename')?uploadName:e=>e.name,dir=mode.endsWith('-desc')?-1:1;
+  return list.slice().sort((a,b)=>dir*galleryNameCollator.compare(field(a),field(b)))
+ }
+ return list.slice()
+}
 function filteredExpressions(){
  const text=nameKey(cleanExpression($('search').value)),sc=currentScenario(),mode=$('useFilter').value;
- return state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')))
+ const list=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')));
+ return sortGalleryList(list,prefs.gallerySort)
 }
+function clearImageOrderDrag(){
+ imageOrderDrag=null;
+ for(const card of $('gallery').children)card.classList.remove('image-order-dragging','order-drop-before','order-drop-after','order-vertical')
+}
+function stopImageOrder(){imageOrderMode=false;clearImageOrderDrag()}
+function imageOrderAllowed(){return ready&&!writeBlocked&&!moveBusy&&!organizeScope&&!folderOrderBusy&&!folderBusy&&!importBusy&&!directoryDropBusy&&!settingsBusy&&!imageOrderBusy}
+function updateImageOrderUi(list){
+ const active=imageOrderMode,canOrder=imageOrderAllowed();
+ $('gallerySort').value=prefs.gallerySort;$('gallerySort').disabled=!!organizeScope||imageOrderBusy;
+ const btn=$('imageOrderToggle');btn.hidden=list.length<2&&!active;btn.disabled=active?imageOrderBusy:!canOrder;btn.setAttribute('aria-pressed',String(active));btn.textContent=active?'並び替え終了':'並び替え';
+ $('imageOrderPanel').hidden=!active
+}
+function selectGallerySort(mode){
+ if(!GALLERY_SORTS.includes(mode)||imageOrderBusy)return;
+ stopImageOrder();prefs.gallerySort=mode;pageIndex=0;putPrefs();renderGallery()
+}
+$('gallerySort').onchange=()=>selectGallerySort($('gallerySort').value);
+$('imageOrderToggle').onclick=()=>{
+ if(imageOrderBusy)return;
+ if(imageOrderMode){stopImageOrder();renderGallery();return}
+ if(!imageOrderAllowed()||filteredExpressions().length<2)return;
+ resetOrganize();prefs.gallerySort='manual';imageOrderMode=true;pageIndex=0;putPrefs();renderGallery()
+};
+function planImageOrder(s,scope,sourceId,targetId,after){
+ if(sourceId===targetId||scope.keys.length<2)return null;
+ // Reorder only the filtered image slots in this outfit/type. Hidden images remain in their slots.
+ const complete=manualOrderList(s.expressions.filter(e=>e.outfitId===scope.outfitId&&assetKind(e)===scope.kind));
+ const keySet=new Set(scope.keys),visible=complete.filter(e=>keySet.has(e.id));
+ if(visible.length!==scope.keys.length)return null;
+ const from=visible.findIndex(e=>e.id===sourceId),to=visible.findIndex(e=>e.id===targetId);
+ if(from<0||to<0)return null;
+ const next=visible.slice(),[moving]=next.splice(from,1);
+ next.splice(next.findIndex(e=>e.id===targetId)+(after?1:0),0,moving);
+ if(next.every((e,i)=>e.id===visible[i].id))return null;
+ let index=0;return complete.map(e=>keySet.has(e.id)?next[index++]:e)
+}
+async function reorderImages(sourceId,targetId,after){
+ if(!imageOrderMode||!imageOrderAllowed())return false;
+ const scope={outfitId:prefs.outfit,kind:prefs.assetKind,keys:filteredExpressions().map(e=>e.id)};
+ if(!planImageOrder(state,scope,sourceId,targetId,after))return false;
+ imageOrderBusy=true;clearImageOrderDrag();
+ // Disable movement controls while committing, without changing the active sort.
+ for(const b of $('gallery').querySelectorAll('.image-order-controls button'))b.disabled=true;
+ $('imageOrderToggle').disabled=true;$('gallerySort').disabled=true;
+ try{
+  return await queueMutation(s=>{
+   const ordered=planImageOrder(s,scope,sourceId,targetId,after);if(!ordered)return false;
+   ordered.forEach((e,i)=>{e.manualOrder=i})
+  },{after:()=>{
+   if(imageOrderMode&&prefs.outfit===scope.outfitId&&prefs.assetKind===scope.kind){
+    const pos=filteredExpressions().findIndex(e=>e.id===sourceId);if(pos>=0)pageIndex=Math.floor(pos/prefs.galleryPageSize)
+   }
+  }})
+ }finally{imageOrderBusy=false;if(page==='palette'&&currentOutfit())renderGallery()}
+}
+function moveImageBy(key,step){
+ if(!imageOrderMode||!imageOrderAllowed())return;
+ const ordered=filteredExpressions(),i=ordered.findIndex(e=>e.id===key),target=ordered[i+step];
+ if(i>=0&&target)void reorderImages(key,target.id,step>0)
+}
+function dragOrderPlacement(card,event){
+ const r=card.getBoundingClientRect(),vertical=r.width>$('gallery').clientWidth*.8;
+ return {after:vertical?event.clientY>=r.top+r.height/2:event.clientX>=r.left+r.width/2,vertical}
+}
+function bindImageOrderCard(card,wrap,e,index,total){
+ card.classList.add('image-order-card');wrap.draggable=true;wrap.title='ドラッグして並び順を変更';
+ wrap.addEventListener('dragstart',event=>{
+  if(!imageOrderMode||!imageOrderAllowed()||!event.dataTransfer){event.preventDefault();return}
+  clearImageOrderDrag();imageOrderDrag={key:e.id,outfitId:e.outfitId,kind:assetKind(e)};
+  const dt=event.dataTransfer;dt.effectAllowed='move';dt.setData('application/x-palette-image-order',e.id);card.classList.add('image-order-dragging')
+ });
+ wrap.addEventListener('dragend',clearImageOrderDrag);
+ card.addEventListener('dragover',event=>{
+  if(!imageOrderDrag||!imageOrderMode||!imageOrderAllowed())return;
+  event.preventDefault();event.stopPropagation();event.dataTransfer.dropEffect='move';
+  for(const el of $('gallery').children)el.classList.remove('order-drop-before','order-drop-after','order-vertical');
+  if(imageOrderDrag.key!==e.id){const pos=dragOrderPlacement(card,event);card.classList.add(pos.after?'order-drop-after':'order-drop-before');if(pos.vertical)card.classList.add('order-vertical')}
+ });
+ card.addEventListener('dragleave',event=>{if(!card.contains(event.relatedTarget))card.classList.remove('order-drop-before','order-drop-after','order-vertical')});
+ card.addEventListener('drop',event=>{
+  if(!imageOrderDrag)return;
+  event.preventDefault();event.stopPropagation();const drag=imageOrderDrag,pos=dragOrderPlacement(card,event);clearImageOrderDrag();
+  if(drag.outfitId===e.outfitId&&drag.kind===assetKind(e))void reorderImages(drag.key,e.id,pos.after)
+ });
+ const controls=element('div','image-order-controls'),previous=button('←','button quiet',()=>moveImageBy(e.id,-1)),next=button('→','button quiet',()=>moveImageBy(e.id,1));
+ previous.dataset.focus=e.id+':order-prev';next.dataset.focus=e.id+':order-next';
+ previous.title='1つ前へ';next.title='1つ後へ';previous.setAttribute('aria-label',e.name+'を1つ前へ移動');next.setAttribute('aria-label',e.name+'を1つ後へ移動');
+ previous.disabled=index<=0||!imageOrderAllowed();next.disabled=index>=total-1||!imageOrderAllowed();
+ controls.append(previous,element('span','image-order-position',String(index+1)),next);return controls
+}
+
 function renderGallery(){
  const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
  const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
@@ -1563,21 +1693,22 @@ function renderGallery(){
  $('emptyAsset').hidden=total>0;
  const f=prefs.assetKind==='expression'?folderFilter():'';
  $('emptyAssetTitle').textContent=f?'「'+(f===FOLDER_NONE?'未分類':folderBy(state,f)?.name||'フォルダ')+'」に表情差分がありません':kindLabel(prefs.assetKind)+'がまだ登録されていません';
- $('importTop').hidden=total===0||!currentOutfit()||!!organizeScope;$('importTop').disabled=!ready||writeBlocked;
+ $('importTop').hidden=total===0||!currentOutfit()||!!organizeScope||imageOrderMode;$('importTop').disabled=!ready||writeBlocked;
  $('importDirectoryTop').hidden=$('importTop').hidden;$('importActions').hidden=$('importTop').hidden;
  updateImportControls();
  renderFolderBar();
  const active=organizeScope===prefs.outfit&&organizeKind===prefs.assetKind;
- $('dragHint').hidden=active;updateTransferSummary();
- $('folderOrganize').hidden=!list.length&&!active;$('folderOrganize').disabled=!ready||writeBlocked||moveBusy;
+ $('dragHint').hidden=active||imageOrderMode;updateTransferSummary();updateImageOrderUi(list);
+ $('folderOrganize').hidden=imageOrderMode||(!list.length&&!active);$('folderOrganize').disabled=!ready||writeBlocked||moveBusy||imageOrderBusy;
  $('folderOrganize').setAttribute('aria-pressed',String(active));$('folderOrganize').textContent=active?'選択中':'選択';
  $('noMatches').hidden=total===0||list.length>0;grid.dataset.assetKind=prefs.assetKind;grid.dataset.density=prefs.density;galleryVisible=new Set(shown.map(e=>e.id));
  const activeKey=document.activeElement?.dataset?.focus,frag=document.createDocumentFragment();
- for(const e of shown)frag.append(buildCard(e,sc?.id||''));
+ clearImageOrderDrag();
+ for(let i=0;i<shown.length;i++)frag.append(buildCard(shown[i],sc?.id||'',pageIndex*size+i,list.length));
  grid.replaceChildren(frag);renderMovePanel();trimCache();
  if(activeKey){for(const target of grid.querySelectorAll('[data-focus]'))if(target.dataset.focus===activeKey){target.focus({preventScroll:true});break}}
 }
-function buildCard(e,scId){
+function buildCard(e,scId,index=0,total=1){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
  card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：元ファイル名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
  wrap.append(img,placeholder);card.append(wrap);
@@ -1587,6 +1718,10 @@ function buildCard(e,scId){
  img.onerror=()=>{img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
  const body=element('div','card-body'),name=element('div','card-name','@'+e.name);name.title='@'+e.name;
  if(assetKind(e)==='expression'&&!folderFilter()&&outfitFolders(state,e.outfitId).length){const tag=element('span','card-folder-name',folderBy(state,folderOf(e))?.name||'未分類');tag.title=tag.textContent;body.append(tag)}
+ if(imageOrderMode){
+  img.draggable=false;img.ondragstart=null;img.ondragend=null;img.title=e.name+'：並び替え';
+  body.append(name,bindImageOrderCard(card,wrap,e,index,total));card.append(body);return card
+ }
  if(organizeScope===e.outfitId&&organizeKind===assetKind(e)){
   const check=element('label','organize-check'),input=element('input');input.type='checkbox';input.checked=moveSelection.has(e.id);input.disabled=moveBusy||writeBlocked;input.setAttribute('aria-label',e.name+'を選択');input.dataset.focus=e.id+':select';
   const title=element('span','','選択');check.append(input,title);
@@ -1639,7 +1774,7 @@ function finishConfirm(value){const r=confirmResolve;confirmResolve=null;if($('c
 $('confirmForm').onsubmit=e=>{e.preventDefault();finishConfirm(true)};
 $('confirmCancel').onclick=()=>finishConfirm(false);$('confirmDialog').addEventListener('cancel',e=>{e.preventDefault();finishConfirm(false)});
 // Logical folders are per outfit and keep original image IDs and files unchanged.
-function resetOrganize(){organizeScope='';organizeKind='';moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}
+function resetOrganize(){stopImageOrder();organizeScope='';organizeKind='';moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}
 function selectFolder(key){
  if(moveBusy||(![FOLDER_NONE,''].includes(key)&&!validFolder(state,prefs.outfit,key)))return;
  if(folderFilter()===key)return;
@@ -1649,7 +1784,7 @@ function clearFolderDrag(){
  folderDrag=null;
  for(const chip of $('folderList').children)chip.classList.remove('folder-dragging','drop-before','drop-after');
 }
-function folderOrderAllowed(){return ready&&!writeBlocked&&!moveBusy&&!organizeScope&&!folderOrderBusy&&!folderBusy&&!importBusy&&!directoryDropBusy&&!settingsBusy}
+function folderOrderAllowed(){return ready&&!writeBlocked&&!moveBusy&&!organizeScope&&!folderOrderBusy&&!folderBusy&&!importBusy&&!directoryDropBusy&&!settingsBusy&&!imageOrderMode&&!imageOrderBusy}
 function folderOrderPosition(s,outfitId,sourceId,targetId,after){
  const ordered=outfitFolders(s,outfitId);
  const from=ordered.findIndex(f=>f.id===sourceId),to=ordered.findIndex(f=>f.id===targetId);
@@ -1738,7 +1873,7 @@ function renderMovePanel(){
  dest.disabled=moveBusy||writeBlocked;$('folderMoveDone').disabled=moveBusy;
  $('folderMoveSubmit').disabled=!canMove||moveBusy||writeBlocked||!moveSelection.size||dest.value===FOLDER_CHOOSE;
 }
-function toggleOrganize(){if(!ready||!currentOutfit()||writeBlocked||moveBusy)return;if(organizeScope){resetOrganize()}else{if(!filteredExpressions().length)return;organizeScope=prefs.outfit;organizeKind=prefs.assetKind;moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}renderGallery()}
+function toggleOrganize(){if(!ready||!currentOutfit()||writeBlocked||moveBusy||imageOrderMode||imageOrderBusy)return;if(organizeScope){resetOrganize()}else{if(!filteredExpressions().length)return;organizeScope=prefs.outfit;organizeKind=prefs.assetKind;moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}renderGallery()}
 $('folderOrganize').onclick=toggleOrganize;
 $('folderMoveDone').onclick=()=>{resetOrganize();renderGallery()};
 $('folderSelectAll').onclick=()=>{if(moveBusy||!organizeScope)return;for(const key of galleryVisible)moveSelection.add(key);renderGallery()};
@@ -2003,7 +2138,7 @@ function renderDetailTransferMark(){
 }
 function updateTransferSummary(){
  const outfitId=prefs.outfit,items=state.expressions.filter(e=>e.outfitId===outfitId),count=items.reduce((n,e)=>n+(isTransferChecked(e.id)?1:0),0);
- $('transferProgress').hidden=!items.length||!!organizeScope;
+ $('transferProgress').hidden=!items.length||!!organizeScope||imageOrderMode;
  $('transferProgressCount').textContent='転送チェック '+count+'/'+items.length;
  $('transferProgressCount').title='この衣装の立ち絵・表情差分の転送チェック数';
  $('resetTransferChecks').disabled=!count;
@@ -2044,7 +2179,7 @@ function transferDrag(event,expressionId){
   cardDragActive=true;cardDragId=expressionId;
  }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から画像を保存してください。')}
 }
-document.addEventListener('dragover',event=>{if(!folderDrag&&!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
+document.addEventListener('dragover',event=>{if(!folderDrag&&!imageOrderDrag&&!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
 document.addEventListener('dragleave',event=>{if(!event.relatedTarget)$('gallerySection').classList.remove('drag-over')});
 function readDropEntry(entry){return new Promise((resolve,reject)=>entry.file(resolve,reject))}
 function readDropBatch(reader){return new Promise((resolve,reject)=>reader.readEntries(resolve,reject))}
@@ -2060,6 +2195,7 @@ async function collectDroppedEntries(entries){
  return {files,paths}
 }
 async function handleImportDrop(event){
+ if(imageOrderDrag||Array.from(event.dataTransfer?.types||[]).includes('application/x-palette-image-order')){event.preventDefault();clearImageOrderDrag();return}
  if(folderDrag||Array.from(event.dataTransfer?.types||[]).includes('application/x-palette-folder')){event.preventDefault();clearFolderDrag();return}
  if(cardDragActive){event.preventDefault();clearTransferDrag();return}
  const dt=event.dataTransfer,files=[...(dt?.files||[])];
@@ -2067,6 +2203,7 @@ async function handleImportDrop(event){
  if(!files.length&&!directoryMode)return;
  event.preventDefault();$('gallerySection').classList.remove('drag-over');
  if(page!=='palette'||!currentOutfit()||document.querySelector('dialog[open]')){notify('パレットで衣装を選んでから画像をドロップしてください。');return}
+ if(imageOrderMode||imageOrderBusy){notify('並び替えを終了してから画像を登録してください。');return}
  if(importBusy||directoryDropBusy||settingsBusy){notify('登録処理中です。少しお待ちください。');return}
  const target=captureImportTarget();
  if(!directoryMode)return startImport(files,target);
@@ -2144,7 +2281,7 @@ $('renameForm').onsubmit=async event=>{
  if(!validFolder(state,e.outfitId,newFolder)){$('detailError').textContent='フォルダが見つかりません。';return}
  if(name===e.name&&kind===assetKind(e)&&newFolder===folderOf(e)){$('detailName').value=name;$('detailError').textContent='';return}
  $('renameSubmit').disabled=true;
- const ok=await queueMutation(s=>{const current=expressionBy(s,key);if(!current)throw Error('画像が見つかりません。');if(nameConflict(s,exprCharacter(s,current),name,key))throw Error('画像名が重複しています。');if(!validFolder(s,current.outfitId,newFolder))throw Error('フォルダが見つかりません。');current.name=name;current.assetKind=kind;assignFolder(current,newFolder)},{after:()=>{if(page==='palette'&&prefs.outfit===e.outfitId&&(kind!==assetKind(e)||newFolder!==folderOf(e))){prefs.assetKind=kind;resetOrganize();if(kind==='expression'&&folderFilter())storeFolderFilter(newFolder||FOLDER_NONE);resetFilters()}}});
+ const ok=await queueMutation(s=>{const current=expressionBy(s,key);if(!current)throw Error('画像が見つかりません。');if(nameConflict(s,exprCharacter(s,current),name,key))throw Error('画像名が重複しています。');if(!validFolder(s,current.outfitId,newFolder))throw Error('フォルダが見つかりません。');current.name=name;if(assetKind(current)!==kind)delete current.manualOrder;current.assetKind=kind;assignFolder(current,newFolder)},{after:()=>{if(page==='palette'&&prefs.outfit===e.outfitId&&(kind!==assetKind(e)||newFolder!==folderOf(e))){prefs.assetKind=kind;resetOrganize();if(kind==='expression'&&folderFilter())storeFolderFilter(newFolder||FOLDER_NONE);resetFilters()}}});
  $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
 };
 function downloadBlob(blob,name){
