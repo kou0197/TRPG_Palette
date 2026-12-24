@@ -881,6 +881,19 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .folder-chip{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:230px;min-height:34px;padding:5px 10px;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.3;transition:background-color .16s,border-color .16s,color .16s;white-space:nowrap}
 .folder-chip:hover:not(:disabled){background:var(--sub);color:var(--ink)}
 .folder-chip[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-weight:700}
+.folder-chip[draggable=true]{cursor:grab}
+.folder-chip.folder-dragging{opacity:.38;cursor:grabbing}
+.folder-chip.drop-before{box-shadow:inset 3px 0 0 var(--accent)}
+.folder-chip.drop-after{box-shadow:inset -3px 0 0 var(--accent)}
+.folder-order-hint{margin:1px 2px 0;color:var(--muted);font-size:11px}
+.batch-drop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin:10px 0;padding:9px 12px;border:1px dashed var(--line);border-radius:8px;background:var(--surface);font-size:12px;color:var(--muted)}
+.batch-drop strong{color:var(--ink);font-weight:600}
+#gallerySection.drag-over .batch-drop{border-color:var(--accent);background:var(--accent-bg);color:var(--accent-text)}
+.import-inline-status{margin:5px 0 12px;padding:9px 12px;border-radius:8px;background:var(--sub);color:var(--ink);font-size:12px;white-space:pre-line;overflow-wrap:anywhere}
+.import-inline-status[data-error=true]{border:1px solid var(--line);color:var(--danger,var(--ink))}
+.folder-order-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.folder-order-controls .button{min-height:36px}
+#folderNames{resize:vertical;min-height:94px}
 .folder-chip-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .folder-chip-count{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
 .folder-chip[aria-pressed=true] .folder-chip-count{color:var(--accent-text)}
@@ -902,6 +915,14 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .organize-check{display:flex;align-items:center;justify-content:center;gap:7px;min-height:36px;border:1px solid var(--line);border-radius:7px;font-size:12px;color:var(--muted);cursor:pointer}
 .organize-check input{margin:0}
 .card-image.selectable-image,.card-image.selectable-image img{cursor:pointer}
+.transfer-mark{position:absolute;z-index:2;top:6px;right:6px;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-height:28px;padding:3px 7px;max-width:calc(100% - 12px);border:1px solid var(--line);border-radius:999px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;line-height:1.25;cursor:pointer;box-shadow:0 1px 4px #0001;white-space:nowrap}
+.transfer-mark[aria-pressed=true]{border-color:#237a55;background:#237a55;color:white}
+.transfer-mark:hover,.transfer-mark:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.card.transfer-checked .card-image{border-color:var(--success)}
+.transfer-progress{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.transfer-progress .text-button{padding:4px 7px;min-height:30px;font-size:11px}
+#detailTransferMark[aria-pressed=true]{color:var(--success);border-color:var(--success);background:var(--success-bg);font-weight:700}
+@media(pointer:coarse){.transfer-mark{min-height:38px;padding:5px 8px}.transfer-progress .text-button{min-height:40px}}
 .card.is-picked .card-image{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
 .card.is-picked .organize-check{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
 @media(max-width:760px){
@@ -1000,23 +1021,6 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
  .selection-end-actions .button{min-height:42px;padding-inline:9px}
 }
 
-/* Image ordering: compact controls with separate, wrapped rows on narrow screens. */
-.gallery-status-left{flex-wrap:wrap}
-.gallery-sort-label,.import-sort-label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap;min-width:0}
-#gallerySort{width:auto;min-width:132px;max-width:100%;font-size:12px;min-height:32px;padding:5px 7px}
-.import-sort-bar{display:flex;justify-content:space-between;align-items:center;gap:6px 12px;flex-wrap:wrap;margin:5px 0 7px}
-.import-sort-bar .import-status{margin-right:auto;padding:4px 0;min-width:0}
-.import-sort-label{font-size:12px;max-width:100%}
-#importSort{width:auto;max-width:100%;min-width:150px;min-height:40px;font-size:13px;padding:6px 8px}
-@media(max-width:620px){
- .gallery-status-left{flex:1 1 100%;gap:6px 8px}
- .gallery-sort-label{font-size:10px}
- #gallerySort{min-height:40px;min-width:126px;padding:5px 4px}
- .import-sort-bar{gap:5px}
- .import-sort-label{flex:1 1 100%;justify-content:space-between}
- #importSort{min-height:44px;min-width:0;flex:1 1 auto;font-size:14px}
-}
-@media(max-width:350px){.gallery-status-left{gap:4px 6px}.gallery-sort-label{flex:0 1 auto}#gallerySort{min-width:120px}}
 /* PWA controls reuse the existing settings design. */
 .pwa-settings p{line-height:1.65;overflow-wrap:anywhere}
 .pwa-settings .button{min-height:42px}
@@ -1104,17 +1108,20 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
           <select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select>
           <label class="size-control"><span>表示</span><select id="density" aria-label="画像サイズ"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label>
         </div>
-        <div id="importActions" class="import-actions" hidden><button id="importTop" type="button" class="button primary" hidden>＋ 差分を登録</button><button id="importDirectoryTop" type="button" class="button quiet" hidden><span class="folder-symbol" aria-hidden="true"></span> フォルダ読込</button></div>
+        <div id="importActions" class="import-actions" hidden><button id="importTop" type="button" class="button primary" hidden>＋ 差分を登録</button><button id="importDirectoryTop" type="button" class="button quiet" hidden><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div>
       </div>
       <section id="folderPanel" class="folder-panel" aria-label="表情差分フォルダ" hidden>
         <div class="folder-bar">
           <div id="folderList" class="folder-list" role="group" aria-label="フォルダを選択"></div>
           <div class="folder-actions"><button id="folderAdd" class="button quiet" type="button">＋ フォルダ</button><button id="folderEdit" class="text-button" type="button" aria-label="選択中のフォルダを編集" hidden>編集</button></div>
         </div>
+        <p id="folderOrderHint" class="folder-order-hint" hidden>フォルダを左右にドラッグして並び替え</p>
       </section>
+      <div id="batchDrop" class="batch-drop"><strong>画像・複数フォルダをまとめてドロップ</strong><span id="batchDropHint">親フォルダを選んで一括読込もできます</span></div>
+      <div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div>
       <div class="gallery-status">
-        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順（古い順）</option><option value="newest">登録順（新しい順）</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
-        <div class="gallery-status-right"><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグしてココフォリアに転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
+        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
+        <div class="gallery-status-right"><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
@@ -1123,7 +1130,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
         <div class="selection-end-actions"><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
       </div>
       <div id="gallery" class="gallery" data-density="medium" aria-label="画像一覧"></div>
-      <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span></div>
+      <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span></div>
       <div id="noMatches" class="empty-small" hidden>条件に一致する画像はありません。<button id="clearSearch" class="text-button" type="button">絞り込みを解除</button></div>
       <div id="pagination" class="pagination" hidden><button id="prevPage" class="button quiet" type="button">前へ</button><span id="pageLabel"></span><button id="nextPage" class="button quiet" type="button">次へ</button></div>
     </section>
@@ -1170,24 +1177,11 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   <form id="folderForm">
     <div class="dialog-head"><h2 id="folderDialogTitle">フォルダを作成</h2><button id="folderDialogClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
     <p id="folderDialogPath" class="subtle"></p>
-    <label class="form-field"><span>フォルダ名</span><input id="folderName" type="text" maxlength="100" required autocomplete="off" placeholder="例：喜び・怒り・探索"></label>
+    <label id="folderNameField" class="form-field" hidden><span>フォルダ名</span><input id="folderName" type="text" maxlength="100" autocomplete="off"></label>
+    <label id="folderNamesField" class="form-field"><span>フォルダ名（1行に1つ）</span><textarea id="folderNames" rows="4" placeholder="喜び&#10;怒り&#10;探索" required></textarea></label>
+    <div id="folderOrderControls" class="folder-order-controls" hidden><span class="subtle">並び順</span><button id="folderOrderLeft" type="button" class="button quiet">← 左へ</button><button id="folderOrderRight" type="button" class="button quiet">右へ →</button></div>
     <p id="folderError" class="error" role="alert"></p>
     <div class="dialog-actions"><button id="folderDelete" type="button" class="button dangerous" hidden>削除</button><span class="spacer"></span><button id="folderCancel" type="button" class="button quiet">キャンセル</button><button id="folderSave" type="submit" class="button primary">作成</button></div>
-  </form>
-</dialog>
-<dialog id="importDialog" class="wide-dialog" aria-labelledby="importTitle">
-  <form id="importForm">
-    <div class="dialog-head"><div><h2 id="importTitle">差分を登録</h2><p id="importDestination" class="subtle"></p></div><button id="importClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
-    <p class="subtle">画像のファイル名から登録名を作成します。確認画面の並び順で登録されます。</p>
-    <div id="importDirectorySettings" class="directory-settings" hidden>
-      <label class="check-label"><input id="importAutoFolder" type="checkbox" checked> フォルダ構成をカテゴリに反映</label>
-      <p id="importDirectorySummary" class="subtle" role="status"></p>
-    </div>
-    <label id="importFolderField" class="form-field" hidden><span>登録先フォルダ</span><select id="importFolder"></select></label>
-    <div class="import-sort-bar"><div id="importStatus" class="import-status" role="status"></div><label class="import-sort-label"><span>登録する順番</span><select id="importSort" aria-label="画像を登録する順番" disabled><option value="registration">読み込み順</option><option value="newest">読み込み順（逆順）</option><option value="name">ファイル名順（昇順）</option><option value="name-desc">ファイル名順（降順）</option></select></label></div>
-    <div id="importRows" class="import-rows"></div>
-    <p id="importError" class="error" role="alert"></p>
-    <div class="dialog-actions"><button id="importCancel" type="button" class="button quiet">キャンセル</button><button id="importSubmit" type="submit" class="button primary" disabled>登録する</button></div>
   </form>
 </dialog>
 <dialog id="detailDialog" class="wide-dialog detail-dialog" aria-labelledby="detailTitle">
@@ -1197,12 +1191,14 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <div class="detail-side">
       <form id="renameForm">
         <label class="form-field"><span>画像名</span><input id="detailName" type="text" maxlength="100" required autocomplete="off"></label>
+        <div id="detailOriginalName" class="subtle" style="overflow-wrap:anywhere" aria-live="polite"></div>
         <label class="form-field"><span>画像の種類</span><select id="detailAssetKind"><option value="portrait">立ち絵</option><option value="expression">表情差分</option></select></label>
         <label id="detailFolderField" class="form-field" hidden><span>フォルダ</span><select id="detailFolder"></select></label>
         <p id="detailError" class="error" role="alert"></p>
         <button id="renameSubmit" class="button quiet" type="submit">変更を保存</button>
       </form>
       <div class="detail-buttons"><button id="detailCopy" class="button primary" type="button">@付きの名前をコピー</button><button id="detailCopyName" class="button quiet" type="button">名前のみコピー</button><button id="detailDownload" class="button quiet" type="button">画像を保存</button></div>
+      <button id="detailTransferMark" type="button" class="button quiet" aria-pressed="false">○ 転送チェックを付ける</button>
       <p id="detailStatus" class="subtle" role="status"></p>
       <section class="cover-settings" aria-labelledby="coverSettingsTitle">
         <h3 id="coverSettingsTitle">代表画像に設定</h3>
@@ -1228,10 +1224,10 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <dialog id="guideDialog" aria-labelledby="guideTitle">
   <div class="dialog-head"><h2 id="guideTitle">操作ガイド</h2><button id="guideClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <div class="guide-text">
-    <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択して登録。種類は詳細から変更できます。</li></ol>
+    <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
     <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の現在の選択カードを押すと、画像付きの一覧が開きます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
-    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ読込」でフォルダ内の画像を一括登録し、サブフォルダからカテゴリを作成できます。深い階層は「親 / 子」のフォルダ名になります。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
-    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。差分名（例：笑顔）をファイル名（例：笑顔.png）として渡します。ブラウザやココフォリアの取り込み方法によって、直接転送やタイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で同じ名前の画像を保存して取り込んでください。必要なら「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
+    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダを左右にドラッグして並び替えられます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。重複する画像名には連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
+    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。登録時の元ファイル名（拡張子も含む）で渡します。パレット内の画像名を変更しても元ファイル名は維持されます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で元ファイル名の画像を保存して取り込んでください。パレット内の画像名とココフォリアの差分名を一致させたい場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
     <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
@@ -1252,30 +1248,18 @@ const TABLE_PAGE_SIZES=[12,24,36,60],GALLERY_PAGE_SIZES=[12,24,36,60,120];
 const TYPES={'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp'};
 const emptyState=()=>({rev:0,characters:[],outfits:[],expressions:[],scenarios:[],usages:[],folders:[]});
 let state=emptyState(),db=null,ready=false,writeBlocked=false,mutationTail=Promise.resolve(),savingCount=0,saveError=false;
-let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',gallerySort:'registration',importSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null)};
-let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false;
+let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacter:'',autoRecord:true,density:'medium',theme:'system',assetKind:'expression',characterSort:'registration',galleryPageSize:60,characterPageSize:36,pickerPageSize:24,lastOutfits:Object.create(null),folderByOutfit:Object.create(null),transferChecks:Object.create(null)};
+let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false,cardDragId='';
 const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
-let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false;
+let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false,folderOrderBusy=false,folderDrag=null;
 const copyFeedback=new Map(),regionAnimations=new WeakMap();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-let entity=null,importDraft=[],importTarget=null,importGeneration=0,importBusy=false,detailId='',confirmResolve=null,settingsBusy=false;
+let entity=null,importBusy=false,detailId='',confirmResolve=null,settingsBusy=false;
 const clone=o=>JSON.parse(JSON.stringify(o));
 const id=()=>globalThis.crypto?.randomUUID?.()||('p-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2)+'-'+Math.random().toString(36).slice(2));
 const cleanLabel=value=>String(value??'').trim();
 const nameKey=value=>String(value).normalize('NFKC').toLocaleLowerCase('ja');
 const cleanExpression=value=>cleanLabel(value).replace(/^@+/,'').trim();
-const IMAGE_SORT_MODES=['registration','newest','name','name-desc'];
-const imageNameCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
-function validImageSort(value){return IMAGE_SORT_MODES.includes(value)?value:'registration'}
-function orderedImages(items,mode,getName=e=>e.name){
- const result=[...items];
- if(mode==='newest')return result.reverse();
- if(mode==='name'||mode==='name-desc'){
-  const direction=mode==='name'?1:-1;
-  result.sort((a,b)=>direction*imageNameCollator.compare(nameKey(getName(a)),nameKey(getName(b))));
- }
- return result;
-}
 const assetKind=e=>e?.assetKind==='portrait'?'portrait':'expression';
 const kindLabel=k=>k==='portrait'?'立ち絵':'表情差分';
 const characterBy=(s,x)=>s.characters.find(c=>c.id===x),outfitBy=(s,x)=>s.outfits.find(o=>o.id===x),expressionBy=(s,x)=>s.expressions.find(e=>e.id===x),scenarioBy=(s,x)=>s.scenarios.find(c=>c.id===x);
@@ -1322,12 +1306,12 @@ function validPageSize(value,allowed,fallback){const n=Number(value);return allo
 function getPrefs(){
  try{const raw=JSON.parse(localStorage.getItem(DB_NAME+'_view')||'{}');for(const k of ['character','outfit','scenario','historyScenario','historyCharacter'])if(typeof raw[k]==='string')prefs[k]=raw[k];
  if(raw.folderByOutfit&&typeof raw.folderByOutfit==='object'&&!Array.isArray(raw.folderByOutfit))for(const [key,value] of Object.entries(raw.folderByOutfit))if(typeof value==='string')prefs.folderByOutfit[key]=value;
+ if(raw.transferChecks&&typeof raw.transferChecks==='object'&&!Array.isArray(raw.transferChecks))for(const [key,value] of Object.entries(raw.transferChecks))if(value===true&&key.length<=200)prefs.transferChecks[key]=true;
  if(raw.lastOutfits&&typeof raw.lastOutfits==='object'&&!Array.isArray(raw.lastOutfits))for(const [key,value] of Object.entries(raw.lastOutfits))if(typeof value==='string')prefs.lastOutfits[key]=value;
  prefs.galleryPageSize=validPageSize(raw.galleryPageSize,GALLERY_PAGE_SIZES,60);
  prefs.characterPageSize=validPageSize(raw.characterPageSize,TABLE_PAGE_SIZES,36);
  prefs.pickerPageSize=validPageSize(raw.pickerPageSize,TABLE_PAGE_SIZES,24);
  if(['registration','name'].includes(raw.characterSort))prefs.characterSort=raw.characterSort;
- prefs.gallerySort=validImageSort(raw.gallerySort);prefs.importSort=validImageSort(raw.importSort);
  if(['portrait','expression'].includes(raw.assetKind))prefs.assetKind=raw.assetKind;
  if(typeof raw.autoRecord==='boolean')prefs.autoRecord=raw.autoRecord;
  if(['small','medium','large'].includes(raw.density))prefs.density=raw.density;
@@ -1352,7 +1336,13 @@ function expressionNameError(value){
 }
 function validateName(value){const label=cleanLabel(value);if(!label||label.length>100)throw Error('名前は1〜100文字で入力してください。');return label}
 function nameConflict(s,characterId,name,excludeId=''){return s.expressions.some(e=>e.id!==excludeId&&exprCharacter(s,e)===characterId&&nameKey(e.name)===nameKey(name))}
-function uploadName(e){return e.name+'.'+TYPES[e.mime]}
+function uploadName(e){
+ // Keep the filename (including extension and case) captured at import, independently of the editable palette name.
+ const original=typeof e.originalName==='string'?e.originalName:'';
+ // Files imported via the browser are already basenames; reject invalid/legacy path-like data.
+ if(original.trim()&&original!=='.'&&original!=='..'&&!/[\\/\x00-\x1f\x7f]/.test(original))return original;
+ return e.name+'.'+TYPES[e.mime]
+}
 function usedRecord(s,sc,expr){return s.usages.find(u=>u.scenarioId===sc&&u.expressionId===expr)}
 function recordUse(s,scenarioId,expressionId,copied=false){
  if(!scenarioBy(s,scenarioId)||!expressionBy(s,expressionId))return false;
@@ -1491,6 +1481,7 @@ async function loadImage(key){
  loadingImages.set(key,p);return p
 }
 function syncSelection(){
+ const checks=Object.keys(prefs.transferChecks);if(checks.length){const ids=new Set(state.expressions.map(e=>e.id));for(const key of checks)if(!ids.has(key))delete prefs.transferChecks[key]}
  if(!characterBy(state,prefs.character))prefs.character=state.characters[0]?.id||'';
  const o=outfitBy(state,prefs.outfit);
  if(!o||o.characterId!==prefs.character){const chosen=outfitBy(state,prefs.lastOutfits[prefs.character]);prefs.outfit=chosen?.characterId===prefs.character?chosen.id:state.outfits.find(x=>x.characterId===prefs.character)?.id||''}
@@ -1558,13 +1549,12 @@ function renderPalette(){
 }
 function filteredExpressions(){
  const text=nameKey(cleanExpression($('search').value)),sc=currentScenario(),mode=$('useFilter').value;
- const matches=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')));
- return orderedImages(matches,prefs.gallerySort)
+ return state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)&&(!text||nameKey(e.name).includes(text))&&(!sc||mode==='all'||!!usedRecord(state,sc.id,e.id)===(mode==='used')))
 }
 function renderGallery(){
  const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
  const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
- $('galleryPageSize').value=String(size);$('gallerySort').value=prefs.gallerySort;
+ $('galleryPageSize').value=String(size);
  if(organizeScope===prefs.outfit&&organizeKind===prefs.assetKind){
   const eligible=new Set(list.map(e=>e.id));for(const key of moveSelection)if(!eligible.has(key))moveSelection.delete(key);
   if(total===0&&!moveBusy)resetOrganize();
@@ -1575,10 +1565,10 @@ function renderGallery(){
  $('emptyAssetTitle').textContent=f?'「'+(f===FOLDER_NONE?'未分類':folderBy(state,f)?.name||'フォルダ')+'」に表情差分がありません':kindLabel(prefs.assetKind)+'がまだ登録されていません';
  $('importTop').hidden=total===0||!currentOutfit()||!!organizeScope;$('importTop').disabled=!ready||writeBlocked;
  $('importDirectoryTop').hidden=$('importTop').hidden;$('importActions').hidden=$('importTop').hidden;
- $('importDirectoryTop').disabled=$('emptyDirectoryAdd').disabled=!ready||writeBlocked||directoryDropBusy;
+ updateImportControls();
  renderFolderBar();
  const active=organizeScope===prefs.outfit&&organizeKind===prefs.assetKind;
- $('dragHint').hidden=active;
+ $('dragHint').hidden=active;updateTransferSummary();
  $('folderOrganize').hidden=!list.length&&!active;$('folderOrganize').disabled=!ready||writeBlocked||moveBusy;
  $('folderOrganize').setAttribute('aria-pressed',String(active));$('folderOrganize').textContent=active?'選択中':'選択';
  $('noMatches').hidden=total===0||list.length>0;grid.dataset.assetKind=prefs.assetKind;grid.dataset.density=prefs.density;galleryVisible=new Set(shown.map(e=>e.id));
@@ -1589,7 +1579,7 @@ function renderGallery(){
 }
 function buildCard(e,scId){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
- card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=e.name+'：ドラッグして転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=()=>{cardDragActive=false};
+ card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：元ファイル名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
  wrap.append(img,placeholder);card.append(wrap);
  const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
  if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
@@ -1604,6 +1594,7 @@ function buildCard(e,scId){
   input.onchange=update;img.draggable=false;wrap.onclick=()=>{if(!input.disabled){input.checked=!input.checked;update()}};wrap.classList.add('selectable-image');
   card.classList.toggle('is-picked',input.checked);body.append(name,check);card.append(body);return card
  }
+ const mark=button('','transfer-mark',()=>setTransferChecked(e.id,!isTransferChecked(e.id)));mark.dataset.focus=e.id+':transfer';mark.draggable=false;renderTransferMark(mark,e);wrap.append(mark);card.classList.toggle('transfer-checked',isTransferChecked(e.id));
  const actions=element('div','card-actions');
  const copy=button('コピー','button card-copy',()=>copyExpression(e.id));
  copy.dataset.focus=e.id+':copy';copy.setAttribute('aria-label','@'+e.name+' をコピー');
@@ -1637,7 +1628,6 @@ $('historyScenario').onchange=()=>{prefs.historyScenario=$('historyScenario').va
 $('historyCharacter').onchange=()=>{prefs.historyCharacter=$('historyCharacter').value;putPrefs();renderHistory()};
 $('search').oninput=()=>{pageIndex=0;renderGallery()};$('useFilter').onchange=()=>{pageIndex=0;renderGallery()};
 $('clearSearch').onclick=()=>{resetFilters();renderGallery()};$('density').onchange=()=>{prefs.density=$('density').value;putPrefs();$('gallery').dataset.density=prefs.density};
-$('gallerySort').onchange=()=>{prefs.gallerySort=validImageSort($('gallerySort').value);pageIndex=0;putPrefs();renderGallery()};
 $('galleryPageSize').onchange=()=>{const old=prefs.galleryPageSize;prefs.galleryPageSize=validPageSize($('galleryPageSize').value,GALLERY_PAGE_SIZES,60);pageIndex=Math.floor(pageIndex*old/prefs.galleryPageSize);putPrefs();renderGallery();revealPaletteImages()};
 $('prevPage').onclick=()=>{pageIndex--;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};$('nextPage').onclick=()=>{pageIndex++;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};
 async function askConfirm(message,action='削除する'){
@@ -1655,6 +1645,62 @@ function selectFolder(key){
  if(folderFilter()===key)return;
  resetOrganize();storeFolderFilter(key);resetFilters();putPrefs();renderGallery();revealPaletteImages();
 }
+function clearFolderDrag(){
+ folderDrag=null;
+ for(const chip of $('folderList').children)chip.classList.remove('folder-dragging','drop-before','drop-after');
+}
+function folderOrderAllowed(){return ready&&!writeBlocked&&!moveBusy&&!organizeScope&&!folderOrderBusy&&!folderBusy&&!importBusy&&!directoryDropBusy&&!settingsBusy}
+function folderOrderPosition(s,outfitId,sourceId,targetId,after){
+ const ordered=outfitFolders(s,outfitId);
+ const from=ordered.findIndex(f=>f.id===sourceId),to=ordered.findIndex(f=>f.id===targetId);
+ if(from<0||to<0||from===to)return null;
+ const next=ordered.slice(),[item]=next.splice(from,1);
+ next.splice(next.findIndex(f=>f.id===targetId)+(after?1:0),0,item);
+ return next.some((f,i)=>f.id!==ordered[i].id)?next:null
+}
+async function reorderFolders(outfitId,sourceId,targetId,after){
+ if(!folderOrderAllowed()||!folderOrderPosition(state,outfitId,sourceId,targetId,after))return false;
+ folderOrderBusy=true;
+ try{
+  const ok=await queueMutation(s=>{
+   const next=folderOrderPosition(s,outfitId,sourceId,targetId,after);
+   if(!next)return false;
+   let i=0;s.folders=s.folders.map(f=>f.outfitId===outfitId?next[i++]:f)
+  });
+  if(ok)notify('フォルダの並び順を保存しました');
+  return ok
+ }finally{folderOrderBusy=false;if(page==='palette'&&currentOutfit())renderFolderBar();if(folderEditing?.id)refreshFolderOrderControls()}
+}
+function moveFolderBy(outfitId,key,step){
+ const folders=outfitFolders(state,outfitId),i=folders.findIndex(f=>f.id===key),target=folders[i+step];
+ if(i>=0&&target)return reorderFolders(outfitId,key,target.id,step>0)
+}
+function bindFolderDrag(chip,outfitId,key){
+ chip.draggable=true;
+ chip.title+='（ドラッグで並び替え、Alt＋左右キーでも移動）';
+ chip.addEventListener('dragstart',event=>{
+  if(!folderOrderAllowed()||prefs.outfit!==outfitId||!event.dataTransfer){event.preventDefault();return}
+  clearFolderDrag();folderDrag={outfitId,key};
+  event.dataTransfer.effectAllowed='move';event.dataTransfer.setData('application/x-palette-folder',key);chip.classList.add('folder-dragging');
+ });
+ chip.addEventListener('dragend',clearFolderDrag);
+ chip.addEventListener('dragover',event=>{
+  if(!folderDrag||folderDrag.outfitId!==outfitId||!folderOrderAllowed())return;
+  event.preventDefault();event.stopPropagation();event.dataTransfer.dropEffect='move';
+  for(const el of $('folderList').children)el.classList.remove('drop-before','drop-after');
+  if(folderDrag.key!==key){const r=chip.getBoundingClientRect();chip.classList.add(event.clientX>=r.left+r.width/2?'drop-after':'drop-before')}
+  const list=$('folderList'),bounds=list.getBoundingClientRect();
+  if(event.clientX>bounds.right-24)list.scrollLeft+=14;else if(event.clientX<bounds.left+24)list.scrollLeft-=14
+ });
+ chip.addEventListener('dragleave',event=>{if(!chip.contains(event.relatedTarget))chip.classList.remove('drop-before','drop-after')});
+ chip.addEventListener('drop',event=>{
+  if(!folderDrag)return;
+  event.preventDefault();event.stopPropagation();
+  const drag=folderDrag,r=chip.getBoundingClientRect(),after=event.clientX>=r.left+r.width/2;
+  clearFolderDrag();if(drag.outfitId===outfitId&&prefs.outfit===outfitId)void reorderFolders(outfitId,drag.key,key,after)
+ });
+ chip.addEventListener('keydown',event=>{if(event.altKey&&['ArrowLeft','ArrowRight'].includes(event.key)){event.preventDefault();void moveFolderBy(outfitId,key,event.key==='ArrowLeft'?-1:1)}})
+}
 function renderFolderBar(){
  const o=currentOutfit(),visible=!!o&&prefs.assetKind==='expression';
  $('folderPanel').hidden=!visible;
@@ -1668,9 +1714,10 @@ function renderFolderBar(){
   const chip=button('','folder-chip',()=>selectFolder(key));chip.dataset.folderKey=key;chip.setAttribute('aria-pressed',String(key===active));chip.setAttribute('aria-label',label+' '+count+' 件');chip.title=label;
   if(key&&key!==FOLDER_NONE){const icon=element('span','folder-symbol');icon.setAttribute('aria-hidden','true');chip.append(icon)}
   chip.append(element('span','folder-chip-label',label),element('span','folder-chip-count',String(count)));chip.disabled=moveBusy;
+  if(key&&key!==FOLDER_NONE&&existing.length>1&&folderOrderAllowed())bindFolderDrag(chip,o.id,key);
   if(focused===key)focusTarget=chip;if(key===active)activeChip=chip;frag.append(chip);
  }
- list.replaceChildren(frag);list.scrollLeft=before;
+ clearFolderDrag();list.replaceChildren(frag);list.scrollLeft=before;
  if(activeChip&&(list._activeFolder!==active||list._outfit!==o.id)){
   const area=list.getBoundingClientRect(),rect=activeChip.getBoundingClientRect();
   if(rect.right>area.right)list.scrollLeft+=rect.right-area.right+4;
@@ -1678,7 +1725,8 @@ function renderFolderBar(){
  }
  list._activeFolder=active;list._outfit=o.id;
  if(focusTarget)focusTarget.focus({preventScroll:true});
- $('folderAdd').disabled=!ready||writeBlocked||moveBusy;$('folderEdit').hidden=!active||active===FOLDER_NONE;$('folderEdit').disabled=writeBlocked||moveBusy;
+ $('folderOrderHint').hidden=existing.length<2||!folderOrderAllowed();
+ $('folderAdd').disabled=!ready||writeBlocked||moveBusy||importBusy||directoryDropBusy;$('folderEdit').hidden=!active||active===FOLDER_NONE;$('folderEdit').disabled=writeBlocked||moveBusy||importBusy||directoryDropBusy||folderOrderBusy;
 
 }
 function renderMovePanel(){
@@ -1736,13 +1784,26 @@ $('bulkDelete').onclick=async()=>{
 };
 function openFolderDialog(key=''){
  const o=currentOutfit(),c=currentCharacter(),f=key?folderBy(state,key):null;
- if(!ready||writeBlocked||moveBusy||!o||prefs.assetKind!=='expression'||(key&&f?.outfitId!==o.id))return;
+ if(!ready||writeBlocked||moveBusy||importBusy||directoryDropBusy||!o||prefs.assetKind!=='expression'||(key&&f?.outfitId!==o.id))return;
  folderEditing={id:key,outfitId:o.id};folderBusy=false;
  $('folderDialogTitle').textContent=f?'フォルダを編集':'フォルダを作成';$('folderDialogPath').textContent=c.name+' / '+o.name;
- $('folderName').value=f?.name||'';$('folderError').textContent='';$('folderDelete').hidden=!f;$('folderSave').textContent=f?'保存':'作成';$('folderSave').disabled=false;$('folderDelete').disabled=false;
- $('folderDialog').showModal();$('folderName').focus();$('folderName').select()
+ $('folderNameField').hidden=!f;$('folderNamesField').hidden=!!f;$('folderName').required=!!f;$('folderNames').required=!f;
+ $('folderName').value=f?.name||'';$('folderNames').value='';$('folderError').textContent='';$('folderDelete').hidden=!f;$('folderSave').textContent=f?'保存':'作成';$('folderSave').disabled=false;$('folderDelete').disabled=false;
+ refreshFolderOrderControls();$('folderDialog').showModal();const input=$(f?'folderName':'folderNames');input.focus();input.select()
 }
-function closeFolderDialog(){if(folderBusy)return;$('folderDialog').close();folderEditing=null}
+function refreshFolderOrderControls(){
+ const target=folderEditing,folders=target?outfitFolders(state,target.outfitId):[],index=folders.findIndex(f=>f.id===target?.id);
+ $('folderOrderControls').hidden=index<0||folders.length<2;
+ $('folderOrderLeft').disabled=!folderOrderAllowed()||index<=0;
+ $('folderOrderRight').disabled=!folderOrderAllowed()||index<0||index>=folders.length-1
+}
+async function moveEditedFolder(step){
+ if(!folderEditing?.id||folderBusy||folderOrderBusy)return;
+ $('folderOrderLeft').disabled=$('folderOrderRight').disabled=true;
+ await moveFolderBy(folderEditing.outfitId,folderEditing.id,step);refreshFolderOrderControls()
+}
+$('folderOrderLeft').onclick=()=>moveEditedFolder(-1);$('folderOrderRight').onclick=()=>moveEditedFolder(1);
+function closeFolderDialog(){if(folderBusy||folderOrderBusy)return;$('folderDialog').close();folderEditing=null}
 $('folderAdd').onclick=()=>openFolderDialog();$('folderEdit').onclick=()=>openFolderDialog(folderFilter());
 $('folderDialogClose').onclick=$('folderCancel').onclick=closeFolderDialog;
 $('folderDialog').addEventListener('cancel',e=>{e.preventDefault();closeFolderDialog()});
@@ -1753,20 +1814,26 @@ function folderNameError(s,outfitId,name,exclude=''){
  return ''
 }
 $('folderForm').onsubmit=async event=>{
- event.preventDefault();if(!folderEditing||folderBusy)return;
- const target={...folderEditing},name=cleanLabel($('folderName').value),err=folderNameError(state,target.outfitId,name,target.id);
- if(err){$('folderError').textContent=err;return}
- const key=target.id||id();folderBusy=true;$('folderSave').disabled=$('folderDelete').disabled=true;
+ event.preventDefault();if(!folderEditing||folderBusy||folderOrderBusy)return;
+ const target={...folderEditing},names=target.id?[cleanLabel($('folderName').value)]:$('folderNames').value.split(/\r?\n/).map(cleanLabel).filter(Boolean);
+ function check(s){
+  if(!names.length)throw Error('フォルダ名を入力してください。');
+  const seen=new Set();
+  for(const name of names){const err=folderNameError(s,target.outfitId,name,target.id);if(err)throw Error('「'+name+'」：'+err);const key=nameKey(name);if(seen.has(key))throw Error('「'+name+'」が入力内で重複しています。');seen.add(key)}
+ }
+ try{check(state)}catch(e){$('folderError').textContent=e.message;return}
+ const keys=target.id?[target.id]:names.map(()=>id());
+ folderBusy=true;$('folderSave').disabled=$('folderDelete').disabled=true;
  const ok=await queueMutation(s=>{
   if(!outfitBy(s,target.outfitId))throw Error('衣装が見つかりません。');
-  const error=folderNameError(s,target.outfitId,name,target.id);if(error)throw Error(error);
-  if(target.id){const f=folderBy(s,target.id);if(!f||f.outfitId!==target.outfitId)throw Error('フォルダが見つかりません。');f.name=name}
-  else s.folders.push({id:key,outfitId:target.outfitId,name})
- },{after:()=>{resetOrganize();if(prefs.outfit===target.outfitId){storeFolderFilter(key);resetFilters()}}});
- folderBusy=false;$('folderSave').disabled=$('folderDelete').disabled=false;if(ok){closeFolderDialog();notify(target.id?'フォルダ名を変更しました':'フォルダを作成しました')}else $('folderError').textContent='保存できませんでした。'
+  check(s);
+  if(target.id){const f=folderBy(s,target.id);if(!f||f.outfitId!==target.outfitId)throw Error('フォルダが見つかりません。');f.name=names[0]}
+  else names.forEach((name,i)=>s.folders.push({id:keys[i],outfitId:target.outfitId,name}))
+ },{after:()=>{resetOrganize();if(prefs.outfit===target.outfitId){storeFolderFilter(keys.length===1?keys[0]:'');resetFilters()}}});
+ folderBusy=false;$('folderSave').disabled=$('folderDelete').disabled=false;if(ok){closeFolderDialog();notify(target.id?'フォルダ名を変更しました':names.length+' 件のフォルダを作成しました')}else $('folderError').textContent='保存できませんでした。'
 };
 $('folderDelete').onclick=async()=>{
- if(!folderEditing?.id||folderBusy)return;
+ if(!folderEditing?.id||folderBusy||folderOrderBusy)return;
  const target={...folderEditing},f=folderBy(state,target.id);if(!f)return;
  const count=state.expressions.filter(e=>folderOf(e)===f.id).length;
  if(!await askConfirm('「'+f.name+'」を削除しますか？'+(count?'\n'+count+' 件の画像は未分類に移動します。画像と使用履歴は削除されません。':'')))return;
@@ -1843,7 +1910,7 @@ async function imageMime(blob){
 }
 function stem(fileName){return String(fileName).replace(/\.[^.]+$/,'')}
 function baseCandidate(fileName){
- let raw=cleanExpression(stem(fileName)).replace(/[\\/:*?"<>|@\x00-\x1f\x7f]/g,'_').replace(/\.+$/,'').trim().slice(0,100);
+ let raw=cleanExpression(stem(fileName)).replace(/[\\/:*?"<>|@\x00-\x1f\x7f]/g,'_').replace(/\.+$/,'').trim().slice(0,100).replace(/[.\s]+$/,'');
  if(!raw)raw='無題';if(/^(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\.|$)/i.test(raw))raw='_'+raw;return raw.slice(0,100)
 }
 function uniqueCandidate(base,used){
@@ -1856,120 +1923,136 @@ async function decodeImageUrl(url){
  if(img.complete&&img.naturalWidth)return;
  await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=()=>reject(Error('画像が破損しています。'))})
 }
-let pendingFileKind='expression',directoryDropBusy=false;
+let pendingImportTarget=null,directoryDropBusy=false;
 function directoryPickerAvailable(){return 'webkitdirectory' in $('directoryFiles')}
-function requestDirectory(){
- if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}
- if(!ready||writeBlocked||!currentOutfit())return;
- if(!directoryPickerAvailable()){notify('このブラウザではフォルダ選択に対応していません。画像を複数選択するか、PCでフォルダをドロップしてください。');return}
- pendingFileKind=prefs.assetKind;$('directoryFiles').click()
+function captureImportTarget(){
+ const c=currentCharacter(),o=currentOutfit(),kind=prefs.assetKind;
+ return c&&o?{characterId:c.id,outfitId:o.id,assetKind:kind,filterKey:folderFilter(),folderId:kind==='expression'&&folderFilter()!==FOLDER_NONE?folderFilter():'',label:c.name+' / '+o.name}:null
 }
-$('emptyDirectoryAdd').onclick=$('importDirectoryTop').onclick=requestDirectory;
-$('directoryFiles').onchange=()=>{const files=[...$('directoryFiles').files];$('directoryFiles').value='';if(files.length)startImport(files,pendingFileKind,{directoryMode:true})};
+function updateImportControls(){
+ const blocked=!ready||writeBlocked||importBusy||directoryDropBusy||settingsBusy;
+ for(const key of ['importTop','emptyAssetAdd','importDirectoryTop','emptyDirectoryAdd'])$(key).disabled=blocked;
+}
+function importStatus(message,error=false){
+ const el=$('importInlineStatus');el.textContent=message;el.dataset.error=String(error);el.hidden=!message
+}
+function requestImport(directory){
+ if(importBusy||directoryDropBusy){notify('登録処理中です。少しお待ちください。');return}
+ if(!ready||writeBlocked||settingsBusy||!currentOutfit())return;
+ if(directory&&!directoryPickerAvailable()){notify('このブラウザではフォルダ選択に対応していません。PCでフォルダをまとめてドロップしてください。');return}
+ pendingImportTarget=captureImportTarget();$(directory?'directoryFiles':'files').click()
+}
+$('emptyDirectoryAdd').onclick=$('importDirectoryTop').onclick=()=>requestImport(true);
+$('directoryFiles').onchange=()=>{const files=[...$('directoryFiles').files],target=pendingImportTarget||captureImportTarget();$('directoryFiles').value='';pendingImportTarget=null;if(files.length)void startImport(files,target,{directoryMode:true})};
+for(const key of ['files','directoryFiles'])$(key).addEventListener('cancel',()=>{pendingImportTarget=null});
 function relativePath(file,paths){return String(paths?.get(file)||file.webkitRelativePath||'').replace(/\\/g,'/').split('/').filter(Boolean).join('/')}
-function directoryCategory(path){
+function directoryCategory(path,includeRoot=false){
  const parts=path.split('/').filter(Boolean);
  if(parts.length<2)return '';
- // The selected folder itself is the category for root files; descendants keep relative parent / child names.
- let name=parts.length===2?parts[0]:parts.slice(1,-1).join(' / ');
+ // Preserve each top-level folder when several independently selected folders are dropped.
+ let name=parts.length===2?parts[0]:parts.slice(includeRoot?0:1,-1).join(' / ');
  name=cleanLabel(name.replace(/[\x00-\x1f\x7f]/g,' '));if(!name)return '';
  if(['すべて','未分類'].some(n=>nameKey(n)===nameKey(name)))name+='（フォルダ）';
  if(name.length>100){let hash=2166136261;for(const ch of name){hash^=ch.codePointAt(0);hash=Math.imul(hash,16777619)}name=name.slice(0,88).trim()+'…'+(hash>>>0).toString(16).padStart(8,'0')}
  return name
 }
-function autoFolderEnabled(){return !!importTarget?.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths&&$('importAutoFolder').checked}
-function refreshDirectorySettings(){
- $('importSort').disabled=importBusy||!importDraft.length||!importTarget;
- if(!importTarget)return;
- const available=importTarget.directoryMode&&importTarget.assetKind==='expression'&&importTarget.hasPaths;
- $('importDirectorySettings').hidden=!available;
- $('importAutoFolder').disabled=importBusy||!available;
- $('importFolderField').hidden=importTarget.assetKind!=='expression'||autoFolderEnabled();
- if(available){
-  const names=new Set(importDraft.map(d=>nameKey(d.categoryName)).filter(Boolean));
-  $('importDirectorySummary').textContent=autoFolderEnabled()?names.size+' カテゴリ / '+importDraft.length+' 件（同名カテゴリは再利用）':'すべての画像を指定したフォルダに登録します。'
- }
-}
-$('importAutoFolder').onchange=()=>{refreshDirectorySettings();renderImportRows()};
-function orderedImportDraft(){return orderedImages(importDraft,prefs.importSort,d=>d.originalName)}
-$('importSort').onchange=()=>{if(importBusy||!importTarget)return;prefs.importSort=validImageSort($('importSort').value);putPrefs();$('importRows').scrollTop=0;renderImportRows()};
-
-function requestFiles(){if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}if(!ready||writeBlocked||!currentOutfit()){notify('先にキャラクターと衣装を登録してください。');return}pendingFileKind=prefs.assetKind;$('files').click()}
-$('emptyAssetAdd').onclick=$('importTop').onclick=requestFiles;$('files').onchange=()=>{const files=[...$('files').files];$('files').value='';if(files.length)startImport(files,pendingFileKind)};
-function clearImport(){importGeneration++;for(const d of importDraft)URL.revokeObjectURL(d.url);importDraft=[];importTarget=null;$('importRows').replaceChildren();importBusy=false}
-function closeImport(){if(importBusy&&$('importSubmit').dataset.saving==='true')return;clearImport();$('importDialog').close()}
-$('importClose').onclick=$('importCancel').onclick=closeImport;
-$('importDialog').addEventListener('cancel',e=>{e.preventDefault();closeImport()});
-async function startImport(files,kind=prefs.assetKind,{directoryMode=false,paths=null}={}){
- if(!ready||writeBlocked||!currentOutfit()||$('importDialog').open||directoryDropBusy)return;
- clearImport();const generation=importGeneration,c=currentCharacter(),o=currentOutfit();importTarget={characterId:c.id,outfitId:o.id,assetKind:kind==='portrait'?'portrait':'expression',folderId:kind==='portrait'?'':(folderFilter()===FOLDER_NONE?'':folderFilter()),directoryMode:!!directoryMode,hasPaths:!!directoryMode&&files.some(file=>relativePath(file,paths).includes('/'))};
- $('importAutoFolder').checked=importTarget.directoryMode&&importTarget.hasPaths;
- $('importSort').value=prefs.importSort;
- setOptions($('importFolder'),folderChoices(o.id),importTarget.folderId);
- $('importTitle').textContent=importTarget.directoryMode?'フォルダから'+kindLabel(importTarget.assetKind)+'を登録':kindLabel(importTarget.assetKind)+'を登録';
- $('importDestination').textContent=c.name+' / '+o.name;$('importStatus').textContent='画像を確認しています…';$('importError').textContent='';$('importSubmit').disabled=true;$('importSubmit').dataset.saving='false';$('importDialog').showModal();importBusy=true;refreshDirectorySettings();
- const used=new Set(state.expressions.filter(e=>exprCharacter(state,e)===c.id).map(e=>nameKey(e.name))),errors=[];
- for(let i=0;i<files.length;i++){
-  if(generation!==importGeneration)return;
-  const file=files[i],path=directoryMode?relativePath(file,paths):'';$('importStatus').textContent=(i+1)+' / '+files.length+' 件を確認中…';
-  let url='';
-  try{const mime=await imageMime(file);const blob=new Blob([file],{type:mime});url=URL.createObjectURL(blob);await decodeImageUrl(url);
-   if(generation!==importGeneration){URL.revokeObjectURL(url);return}
-   const base=baseCandidate(file.name),candidate=uniqueCandidate(base,used);
-   importDraft.push({id:id(),originalName:file.name,relativePath:path,categoryName:directoryMode?directoryCategory(path):'',blob,url,mime,name:candidate,note:candidate!==cleanExpression(stem(file.name))?'使用可能な名前の候補に調整しました。':''});
-  }catch(e){if(url)URL.revokeObjectURL(url);if(generation!==importGeneration)return;errors.push((path||file.name)+'：画像を読み込めませんでした。')}
- }
- if(generation!==importGeneration)return;importBusy=false;refreshDirectorySettings();renderImportRows();
- $('importStatus').textContent=importDraft.length+' 件の登録候補'+(errors.length?' / '+errors.length+' 件スキップ':'');
- if(errors.length)$('importError').textContent=errors.slice(0,6).join('\n')+(errors.length>6?'\nほか '+(errors.length-6)+' 件':'');
- if(directoryMode&&!importTarget.hasPaths)$('importError').textContent+=(errors.length?'\n':'')+'フォルダ構成を取得できなかったため、画像のみ登録できます。';
-}
-function renderImportRows(){
- const frag=document.createDocumentFragment();
- for(const d of orderedImportDraft()){const row=element('div','import-row'),thumb=element('div','thumb checker'),img=element('img');img.src=d.url;img.alt='';img.loading='lazy';img.decoding='async';thumb.append(img);
-  const info=element('div','row-info');const orig=element('span','filename',d.relativePath||d.originalName);orig.title=d.relativePath||d.originalName;const field=element('input');field.value=d.name;field.maxLength=100;field.setAttribute('aria-label',d.originalName+' の画像名');const hint=element('div','row-note',d.note);field.oninput=()=>{d.name=field.value;d.note='';hint.textContent='';checkImportNames()};info.append(orig);if(autoFolderEnabled()){const label=element('span','import-category',d.categoryName?'フォルダ：'+d.categoryName:'未分類');label.title=label.textContent;info.append(label)}info.append(field,hint);d.hint=hint;
-  const remove=button('除外','remove',()=>{URL.revokeObjectURL(d.url);importDraft=importDraft.filter(x=>x!==d);refreshDirectorySettings();renderImportRows();$('importStatus').textContent=importDraft.length+' 件の登録候補'});row.append(thumb,info,remove);frag.append(row)
- }$('importRows').replaceChildren(frag);checkImportNames()
-}
-function checkImportNames(){
- if(!importTarget)return false;
- const used=new Set(state.expressions.filter(e=>exprCharacter(state,e)===importTarget.characterId).map(e=>nameKey(e.name)));
- let ok=!!importDraft.length&&!importBusy;
- for(const d of importDraft){const n=cleanExpression(d.name),key=nameKey(n);const message=expressionNameError(n)||(used.has(key)?'同じキャラクター内で画像名が重複しています。':'');if(message)ok=false;else used.add(key);
-  if(d.hint){d.hint.textContent=message||d.note;d.hint.className='row-note'+(message?' error':'')}
- }
- $('importSubmit').disabled=!ok;$('importSubmit').textContent=importDraft.length?importDraft.length+' 件を登録':'登録する';return ok
-}
-$('importForm').onsubmit=async event=>{
- event.preventDefault();if(!importTarget||!checkImportNames()||importBusy)return;
- const automatic=autoFolderEnabled(),target={...importTarget,automatic,folderId:importTarget.assetKind==='expression'&&!automatic?$('importFolder').value:''},draft=orderedImportDraft().map(d=>({id:d.id,name:cleanExpression(d.name),mime:d.mime,originalName:d.originalName,categoryName:d.categoryName,blob:d.blob}));importBusy=true;$('importSubmit').disabled=true;$('importSubmit').dataset.saving='true';
- $('importClose').disabled=true;$('importCancel').disabled=true;$('importFolder').disabled=true;$('importAutoFolder').disabled=true;$('importSort').disabled=true;$('importStatus').textContent='保存しています…';
- const ok=await queueMutation(s=>{
-  const o=outfitBy(s,target.outfitId);if(!o||o.characterId!==target.characterId)throw Error('登録先の衣装が見つかりません。');
-  if(!automatic&&!validFolder(s,target.outfitId,target.folderId))throw Error('登録先フォルダが見つかりません。');
-  const categories=new Map(outfitFolders(s,o.id).map(f=>[nameKey(f.name),f.id]));
-  for(const d of draft){
-   if(expressionNameError(d.name)||nameConflict(s,target.characterId,d.name))throw Error('画像名が重複または無効です。');
-   let dest=target.folderId;
-   if(automatic){dest='';if(d.categoryName){const key=nameKey(d.categoryName);dest=categories.get(key)||'';if(!dest){const error=folderNameError(s,o.id,d.categoryName);if(error)throw Error(error);dest=id();s.folders.push({id:dest,outfitId:o.id,name:d.categoryName});categories.set(key,dest)}}}
-   s.expressions.push({id:d.id,outfitId:o.id,name:d.name,mime:d.mime,originalName:d.originalName,assetKind:target.assetKind,...(dest?{folderId:dest}:{})})
+function requestFiles(){requestImport(false)}
+$('emptyAssetAdd').onclick=$('importTop').onclick=requestFiles;
+$('files').onchange=()=>{const files=[...$('files').files],target=pendingImportTarget||captureImportTarget();$('files').value='';pendingImportTarget=null;if(files.length)void startImport(files,target)};
+async function startImport(files,target=captureImportTarget(),{directoryMode=false,paths=null,multipleRoots=false}={}){
+ if(!ready||writeBlocked||!target||importBusy||directoryDropBusy||settingsBusy||!files.length)return;
+ importBusy=true;updateImportControls();if(page==='palette')renderFolderBar();
+ const automatic=directoryMode&&target.assetKind==='expression'&&files.some(file=>relativePath(file,paths).includes('/'));
+ const roots=new Set(files.map(f=>relativePath(f,paths)).filter(p=>p.includes('/')).map(p=>p.split('/')[0]));
+ const draft=[],errors=[];let renamed=0,created=0;
+ try{
+  for(let i=0;i<files.length;i++){
+   const file=files[i],path=directoryMode?relativePath(file,paths):'';
+   importStatus(target.label+'：画像を確認中 '+(i+1)+' / '+files.length+' 件…');
+   let url='';
+   try{
+    const mime=await imageMime(file),blob=new Blob([file],{type:mime});
+    url=URL.createObjectURL(blob);await decodeImageUrl(url);
+    draft.push({id:id(),originalName:file.name,categoryName:automatic?directoryCategory(path,multipleRoots||roots.size>1):'',blob,mime,base:baseCandidate(file.name)})
+   }catch(e){errors.push(path||file.name)}finally{if(url)URL.revokeObjectURL(url)}
   }
- },{puts:draft.map(d=>[d.id,d.blob]),after:()=>{prefs.character=target.characterId;prefs.outfit=target.outfitId;prefs.assetKind=target.assetKind;resetOrganize();if(automatic)storeFolderFilter('');else if(target.assetKind==='expression'&&(target.folderId||folderFilter()))storeFolderFilter(target.folderId||FOLDER_NONE);resetFilters()}});
- importBusy=false;$('importSubmit').dataset.saving='false';$('importClose').disabled=false;$('importCancel').disabled=false;$('importFolder').disabled=false;refreshDirectorySettings();
- if(ok){clearImport();$('importDialog').close();notify(draft.length+' 件の'+kindLabel(target.assetKind)+'を登録しました')}else{$('importError').textContent='保存できませんでした。データは変更されていません。';$('importStatus').textContent='再試行できます。';checkImportNames()}
+  const skipped=errors.length?' / '+errors.length+' 件スキップ':'';
+  const details=errors.length?'\n読み込めなかったファイル：'+errors.slice(0,6).join('、')+(errors.length>6?'、ほか '+(errors.length-6)+' 件':''):'';
+  if(!draft.length){importStatus(target.label+'：登録できる画像がありませんでした。'+details,true);return}
+  importStatus(target.label+'：'+draft.length+' 件を保存中…');
+  const ok=await queueMutation(s=>{
+   const o=outfitBy(s,target.outfitId);if(!o||o.characterId!==target.characterId)throw Error('登録先の衣装が見つかりません。');
+   if(!automatic&&!validFolder(s,target.outfitId,target.folderId))throw Error('登録先フォルダが見つかりません。');
+   const categories=new Map(outfitFolders(s,o.id).map(f=>[nameKey(f.name),f.id]));
+   const used=new Set(s.expressions.filter(e=>exprCharacter(s,e)===target.characterId).map(e=>nameKey(e.name)));
+   for(const d of draft){
+    const name=uniqueCandidate(d.base,used);if(name!==cleanExpression(stem(d.originalName)))renamed++;
+    if(expressionNameError(name))throw Error('画像名が無効です。');
+    let dest=target.folderId;
+    if(automatic){dest='';if(d.categoryName){const key=nameKey(d.categoryName);dest=categories.get(key)||'';if(!dest){const err=folderNameError(s,o.id,d.categoryName);if(err)throw Error(err);dest=id();s.folders.push({id:dest,outfitId:o.id,name:d.categoryName});categories.set(key,dest);created++}}}
+    s.expressions.push({id:d.id,outfitId:o.id,name,mime:d.mime,originalName:d.originalName,assetKind:target.assetKind,...(dest?{folderId:dest}:{})})
+   }
+  },{puts:draft.map(d=>[d.id,d.blob]),after:()=>{
+   if(prefs.character===target.characterId&&prefs.outfit===target.outfitId&&prefs.assetKind===target.assetKind&&folderFilter()===target.filterKey){resetOrganize();if(automatic)storeFolderFilter('');else if(target.assetKind==='expression'&&(target.folderId||folderFilter()))storeFolderFilter(target.folderId||FOLDER_NONE);resetFilters()}
+  }});
+  if(ok)importStatus(target.label+'：'+draft.length+' 件の'+kindLabel(target.assetKind)+'を登録しました'+(created?' / 新規フォルダ '+created+' 件':'')+(renamed?' / 名前を自動調整 '+renamed+' 件':'')+skipped+details);
+  else importStatus(target.label+'：保存できませんでした。データは変更されていません。再度選択してください。',true)
+ }catch(e){console.error(e);importStatus('登録できませんでした。 '+(e.message||''),true)}
+ finally{importBusy=false;updateImportControls();if(page==='palette')renderFolderBar()}
+}
+function isTransferChecked(key){return prefs.transferChecks[key]===true}
+function renderTransferMark(mark,e){
+ const on=isTransferChecked(e.id);mark.textContent=on?'✓ 転送済':'○ 未転送';mark.setAttribute('aria-pressed',String(on));
+ mark.setAttribute('aria-label',e.name+'：'+(on?'転送チェックを外す':'転送チェックを付ける'));mark.title=on?'転送チェックを外す':'転送チェックを付ける';
+}
+function renderDetailTransferMark(){
+ const e=expressionBy(state,detailId),mark=$('detailTransferMark');if(!e)return;
+ const on=isTransferChecked(e.id);mark.textContent=on?'✓ 転送済み（チェックを外す）':'○ 転送チェックを付ける';mark.setAttribute('aria-pressed',String(on));
+}
+function updateTransferSummary(){
+ const outfitId=prefs.outfit,items=state.expressions.filter(e=>e.outfitId===outfitId),count=items.reduce((n,e)=>n+(isTransferChecked(e.id)?1:0),0);
+ $('transferProgress').hidden=!items.length||!!organizeScope;
+ $('transferProgressCount').textContent='転送チェック '+count+'/'+items.length;
+ $('transferProgressCount').title='この衣装の立ち絵・表情差分の転送チェック数';
+ $('resetTransferChecks').disabled=!count;
+}
+function refreshTransferCheckCard(key){
+ const e=expressionBy(state,key);if(!e)return;
+ for(const card of $('gallery').children){if(card.dataset.expressionId!==key)continue;const mark=card.querySelector('.transfer-mark');if(mark)renderTransferMark(mark,e);card.classList.toggle('transfer-checked',isTransferChecked(key))}
+ if(detailId===key)renderDetailTransferMark();
+}
+function setTransferChecked(key,on){
+ if(!expressionBy(state,key))return false;
+ if(on)prefs.transferChecks[key]=true;else delete prefs.transferChecks[key];
+ putPrefs();refreshTransferCheckCard(key);updateTransferSummary();return true;
+}
+$('resetTransferChecks').onclick=()=>{
+ const items=state.expressions.filter(e=>e.outfitId===prefs.outfit);
+ for(const e of items)if(isTransferChecked(e.id)){delete prefs.transferChecks[e.id];refreshTransferCheckCard(e.id)}
+ putPrefs();updateTransferSummary();
 };
+$('detailTransferMark').onclick=()=>{if(detailId)setTransferChecked(detailId,!isTransferChecked(detailId))};
+function clearTransferDrag(){cardDragActive=false;cardDragId=''}
+function finishTransferDrag(event){
+ const key=cardDragActive?cardDragId:'',effect=event.dataTransfer?.dropEffect;
+ clearTransferDrag();
+ // A completed external drop is reported by the browser, not confirmed by the receiving site.
+ // Cancelling, failed drops and internal drops must not silently mark the image as transferred.
+ if(key&&['copy','move','link'].includes(effect))setTransferChecked(key,true)
+}
 function transferDrag(event,expressionId){
+ clearTransferDrag();
  const e=expressionBy(state,expressionId),entry=cache.get(expressionId),dt=event.dataTransfer;
  if(!e||!entry||!dt){event.preventDefault();notify('画像の読み込み後にドラッグしてください。');return}
  try{const file=new File([entry.blob],uploadName(e),{type:e.mime});let added=false,download=false;dt.effectAllowed='copy';try{dt.clearData()}catch{}
   try{added=!!dt.items?.add(file)}catch{}
   try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);download=true}catch{}
-  try{dt.setData('text/uri-list',entry.url)}catch{}
+  // Do not offer a bare blob URL: a receiving site could use its generated URL as the filename.
   if(!added&&!download){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の画像保存を利用してください。');return}
-  cardDragActive=true;
+  cardDragActive=true;cardDragId=expressionId;
  }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から画像を保存してください。')}
 }
-document.addEventListener('dragover',event=>{if(!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
+document.addEventListener('dragover',event=>{if(!folderDrag&&!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
 document.addEventListener('dragleave',event=>{if(!event.relatedTarget)$('gallerySection').classList.remove('drag-over')});
 function readDropEntry(entry){return new Promise((resolve,reject)=>entry.file(resolve,reject))}
 function readDropBatch(reader){return new Promise((resolve,reject)=>reader.readEntries(resolve,reject))}
@@ -1985,24 +2068,25 @@ async function collectDroppedEntries(entries){
  return {files,paths}
 }
 async function handleImportDrop(event){
- if(cardDragActive){event.preventDefault();cardDragActive=false;return}
+ if(folderDrag||Array.from(event.dataTransfer?.types||[]).includes('application/x-palette-folder')){event.preventDefault();clearFolderDrag();return}
+ if(cardDragActive){event.preventDefault();clearTransferDrag();return}
  const dt=event.dataTransfer,files=[...(dt?.files||[])];
  const entries=Array.from(dt?.items||[]).filter(item=>item.kind==='file').map(item=>{try{return item.webkitGetAsEntry?.()||null}catch{return null}}),directoryMode=entries.some(e=>e?.isDirectory);
  if(!files.length&&!directoryMode)return;
  event.preventDefault();$('gallerySection').classList.remove('drag-over');
  if(page!=='palette'||!currentOutfit()||document.querySelector('dialog[open]')){notify('パレットで衣装を選んでから画像をドロップしてください。');return}
- if(directoryDropBusy){notify('フォルダを確認しています。少しお待ちください。');return}
- if(!directoryMode)return startImport(files);
- const outfitId=prefs.outfit,kind=prefs.assetKind;directoryDropBusy=true;notify('フォルダを確認しています…');
+ if(importBusy||directoryDropBusy||settingsBusy){notify('登録処理中です。少しお待ちください。');return}
+ const target=captureImportTarget();
+ if(!directoryMode)return startImport(files,target);
+ directoryDropBusy=true;updateImportControls();renderFolderBar();importStatus('フォルダを確認しています…');
  let result;
  try{
   if(entries.some(e=>!e))throw Error('一部のファイルを読み取れませんでした。');
   result=await collectDroppedEntries(entries);
- }catch(e){notify('フォルダを読み込めませんでした。「フォルダ読込」から選択してください。');return}
- finally{directoryDropBusy=false}
- if(page!=='palette'||prefs.outfit!==outfitId||prefs.assetKind!==kind||document.querySelector('dialog[open]')){notify('選択先が変わったため、フォルダの読み込みを中止しました。');return}
- if(!result.files.length){notify('フォルダに読み込めるファイルがありません。');return}
- return startImport(result.files,kind,{directoryMode:true,paths:result.paths})
+ }catch(e){importStatus('フォルダを読み込めませんでした。「フォルダ一括読込」から選択してください。',true);return}
+ finally{directoryDropBusy=false;updateImportControls();if(page==='palette')renderFolderBar()}
+ if(!result.files.length){importStatus('フォルダに読み込めるファイルがありません。',true);return}
+ return startImport(result.files,target,{directoryMode:true,paths:result.paths,multipleRoots:entries.filter(e=>e?.isDirectory).length>1})
 }
 document.addEventListener('drop',handleImportDrop);
 async function copyText(value){
@@ -2041,7 +2125,7 @@ async function toggleUsed(scenarioId,expressionId){
  });if(ok)notify(usedRecord(state,scenarioId,expressionId)?'使用済みに記録しました':'使用済みを解除しました')
 }
 function refreshDetailHistory(){
- const e=expressionBy(state,detailId);if(!e)return;$('detailTitle').textContent='@'+e.name;renderCoverSettings(e);
+ const e=expressionBy(state,detailId);if(!e)return;$('detailTitle').textContent='@'+e.name;$('detailOriginalName').textContent='転送ファイル名：'+uploadName(e);$('detailImage').title=uploadName(e)+'：元ファイル名で転送';renderDetailTransferMark();renderCoverSettings(e);
  const o=outfitBy(state,e.outfitId),c=characterBy(state,o.characterId);$('detailPath').textContent=c.name+' / '+o.name+' / '+kindLabel(assetKind(e))+(folderOf(e)?' / '+(folderBy(state,folderOf(e))?.name||''):'');
  const rows=state.usages.filter(u=>u.expressionId===e.id).sort((a,b)=>b.updatedAt-a.updatedAt);const list=$('detailHistoryList');list.replaceChildren();
  if(!rows.length)list.append(element('li','','まだ使用記録はありません'));
@@ -2054,7 +2138,7 @@ async function openDetail(key){
  try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
 }
 $('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
-$('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=()=>{cardDragActive=false};
+$('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=finishTransferDrag;
 $('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
 $('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
 function setDetailFolder(e){
@@ -2095,7 +2179,7 @@ async function validateBackup(raw){
  return {s,puts}
 }
 function settingsLock(on){settingsBusy=on;$('backupButton').disabled=on||!ready;$('restoreButton').disabled=on||!ready||writeBlocked;$('settingsClose').disabled=on}
-$('settingsOpen').onclick=()=>{$('settingsStatus').textContent='';settingsLock(false);$('settingsDialog').showModal()};
+$('settingsOpen').onclick=()=>{if(importBusy||directoryDropBusy){notify('画像登録の完了後に設定を開いてください。');return}$('settingsStatus').textContent='';settingsLock(false);$('settingsDialog').showModal()};
 $('settingsClose').onclick=()=>{if(!settingsBusy)$('settingsDialog').close()};$('settingsDialog').addEventListener('cancel',e=>{if(settingsBusy)e.preventDefault()});
 $('theme').onchange=()=>{prefs.theme=$('theme').value;putPrefs();applyTheme()};
 $('backupButton').onclick=async()=>{
@@ -2329,7 +2413,7 @@ async function toggleCover(kind){
 }
 $('setCharacterCover').onclick=()=>toggleCover('character');$('setOutfitCover').onclick=()=>toggleCover('outfit');
 
-window.addEventListener('beforeunload',e=>{if(savingCount||importBusy||importDraft.length||settingsBusy){e.preventDefault();e.returnValue=''}});
+window.addEventListener('beforeunload',e=>{if(savingCount||importBusy||directoryDropBusy||settingsBusy){e.preventDefault();e.returnValue=''}});
 init();
 /* Google Drive sync v3: staged large-image sync, retries, progress, account guard. */
 function installTRPGDriveSync(adapter){
@@ -2337,134 +2421,40 @@ function installTRPGDriveSync(adapter){
  const idRx=/^[\w-]{1,120}$/, hashRx=/^[a-f0-9]{64}$/;
  const rawGet=k=>{try{return localStorage.getItem(k)||''}catch{return ''}};
  const parseBase=()=>{try{return JSON.parse(rawGet(key))}catch{return null}};
- let token='', expires=0, account=null, clientId='', busy=false, sdkPromise=null, conflict=null, connectedClient='',sdkPreparing=false,sdkFailed=false,detailResult='';
+ let token='', expires=0, account=null, clientId='', busy=false, sdkPromise=null, conflict=null, connectedClient='';
  const ownerKey=key+':owner',wifiKey=key+':wifi';let operationActive=false,cancelRequested=false,commitInProgress=false;const activeRequests=new Set();
  const style=document.createElement('style');style.textContent=`
- #trpgDriveDialog{box-sizing:border-box;width:min(550px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line,#ddd);border-radius:18px;background:var(--panel,var(--surface,#fff));color:var(--ink,#223);overflow:auto;font:inherit;line-height:1.5}
- #trpgDriveDialog *{box-sizing:border-box}
- #trpgDriveDialog::backdrop{background:#17233188}
- #trpgDriveDialog h2{font-size:20px;letter-spacing:0;color:inherit;margin:0}
- #trpgDriveDialog h3{font-size:15px;margin:0;color:inherit}
- #trpgDriveDialog p{font-size:13px;margin:6px 0;overflow-wrap:anywhere}
- #trpgDriveDialog .drive-muted{color:var(--muted,#687889)}
- #trpgDriveDialog .drive-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}
- #trpgDriveDialog .drive-intro{margin:4px 0 14px}
- #trpgDriveDialog .drive-card{border:1px solid var(--line,#ddd);border-radius:12px;padding:14px;margin-top:10px}
- #trpgDriveDialog .drive-step{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
- #trpgDriveDialog .drive-state{font-size:11px;border:1px solid var(--line,#ddd);border-radius:999px;padding:3px 9px;color:var(--muted,#687889);white-space:nowrap}
- #trpgDriveDialog .drive-state[data-connected=true]{color:var(--accent-text,var(--accent,#426b83));border-color:var(--accent,var(--line,#ddd));background:var(--accent-bg,var(--bg,#f0f6f6))}
- #trpgDriveDialog #trpgDriveAccount{font-weight:650;line-height:1.5;overflow-wrap:anywhere}
- #trpgDriveDialog .drive-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
- #trpgDriveDialog button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--line,#ddd);color:inherit;background:var(--panel,var(--surface,#fff));cursor:pointer;white-space:normal;text-align:center}
- #trpgDriveDialog button:hover:not(:disabled){border-color:var(--accent,#426b83)}
- #trpgDriveDialog button:focus-visible,#trpgDriveDialog summary:focus-visible,#trpgDriveDialog input:focus-visible,#trpgDriveDialog select:focus-visible{outline:2px solid var(--accent,#426b83);outline-offset:3px}
- #trpgDriveDialog button:disabled{opacity:.48;cursor:not-allowed}
- #trpgDriveDialog .drive-main{background:var(--accent,#426b83);border-color:var(--accent,#426b83);color:white;font-weight:700;font-size:14px;min-height:46px}
- #trpgDriveDialog .drive-main:not([hidden]){flex:1 1 100%}
- #trpgDriveDialog #trpgDriveNow{min-height:50px;font-size:16px}
- #trpgDriveDialog .drive-guide{display:grid;gap:5px;border-radius:10px;background:var(--sub,var(--bg,#f4f7f8));padding:11px;margin-top:10px;font-size:12px}
- #trpgDriveDialog .drive-guide b{font-size:12px}
- #trpgDriveDialog .drive-guide p{margin:0;font-size:12px}
- #trpgDriveDialog .drive-next{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:650;font-size:12px}
- #trpgDriveDialog .drive-next span{border:1px solid var(--line,#ddd);background:var(--panel,var(--surface,#fff));border-radius:6px;padding:4px 7px}
- #trpgDriveDialog input,#trpgDriveDialog select{min-width:0;max-width:100%;width:100%;min-height:44px;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;color:inherit;background:var(--panel,var(--surface,#fff));font:inherit;font-size:13px}
- #trpgDriveDialog label{font-size:13px;font-weight:600;display:block;margin-top:9px}
- #trpgDriveDialog input[type=checkbox]{width:18px;height:18px;min-height:18px;vertical-align:middle;margin:0 6px 0 0}
- #trpgDriveDialog [hidden]{display:none!important}
- #trpgDriveDialog #trpgDriveLast{font-size:12px;margin-top:9px}
- #trpgDriveDialog .drive-status{border:1px solid var(--line,#ddd);border-left:3px solid var(--accent,#426b83);border-radius:9px;background:var(--sub,var(--bg,#f4f7f8));padding:10px 12px;margin:12px 0 0}
- #trpgDriveDialog #trpgDriveStatus{margin:0;font-size:13px;white-space:pre-wrap;font-weight:550}
- #trpgDriveDialog #trpgDriveProgressBox{margin-top:10px}
- #trpgDriveDialog progress{width:100%;height:9px;accent-color:var(--accent,#426b83)}
- #trpgDriveDialog #trpgDriveConflict{border:1px solid var(--accent,var(--line,#ddd));border-radius:12px;padding:14px;margin-top:12px}
- #trpgDriveDialog .drive-choice{display:grid;gap:6px;margin-top:12px}
- #trpgDriveDialog .drive-choice button{width:100%;font-weight:650}
- #trpgDriveDialog .drive-choice p{font-size:12px;margin:0}
- #trpgDriveDialog .drive-tools{margin-top:17px;border-top:1px solid var(--line,#ddd);padding-top:11px}
- #trpgDriveDialog details{border:1px solid var(--line,#ddd);border-radius:10px;margin-top:7px;background:var(--panel,var(--surface,#fff))}
- #trpgDriveDialog summary{min-height:43px;padding:11px 12px;cursor:pointer;font-size:13px;font-weight:650;line-height:1.5}
- #trpgDriveDialog details[open]>summary{border-bottom:1px solid var(--line,#ddd)}
- #trpgDriveDialog .drive-detail-body{padding:11px 12px}
- #trpgDriveDialog .drive-detail-body p:first-child{margin-top:0}
- #trpgDriveDialog .drive-detail-body .drive-row button{flex:1 1 auto}
- #trpgDriveDialog .drive-detail-body #trpgDriveCleanPreview{white-space:pre-wrap;font-weight:600}
- #trpgDriveDialog #trpgDriveClient{font-family:monospace;font-size:12px}
- #trpgDriveDialog .drive-detail-result{white-space:pre-wrap;font-size:12px;color:var(--muted,#687889);margin-top:9px}
- @media(max-width:460px){#trpgDriveDialog{padding:14px;width:calc(100vw - 16px);max-height:calc(100dvh - 16px);border-radius:14px}#trpgDriveDialog .drive-card{padding:12px}#trpgDriveDialog h2{font-size:18px}#trpgDriveDialog .drive-detail-body{padding:10px}#trpgDriveDialog #trpgDriveClient{font-size:13px}}
+ #trpgDriveDialog{box-sizing:border-box;width:min(510px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:20px;border:1px solid var(--line,#ddd);border-radius:14px;background:var(--panel,var(--surface,#fff));color:var(--ink,#223);overflow:auto;font:inherit;line-height:1.55}
+ #trpgDriveDialog::backdrop{background:#17233188} #trpgDriveDialog h2{font-size:18px;letter-spacing:0;color:inherit;margin:0} #trpgDriveDialog p{font-size:13px;margin:9px 0;overflow-wrap:anywhere} #trpgDriveDialog .drive-muted{color:var(--muted,#687889)} #trpgDriveDialog .drive-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px} #trpgDriveDialog .drive-head{display:flex;justify-content:space-between;align-items:center;gap:8px} #trpgDriveDialog button{font:inherit;font-size:13px;min-height:44px;padding:9px 12px;border-radius:9px;border:1px solid var(--line,#ddd);color:inherit;background:var(--panel,var(--surface,#fff));cursor:pointer} #trpgDriveDialog button:hover:not(:disabled){border-color:var(--accent,#426b83)} #trpgDriveDialog button:disabled{opacity:.45;cursor:not-allowed} #trpgDriveDialog .drive-main{background:var(--accent,#426b83);border-color:var(--accent,#426b83);color:white;font-weight:700} #trpgDriveDialog input,#trpgDriveDialog select{box-sizing:border-box;width:100%;min-height:44px;border:1px solid var(--line,#ddd);border-radius:8px;padding:8px;color:inherit;background:var(--panel,var(--surface,#fff));font:inherit;font-size:13px} #trpgDriveDialog label{font-size:13px;font-weight:600;display:block;margin-top:12px} #trpgDriveDialog [hidden]{display:none!important} #trpgDriveDialog .drive-panel{border-top:1px solid var(--line,#ddd);margin-top:14px;padding-top:12px} #trpgDriveDialog #trpgDriveConflict{border:1px solid var(--line,#ddd);border-radius:10px;padding:12px;margin-top:12px} #trpgDriveDialog #trpgDriveStatus{min-height:24px;white-space:pre-wrap} #trpgDriveDialog a{color:var(--accent,#426b83)} #trpgDriveDialog input[type=checkbox]{width:18px;height:18px;min-height:18px;vertical-align:middle;margin:0 6px 0 0} #trpgDriveDialog #trpgDriveCleanPreview{white-space:pre-wrap;font-weight:600} #trpgDriveDialog h3{font-size:15px;margin:0 0 6px} #trpgDriveDialog progress{width:100%;height:12px;accent-color:var(--accent,#426b83)}
  `;document.head.append(style);
  const dialog=document.createElement('dialog');dialog.id='trpgDriveDialog';dialog.setAttribute('aria-labelledby','trpgDriveTitle');dialog.innerHTML=`
  <div class="drive-head"><h2 id="trpgDriveTitle">Googleドライブ同期</h2><button type="button" id="trpgDriveClose" aria-label="閉じる">閉じる</button></div>
- <p class="drive-muted drive-intro">同じGoogleアカウントでPC・スマホのデータを共有できます。</p>
- <section class="drive-card" aria-labelledby="trpgDriveConnectHeading">
-  <div class="drive-step"><h3 id="trpgDriveConnectHeading">1. Googleに接続</h3><span id="trpgDriveConnectionBadge" class="drive-state">未接続</span></div>
-  <p id="trpgDriveAccount"></p><p id="trpgDriveConnectHint" class="drive-muted"></p>
-  <div class="drive-row"><button type="button" id="trpgDriveConnect" class="drive-main">Googleに接続</button><button type="button" id="trpgDriveDisconnect" hidden>接続を解除</button><button type="button" id="trpgDriveRetrySDK" hidden>認証を再読み込み</button></div>
- </section>
- <section class="drive-card" aria-labelledby="trpgDriveSyncHeading">
-  <div class="drive-step"><h3 id="trpgDriveSyncHeading">2. データを同期</h3><span class="drive-state">手動同期</span></div>
-  <p id="trpgDriveSyncHint" class="drive-muted"></p>
-  <div class="drive-row"><button type="button" id="trpgDriveNow" class="drive-main">今すぐ同期</button><button type="button" id="trpgDriveStop" hidden>一時中断</button></div>
-  <div id="trpgDriveProgressBox" hidden><progress id="trpgDriveProgress" max="1" value="0" aria-label="同期の進捗"></progress><p id="trpgDriveProgressText" class="drive-muted"></p></div>
-  <p id="trpgDriveLast" class="drive-muted"></p>
-  <div id="trpgDriveStatusPanel" class="drive-status" hidden><p id="trpgDriveStatus" role="status" aria-live="polite"></p></div>
-  <div class="drive-guide"><b>PC・スマホで共通データを見るには</b><div class="drive-next"><span>データがある／編集した端末</span> → <span>もう一方の端末</span></div><p>先に編集した端末で「今すぐ同期」。完了後、もう一方でも同じGoogleアカウントで「今すぐ同期」します。</p></div>
- </section>
- <section id="trpgDriveConflict" hidden aria-labelledby="trpgDriveConflictTitle"><h3 id="trpgDriveConflictTitle">同期するデータを選択</h3><p id="trpgDriveConflictText"></p>
-  <div class="drive-choice" id="trpgDriveLocalChoice"><button type="button" id="trpgDriveUseLocal">この端末の内容をクラウドへ保存</button><p class="drive-muted">この端末のデータを残したい場合。</p></div>
-  <div class="drive-choice" id="trpgDriveCloudChoice"><label for="trpgDriveVersion">使用するクラウドの保存時点</label><select id="trpgDriveVersion"></select><button type="button" id="trpgDriveUseRemote">クラウドの内容をこの端末へ反映</button><p class="drive-muted">選んだクラウドのデータでこの端末を置き換えます。受信前の端末データは復元用に保管します。</p></div>
-  <div class="drive-row"><button type="button" id="trpgDriveCancel">選ばずに中止</button></div><p class="drive-muted">採用しなかったクラウド履歴は容量整理まで残ります。</p>
- </section>
- <div class="drive-tools">
-  <h3>詳細設定</h3>
-  <details id="trpgDriveHistoryDetails"><summary>過去の保存履歴・復元</summary><div class="drive-detail-body">
-   <p class="drive-muted">クラウドの過去履歴を選んで復元できます。通常の同期では操作不要です。</p>
-   <div class="drive-row"><button type="button" id="trpgDriveHistory">クラウド履歴を確認</button></div>
-   <p class="drive-muted">クラウド受信前の端末データを1世代保管します。</p>
-   <div class="drive-row"><button type="button" id="trpgDriveRecovery">受信直前のバックアップを保存</button><button type="button" id="trpgDriveRecoveryRestore" hidden>受信直前のデータに戻す</button></div>
-   <p id="trpgDriveHistoryResult" class="drive-detail-result" hidden></p>
-  </div></details>
-  <details id="trpgDriveCapacityDetails"><summary>クラウド容量管理・履歴整理</summary><div class="drive-detail-body">
-   <p class="drive-muted">同じ画像・ログ本体は再利用します。画質・ログ内容は変更しません。</p>
-   <p id="trpgDriveCapacityUsage">容量未確認</p><p id="trpgDriveGoogleUsage" class="drive-muted"></p><button type="button" id="trpgDriveCapacityCheck">容量確認</button>
-   <label for="trpgDriveKeep">保持する異なる履歴数（目安）</label><select id="trpgDriveKeep"><option value="3">3件</option><option value="5" selected>5件（推奨）</option><option value="10">10件</option><option value="20">20件</option></select>
-   <label><input id="trpgDriveAuto" type="checkbox"> 同期後に自動整理する</label><p class="drive-muted">初期設定は手動整理です。最新候補・直近24時間の履歴とその親・新規ファイルは保護されます。クラウドから削除した履歴は取り消せません。</p>
-   <div class="drive-row"><button type="button" id="trpgDriveCleanPlan">整理案を確認</button><button type="button" id="trpgDriveCleanApply" disabled>整理を実行</button></div><p id="trpgDriveCleanPreview" aria-live="polite"></p>
-   <p id="trpgDriveCapacityResult" class="drive-detail-result" hidden></p>
-  </div></details>
-  <details id="trpgDriveConnectionDetails"><summary>接続・通信設定</summary><div class="drive-detail-body">
-   <label for="trpgDriveClient">OAuthクライアントID</label><input id="trpgDriveClient" type="text" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
-   <p class="drive-muted">通常は設定済みです。変更する必要はありません。空欄の場合のみ管理者へ確認してください。</p>
-   <label><input id="trpgDriveWifi" type="checkbox"> Wi-Fi等の接続を確認してから同期</label>
-   <p class="drive-muted">大量の画像はWi-Fiでの初回同期をおすすめします。回線種類を判定できない場合は同期前に確認します。</p>
-  </div></details>
-  <p class="drive-muted">データは本人のGoogleドライブのアプリ専用領域に保存されます。GitHubには送信しません。</p>
- </div>`;
+ <p class="drive-muted">同じGoogleアカウント・クライアントIDのPCとスマホでデータを共有します。Googleドライブのアプリ専用領域に保存し、GitHubには送信しません。</p>
+ <label for="trpgDriveClient">OAuthクライアントID（初回設定）</label><input id="trpgDriveClient" type="text" autocomplete="off" spellcheck="false" placeholder="…apps.googleusercontent.com">
+ <p class="drive-muted">IDが入力済みの場合はそのままGoogleに接続できます。空欄の場合は管理者から案内されたウェブアプリ用IDを入力してください。パスワードやクライアントシークレットは不要です。</p>
+ <div class="drive-row"><button type="button" id="trpgDriveConnect">Googleに接続</button><button type="button" id="trpgDriveDisconnect">接続を解除</button></div><p id="trpgDriveAccount" class="drive-muted"></p>
+ <div class="drive-panel"><div class="drive-row"><button type="button" id="trpgDriveNow" class="drive-main">今すぐ同期</button><button type="button" id="trpgDriveHistory">クラウド履歴</button><button type="button" id="trpgDriveStop" hidden>一時中断</button></div><div id="trpgDriveProgressBox" hidden><progress id="trpgDriveProgress" max="1" value="0" aria-label="同期の進捗"></progress><p id="trpgDriveProgressText" class="drive-muted"></p></div><label><input id="trpgDriveWifi" type="checkbox"> Wi-Fi等の接続を確認してから同期</label><p class="drive-muted">同期はボタンを押したときに実行します。両端末で変更した場合は選択画面を表示します。</p><p id="trpgDriveLast" class="drive-muted"></p><p id="trpgDriveStatus" role="status" aria-live="polite"></p></div>
+ <div id="trpgDriveConflict" hidden><strong id="trpgDriveConflictTitle">同期するデータを選択</strong><p id="trpgDriveConflictText"></p><label for="trpgDriveVersion">クラウドの保存データ</label><select id="trpgDriveVersion"></select><div class="drive-row"><button type="button" id="trpgDriveUseLocal">この端末を採用</button><button type="button" id="trpgDriveUseRemote">選択したクラウドを採用</button><button type="button" id="trpgDriveCancel">中止</button></div><p class="drive-muted">採用しなかったクラウド履歴は容量整理を行うまで残ります。</p></div>
+ <div class="drive-panel"><h3>クラウド容量管理</h3><p class="drive-muted">画像やログ本体は内容が同じ場合に再利用します。画質やログ内容は変更しません。</p><p id="trpgDriveCapacityUsage">容量未確認</p><p id="trpgDriveGoogleUsage" class="drive-muted"></p><button type="button" id="trpgDriveCapacityCheck">容量確認</button>
+ <label for="trpgDriveKeep">保持する異なる履歴数（目安）</label><select id="trpgDriveKeep"><option value="3">3件</option><option value="5" selected>5件（推奨）</option><option value="10">10件</option><option value="20">20件</option></select><label><input id="trpgDriveAuto" type="checkbox"> 同期後に自動整理する</label><p class="drive-muted">初期設定は手動整理です。最新候補・直近24時間の履歴とその親・新規ファイルは保護されるため、設定件数を超える場合があります。クラウドの削除は取り消せません。</p><div class="drive-row"><button type="button" id="trpgDriveCleanPlan">整理案を確認</button><button type="button" id="trpgDriveCleanApply" disabled>整理を実行</button></div><p id="trpgDriveCleanPreview" aria-live="polite"></p></div>
+ <div class="drive-panel"><button type="button" id="trpgDriveRecovery">受信直前の端末バックアップを保存</button><button type="button" id="trpgDriveRecoveryRestore" hidden>受信直前のデータに戻す</button><p class="drive-muted">クラウド受信前のデータを端末内に1世代保管します。ファイルとして保存し、従来のバックアップ復元機能で戻せます。</p></div>`;
  document.body.append(dialog);const q=id=>dialog.querySelector('#trpgDrive'+id);
  const entry=document.createElement('button');entry.type='button';entry.className=adapter.buttonClass||'';entry.textContent='Googleドライブ同期';adapter.anchor.append(entry);
- function status(value){q('Status').textContent=value;q('StatusPanel').hidden=!value;if(detailResult){const result=q(detailResult);result.textContent=value;result.hidden=!value}}
+ function status(value){q('Status').textContent=value}
  const validClient=value=>/^[0-9]+-[\w-]+\.apps\.googleusercontent\.com$/.test(value);
  const live=()=>!!token&&Date.now()<expires&&!!account&&connectedClient===q('Client').value.trim();
  function render(){
-  const connected=live(),valid=validClient(q('Client').value.trim()),sdkReady=!!globalThis.google?.accounts?.oauth2;
-  q('ConnectionBadge').textContent=connected?'接続済み':'未接続';q('ConnectionBadge').dataset.connected=String(connected);
-  q('Account').textContent=connected?account.label:'Googleアカウントが未接続です';
-  q('ConnectHint').textContent=connected?'もう一方の端末でもこのアカウントを使用してください。':!valid?'接続・通信設定でクライアントIDを確認してください。':busy&&!operationActive?'Googleの認証画面でアカウントを選択して許可してください。':sdkPreparing?'Google認証を準備しています…':sdkFailed?'認証を読み込めませんでした。再読み込みしてください。':'同期に使うご自身のGoogleアカウントを選んでください。';
-  q('SyncHint').textContent=connected?'端末とクラウドのデータを確認し、必要な内容だけ送受信します。':'先にGoogleに接続すると同期できるようになります。';
-  q('Client').disabled=busy;q('Connect').hidden=connected;q('Connect').disabled=busy||!sdkReady||!valid;q('Disconnect').hidden=!connected;q('Disconnect').disabled=busy||!token;
-  q('RetrySDK').hidden=!sdkFailed||sdkReady;q('RetrySDK').disabled=busy||sdkPreparing;
-  for(const name of ['Now','History','UseLocal','UseRemote'])q(name).disabled=busy||!connected;q('UseRemote').disabled=busy||!connected||!q('Version').options.length;
-  q('Now').textContent=operationActive?'処理中…':'今すぐ同期';
-  q('Stop').hidden=!operationActive;q('Stop').disabled=cancelRequested||commitInProgress;q('Wifi').disabled=busy;q('RecoveryRestore').hidden=!adapter.restoreRecovery;q('RecoveryRestore').disabled=busy;q('Close').disabled=busy;q('Cancel').disabled=busy;q('Recovery').disabled=busy;q('Version').disabled=busy;q('Keep').disabled=busy;q('Auto').disabled=busy||!connected;
-  for(const name of ['CapacityCheck','CleanPlan'])q(name).disabled=busy||!connected;q('CleanApply').disabled=busy||!connected||!capacityPlan||!(capacityPlan.remove.length||capacityPlan.unused.length);
-  const b=parseBase();q('Last').textContent=b?.at?(connected&&b.account!==account.id?'この端末は以前に別のアカウントで同期しています。':'この端末の最終同期：'+new Date(b.at).toLocaleString('ja-JP')):'この端末ではまだ同期していません。';
+  q('Account').textContent=live()?'接続中：'+account.label:'未接続（同期にはGoogle認証が必要です）';
+  q('Client').disabled=busy;q('Connect').disabled=busy||!globalThis.google?.accounts?.oauth2||!validClient(q('Client').value.trim());q('Disconnect').disabled=busy||!token;
+  for(const name of ['Now','History','UseLocal','UseRemote'])q(name).disabled=busy||!live();q('UseRemote').disabled=busy||!live()||!q('Version').options.length;
+  q('Stop').hidden=!operationActive;q('Stop').disabled=cancelRequested||commitInProgress;q('Wifi').disabled=busy;q('RecoveryRestore').hidden=!adapter.restoreRecovery;q('RecoveryRestore').disabled=busy;q('Close').disabled=busy;q('Cancel').disabled=busy;q('Recovery').disabled=busy;q('Version').disabled=busy;q('Keep').disabled=busy;q('Auto').disabled=busy||!live();for(const name of ['CapacityCheck','CleanPlan'])q(name).disabled=busy||!live();q('CleanApply').disabled=busy||!live()||!capacityPlan||!(capacityPlan.remove.length||capacityPlan.unused.length);
+  const b=parseBase();q('Last').textContent=b?.at?'この端末の最終同期：'+new Date(b.at).toLocaleString('ja-JP'):'この端末ではまだ同期していません。';
  }
- function clearConnection(){token='';expires=0;account=null;connectedClient='';conflict=null;q('Conflict').hidden=true;clearPlan();q('CapacityUsage').textContent='容量未確認';q('GoogleUsage').textContent='';q('Auto').checked=false;for(const name of ['HistoryResult','CapacityResult']){q(name).textContent='';q(name).hidden=true}render()}
+ function clearConnection(){token='';expires=0;account=null;connectedClient='';conflict=null;q('Conflict').hidden=true;clearPlan();q('CapacityUsage').textContent='容量未確認';q('GoogleUsage').textContent='';q('Auto').checked=false;render()}
  function loadSDK(){if(globalThis.google?.accounts?.oauth2)return Promise.resolve();if(sdkPromise)return sdkPromise;
   sdkPromise=new Promise((resolve,reject)=>{const script=document.createElement('script');script.src='https://accounts.google.com/gsi/client';script.async=true;let done=false;const end=error=>{if(done)return;done=true;clearTimeout(timer);if(error){script.remove();sdkPromise=null;reject(error)}else resolve()};const timer=setTimeout(()=>end(Error('Google認証を読み込めませんでした。通信状態を確認してください。')),20000);script.onload=()=>end(globalThis.google?.accounts?.oauth2?null:Error('Google認証を初期化できませんでした。'));script.onerror=()=>end(Error('Google認証を読み込めませんでした。'));document.head.append(script)});return sdkPromise;
  }
- function prepareSDK(){if(sdkPreparing)return;sdkPreparing=true;sdkFailed=false;render();loadSDK().then(()=>{sdkPreparing=false;render()}).catch(e=>{sdkPreparing=false;sdkFailed=true;render();if(dialog.open)status(e.message)});}
- entry.onclick=()=>{if(!adapter.available()){alert('アプリの処理が終わってから再試行してください。');return}const saved=rawGet(clientKey).trim(),published=typeof globalThis.TRPG_DRIVE_CLIENT_ID==='string'?globalThis.TRPG_DRIVE_CLIENT_ID.trim():'';q('Client').value=validClient(saved)?saved:validClient(published)?published:'';detailResult='';q('ConnectionDetails').open=!validClient(q('Client').value.trim());q('HistoryDetails').open=false;q('CapacityDetails').open=false;dialog.showModal();dialog.scrollTop=0;q('Wifi').checked=rawGet(wifiKey)==='1';restoreCapacityPrefs();render();prepareSDK();};
- q('RetrySDK').onclick=prepareSDK;
+ entry.onclick=()=>{if(!adapter.available()){alert('アプリの処理が終わってから再試行してください。');return}const saved=rawGet(clientKey).trim(),published=typeof globalThis.TRPG_DRIVE_CLIENT_ID==='string'?globalThis.TRPG_DRIVE_CLIENT_ID.trim():'';q('Client').value=validClient(saved)?saved:validClient(published)?published:'';dialog.showModal();q('Wifi').checked=rawGet(wifiKey)==='1';restoreCapacityPrefs();render();loadSDK().then(()=>{if(dialog.open)render()}).catch(e=>{if(dialog.open)status(e.message)});};
  q('Client').oninput=()=>{if(q('Client').value.trim()!==connectedClient)clearConnection();render()};
  q('Close').onclick=()=>{if(!busy)dialog.close()};dialog.addEventListener('cancel',e=>{if(busy)e.preventDefault()});
  q('Disconnect').onclick=()=>{clearConnection();status('この画面のGoogle接続を解除しました。保存データは削除していません。')};
@@ -2479,7 +2469,7 @@ function installTRPGDriveSync(adapter){
   try{const tc=google.accounts.oauth2.initTokenClient({client_id:value,scope,include_granted_scopes:false,callback:async response=>{
    if(settled)return;settled=true;
    if(response.error||!response.access_token||!String(response.scope||'').split(' ').includes(scope)){clearConnection();finish('Google認証またはドライブ権限の許可が完了していません。');return}
-   try{token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in||0)-30)*1000;const about=await apiJSON(api+'about?fields=user(permissionId,emailAddress,displayName)',{},true);if(!about.user?.permissionId)throw Error('Googleアカウントを確認できません。');account={id:about.user.permissionId,label:about.user.emailAddress||about.user.displayName||'Googleアカウント'};connectedClient=value;restoreCapacityPrefs();finish('Googleに接続しました。続けて「今すぐ同期」を押してください。')}
+   try{token=response.access_token;expires=Date.now()+Math.max(0,Number(response.expires_in||0)-30)*1000;const about=await apiJSON(api+'about?fields=user(permissionId,emailAddress,displayName)',{},true);if(!about.user?.permissionId)throw Error('Googleアカウントを確認できません。');account={id:about.user.permissionId,label:about.user.emailAddress||about.user.displayName||'Googleアカウント'};connectedClient=value;restoreCapacityPrefs();finish('接続しました。「今すぐ同期」でデータを照合できます。')}
    catch(e){clearConnection();finish(e.message)}
   },error_callback:e=>{if(settled)return;settled=true;clearConnection();finish(authError(e))}});tc.requestAccessToken({prompt:'select_account'})}catch(e){settled=true;clearConnection();finish(authError(e))}
  };
@@ -2598,7 +2588,7 @@ function installTRPGDriveSync(adapter){
   let check=await list();if(signature(check.heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');const map=assetMapOf(check);for(const a of refs){const f=map.get(a.id);if(!f||f.appProperties.hash!==a.hash||fileSize(f)!==a.size)throw Error('送信ファイルを確認できません。少し待ってから再同期してください。')}
   const manifest=jsonBlob({format:local.stream?'trpg-drive-v3':'trpg-drive-v2',app:adapter.app,fullHash:local.hash,data:split.skeleton,assets:refs}),props={trpgSyncApp:adapter.app,schema:local.stream?'3':'2',kind:'revision',hash:local.hash,manifestHash:await sha(manifest)};heads.forEach((f,i)=>props['p'+i]=f.id);
   checkStop();canCancel(false);status('同期履歴を保存中…');const file=await saveFile({name:adapter.app+'-revision-'+new Date().toISOString().replace(/[:.]/g,'-')+'.json',mimeType:JSONTYPE,parents:['appDataFolder'],appProperties:props},manifest);saveBase(file,local.hash);canCancel(true);
-  const after=await list();const msg='この端末のデータをGoogleドライブに保存しました。\nもう一方の端末でも同じアカウントで「今すぐ同期」を押してください。\n送信 '+sent+' 件・再利用 '+reused+' 件（送信量 '+sizeLabel(sentBytes+manifest.size)+'）';updateCapacity(after);
+  const after=await list();const msg='この端末のデータをGoogleドライブに保存しました。\n送信 '+sent+' 件・再利用 '+reused+' 件（送信量 '+sizeLabel(sentBytes+manifest.size)+'）';updateCapacity(after);
   if(after.heads.length>1){status(msg+'\nほかの端末も同時に保存しました。再同期して採用するデータを選んでください。');return}
   status(msg);if(getCapacityPrefs().auto)try{const plan=await makePlan(after);const result=await executeCleanup(plan);status(msg+'\n'+result)}catch(e){status(msg+'\n履歴整理は中止しました：'+e.message)}
  }
@@ -2665,8 +2655,8 @@ function installTRPGDriveSync(adapter){
   }
   checkStop();if(signature((await list()).heads)!==signature(heads))throw Error('別の端末が同期しました。もう一度同期してください。');if(!(await adapter.sameRevision(local)))throw Error('端末のデータが変更されました。もう一度同期してください。');checkStop();canCancel(false);status('受信前のデータを保護し、端末へ反映中…');await adapter.commitStream(prepared,local,ctx);const actual=await snapshot();saveBase(file,actual.hash);canCancel(true);status('クラウドのデータをこの端末に反映しました。受信前のデータは端末内に保管しました。');return actual;
  }
- function showChoice(local,listing,history=false){conflict={localHash:local.hash,heads:signature(listing.heads),history};q('Conflict').hidden=false;q('ConflictTitle').textContent=history?'クラウドの保存履歴':'残すデータを選んでください';q('ConflictText').textContent=history?'保存時点を選択すると、その時点の内容をこの端末に反映して共通データにできます。':'この端末とクラウドの登録内容が異なります。自動で結合・上書きせず停止しています。どちらの内容を共通データにするか選んでください。';const select=q('Version');select.replaceChildren();for(const f of (history?listing.all:listing.heads)){const opt=document.createElement('option');opt.value=f.id;opt.textContent=new Date(f.createdTime).toLocaleString('ja-JP')+' / '+sizeLabel(fileSize(f))+(v2(f)?'（差分参照）':'（旧形式）')+(listing.heads.some(h=>h.id===f.id)?'（最新候補）':'');select.append(opt)}q('UseRemote').disabled=!select.options.length;q('LocalChoice').hidden=history;q('UseLocal').hidden=history;q('CloudChoice').hidden=!select.options.length;status(history?'復元する保存時点を選んでください。':'どちらのデータを採用するか確認してください。');}
- async function run(fn,needsNetwork=true){if(busy)return;if(needsNetwork&&!live()){clearConnection();status('Googleに再接続してから同期してください。');return;}if(!adapter.available()){status('アプリの処理が完了してから再試行してください。');return}operationActive=true;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(true);try{if(needsNetwork)networkGate();if(globalThis.navigator?.locks?.request){await navigator.locks.request('trpg-drive-sync:'+adapter.app,{ifAvailable:true},async lock=>{if(!lock)throw Error('別のタブで同期中です。完了を待ってください。');await fn()})}else await fn()}catch(e){status(e.code==='stopped'?stopped().message:e.message||'同期に失敗しました。')}finally{operationActive=false;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(false);if(!q('Conflict').hidden)requestAnimationFrame(()=>{if(dialog.open)q('Conflict').scrollIntoView({block:'nearest'})});detailResult=''}}
+ function showChoice(local,listing,history=false){conflict={localHash:local.hash,heads:signature(listing.heads),history};q('Conflict').hidden=false;q('ConflictTitle').textContent=history?'クラウド履歴':'同期データの競合';q('ConflictText').textContent=history?'受信する保存時点を選べます。採用前のクラウド履歴も残ります。':'両端末の変更または初回データが競合しています。自動上書きは行いません。どちらを共通データにするか選んでください。';const select=q('Version');select.replaceChildren();for(const f of (history?listing.all:listing.heads)){const opt=document.createElement('option');opt.value=f.id;opt.textContent=new Date(f.createdTime).toLocaleString('ja-JP')+' / '+sizeLabel(fileSize(f))+(v2(f)?'（差分参照）':'（旧形式）')+(listing.heads.some(h=>h.id===f.id)?'（最新候補）':'');select.append(opt)}q('UseRemote').disabled=!select.options.length;q('UseLocal').hidden=history;status('採用するデータを選んでください。');}
+ async function run(fn,needsNetwork=true){if(busy)return;if(needsNetwork&&!live()){clearConnection();status('Googleに再接続してから同期してください。');return;}if(!adapter.available()){status('アプリの処理が完了してから再試行してください。');return}operationActive=true;cancelRequested=false;commitInProgress=false;q('ProgressBox').hidden=true;lock(true);try{if(needsNetwork)networkGate();if(globalThis.navigator?.locks?.request){await navigator.locks.request('trpg-drive-sync:'+adapter.app,{ifAvailable:true},async lock=>{if(!lock)throw Error('別のタブで同期中です。完了を待ってください。');await fn()})}else await fn()}catch(e){status(e.code==='stopped'?stopped().message:e.message||'同期に失敗しました。')}finally{operationActive=false;cancelRequested=false;commitInProgress=false;lock(false)}}
  q('Cancel').onclick=()=>{conflict=null;q('Conflict').hidden=true;status('同期を中止しました。')};
  q('Now').onclick=()=>run(async()=>{clearPlan();conflict=null;q('Conflict').hidden=true;status('端末データとクラウド履歴を確認中…');const local=await snapshot(),listing=await list(),heads=listing.heads,b=parseBase(),base=b?.account===account.id&&b.client===clientId?b:null;guardOwner(local);
   if(!heads.length){if(local.empty){status('この端末とクラウドにまだ登録データがありません。');return}if(base){showChoice(local,listing);q('ConflictText').textContent='以前のクラウド履歴が見つかりません。この端末のデータを再送信できます。';return}await push(local,heads);return}
@@ -2674,14 +2664,12 @@ function installTRPGDriveSync(adapter){
   if(base?.id===head.id){if(base.hash===local.hash){if(!v2(head)||(local.stream&&head.appProperties.schema!=='3')){await push(local,heads);return}status('最新のデータです。');return}await push(local,heads);return}
   const baseFile=base&&listing.all.find(f=>f.id===base.id);if(base?.hash===local.hash||(local.stream&&baseFile&&base?.schema!=='3'&&v2(baseFile)&&baseFile.appProperties.hash===base.hash&&await logicalHash(baseFile,listing)===local.hash)||(!base&&local.empty)){await pull(head,local,heads);return}showChoice(local,listing);
  });
- q('History').onclick=()=>{detailResult='HistoryResult';return run(async()=>{const local=await snapshot(),listing=await list();if(!listing.all.length){status('クラウドに保存履歴がありません。');return}showChoice(local,listing,true)})};
+ q('History').onclick=()=>run(async()=>{const local=await snapshot(),listing=await list();if(!listing.all.length){status('クラウドに保存履歴がありません。');return}showChoice(local,listing,true)});
  q('UseLocal').onclick=()=>run(async()=>{if(!conflict)return;const local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');if(!confirm('この端末のデータを共通データとしてGoogleドライブに保存しますか？ クラウドの過去履歴は容量整理まで残ります。'))return;await push(local,listing.heads);conflict=null;q('Conflict').hidden=true});
  q('UseRemote').onclick=()=>run(async()=>{if(!conflict)return;const selected=q('Version').value,local=await snapshot(),listing=await list();if(local.hash!==conflict.localHash||signature(listing.heads)!==conflict.heads)throw Error('データが変更されました。「今すぐ同期」で確認し直してください。');const file=listing.all.find(f=>f.id===selected);if(!file)throw Error('選択した保存履歴がありません。');if(!confirm('選択したクラウドデータでこの端末の登録内容を置き換え、共通データにしますか？ 受信直前の端末データは復元用に保存します。'))return;const actual=await pull(file,local,listing.heads);conflict=null;q('Conflict').hidden=true;if(listing.heads.length!==1||listing.heads[0].id!==file.id){try{await push(actual,listing.heads);status('クラウドの履歴を採用して共通データにしました。受信前のデータも端末内に残っています。')}catch(e){status('端末への受信は完了しましたが、共通データへの採用は失敗しました。'+e.message+' 再同期してください。')}}});
  q('Recovery').onclick=async()=>{if(busy)return;if(adapter.downloadRecovery){return run(async()=>{const found=await adapter.downloadRecovery({progress,checkStop});if(found){status('受信前バックアップの保存を開始しました。');return}await downloadOldRecovery()},false)}return downloadOldRecovery()};
  async function downloadOldRecovery(){try{const rec=await recovery('readonly');if(!rec){status('受信前のバックアップはまだありません。');return}const blob=new Blob([JSON.stringify(rec.data)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=adapter.app+'_同期受信前_'+rec.at.slice(0,10)+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);status('バックアップの保存を開始しました。')}catch(e){status('バックアップを保存できません：'+e.message)}}
  q('RecoveryRestore').onclick=()=>run(async()=>{if(!adapter.restoreRecovery)return;if(!confirm('受信前のデータへ戻しますか？ 現在の端末データは代わりに復元用として保管します。'))return;await adapter.restoreRecovery({sha,progress,checkStop,canCancel});status('受信前のデータへ戻しました。必要に応じて同期してください。')},false);
- for(const [names,target] of [[['CapacityCheck','CleanPlan','CleanApply'],'CapacityResult'],[['Recovery','RecoveryRestore'],'HistoryResult']])for(const name of names){const original=q(name).onclick;q(name).onclick=async()=>{if(busy)return;detailResult=target;try{return await original()}finally{detailResult=''}}}
- const nowHandler=q('Now').onclick;q('Now').onclick=()=>{detailResult='';return nowHandler()};
  setInterval(()=>{if(dialog.open&&!busy&&token&&Date.now()>=expires){clearConnection();status('Google接続の有効期限が切れました。再接続してください。')}},15000);restoreCapacityPrefs();render();
 }
 
@@ -2746,7 +2734,7 @@ async function exportRecovery(ctx){const rec=await readStore('meta',SYNC_REC_MET
 async function restorePaletteRecovery(ctx){const rec=await readStore('meta',SYNC_REC_META);if(!rec)throw Error('受信前のバックアップはまだありません。');const local=await scanPalette(ctx),s=validateState(clone(rec.state)),namespace='recovery-'+id(),prepared={state:s,refs:new Map(),mimeByHash:new Map()};ctx={...ctx,namespace};await clearOtherStage(ctx);let i=0;for(const e of s.expressions){ctx.checkStop();const blob=await readStore(SYNC_RECOVERY,e.id);if(!(blob instanceof Blob))throw Error('復元用画像がありません。');const hash=await ctx.sha(blob);prepared.refs.set(e.id,{asset:hash,mime:e.mime});prepared.mimeByHash.set(hash,e.mime);await stageBlob(ctx,{hash,size:blob.size},blob,prepared,true);ctx.progress('復元画像を準備中',++i,s.expressions.length)}ctx.checkStop();ctx.canCancel(false);try{await commitPalette(prepared,local,ctx)}finally{ctx.canCancel(true)}}
 installTRPGDriveSync({
  app:'TRPG_Palette',anchor:$('backupButton').parentElement,buttonClass:'button quiet',
- available:()=>ready&&!writeBlocked&&!settingsBusy&&!savingCount&&!importBusy,
+ available:()=>ready&&!writeBlocked&&!settingsBusy&&!savingCount&&!importBusy&&!directoryDropBusy,
  lock:on=>settingsLock(on),empty:p=>['characters','outfits','expressions','scenarios','usages','folders'].every(k=>p.state[k].length===0),
  streamSnapshot:scanPalette,readAsset:readAssetBlob,sameRevision:async local=>state.rev===local.revision&&await syncRev()===local.revision,
  prepareStream:async pack=>validateStreamPack(pack),prepareStage,getStaged:getStagedBlob,stageAsset:stageBlob,stageLegacy:stageLegacyPack,commitStream:commitPalette,
