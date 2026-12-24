@@ -874,11 +874,11 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
  :root[data-theme=dark] .character-library-card:hover .character-art-wrap{box-shadow:0 6px 18px #0004}
 }
 
-/* Expression-only folders: a compact, scrollable row with unobtrusive management. */
+/* Expression-only folders: show every folder in a compact, wrapping list. */
 .folder-panel{margin-top:13px;border-bottom:1px solid var(--line-soft);padding:0 0 10px;min-width:0}
-.folder-bar{display:flex;align-items:center;justify-content:space-between;gap:9px;min-width:0}
-.folder-list{display:flex;align-items:center;gap:5px;min-width:0;flex:1;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin;padding:3px 2px 6px}
-.folder-chip{display:inline-flex;align-items:center;gap:6px;flex:none;max-width:230px;min-height:34px;padding:5px 10px;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.3;transition:background-color .16s,border-color .16s,color .16s;white-space:nowrap}
+.folder-bar{display:flex;align-items:flex-start;justify-content:space-between;gap:9px;min-width:0}
+.folder-list{display:flex;flex-wrap:wrap;align-items:center;align-content:flex-start;justify-content:flex-start;gap:5px 6px;min-width:0;flex:1 1 0;overflow:visible;padding:3px 2px 6px}
+.folder-chip{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;min-width:0;max-width:min(230px,100%);min-height:34px;padding:5px 10px;background:transparent;border:1px solid transparent;border-radius:7px;color:var(--muted);font-size:12px;font-weight:600;line-height:1.3;transition:background-color .16s,border-color .16s,color .16s;white-space:normal;text-align:left}
 .folder-chip:hover:not(:disabled){background:var(--sub);color:var(--ink)}
 .folder-chip[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-weight:700}
 .folder-chip[draggable=true]{cursor:grab}
@@ -894,8 +894,8 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .folder-order-controls{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .folder-order-controls .button{min-height:36px}
 #folderNames{resize:vertical;min-height:94px}
-.folder-chip-label{overflow:hidden;text-overflow:ellipsis;min-width:0}
-.folder-chip-count{font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
+.folder-chip-label{min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal}
+.folder-chip-count{flex:none;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:11px;color:var(--muted)}
 .folder-chip[aria-pressed=true] .folder-chip-count{color:var(--accent-text)}
 .folder-symbol{display:block;position:relative;width:14px;height:10px;border:1.5px solid currentColor;border-radius:2px;flex:none;margin-top:2px}
 .folder-symbol:before{content:"";position:absolute;left:-1.5px;top:-4px;width:6px;height:4px;border:1.5px solid currentColor;border-bottom:0;border-radius:2px 2px 0 0;background:var(--page)}
@@ -934,7 +934,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 }
 @media(max-width:620px){
  .folder-panel{margin-top:10px;padding-bottom:5px}
- .folder-chip{min-height:42px;max-width:180px;padding:7px 9px}
+ .folder-chip{min-height:42px;max-width:min(180px,100%);padding:7px 9px}
  .folder-actions .button,.folder-actions .text-button{min-height:40px}
  .folder-move-panel{padding:8px 7px;gap:5px}
  .move-destination .button,.move-destination select,.organize-check{min-height:42px}
@@ -1115,7 +1115,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
           <div id="folderList" class="folder-list" role="group" aria-label="フォルダを選択"></div>
           <div class="folder-actions"><button id="folderAdd" class="button quiet" type="button">＋ フォルダ</button><button id="folderEdit" class="text-button" type="button" aria-label="選択中のフォルダを編集" hidden>編集</button></div>
         </div>
-        <p id="folderOrderHint" class="folder-order-hint" hidden>フォルダを左右にドラッグして並び替え</p>
+        <p id="folderOrderHint" class="folder-order-hint" hidden>フォルダをドラッグして並び替え（別の行へも移動可能）</p>
       </section>
       <div id="batchDrop" class="batch-drop"><strong>画像・複数フォルダをまとめてドロップ</strong><span id="batchDropHint">親フォルダを選んで一括読込もできます</span></div>
       <div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div>
@@ -1226,7 +1226,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   <div class="guide-text">
     <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
     <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の現在の選択カードを押すと、画像付きの一覧が開きます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
-    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダを左右にドラッグして並び替えられます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。重複する画像名には連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
+    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。重複する画像名には連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
     <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。登録時の元ファイル名（拡張子も含む）で渡します。パレット内の画像名を変更しても元ファイル名は維持されます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」で元ファイル名の画像を保存して取り込んでください。パレット内の画像名とココフォリアの差分名を一致させたい場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
@@ -1689,8 +1689,6 @@ function bindFolderDrag(chip,outfitId,key){
   event.preventDefault();event.stopPropagation();event.dataTransfer.dropEffect='move';
   for(const el of $('folderList').children)el.classList.remove('drop-before','drop-after');
   if(folderDrag.key!==key){const r=chip.getBoundingClientRect();chip.classList.add(event.clientX>=r.left+r.width/2?'drop-after':'drop-before')}
-  const list=$('folderList'),bounds=list.getBoundingClientRect();
-  if(event.clientX>bounds.right-24)list.scrollLeft+=14;else if(event.clientX<bounds.left+24)list.scrollLeft-=14
  });
  chip.addEventListener('dragleave',event=>{if(!chip.contains(event.relatedTarget))chip.classList.remove('drop-before','drop-after')});
  chip.addEventListener('drop',event=>{
@@ -1707,23 +1705,17 @@ function renderFolderBar(){
  if(!visible)return;
  const existing=outfitFolders(state,o.id),all=state.expressions.filter(e=>e.outfitId===o.id&&assetKind(e)==='expression'),counts=new Map();
  for(const e of all)counts.set(folderOf(e),(counts.get(folderOf(e))||0)+1);
- const active=folderFilter(),list=$('folderList'),before=list.scrollLeft,focused=document.activeElement?.dataset?.folderKey;
+ const active=folderFilter(),list=$('folderList'),focused=document.activeElement?.dataset?.folderKey;
  const choices=[['','すべて',all.length],[FOLDER_NONE,'未分類',counts.get('')||0],...existing.map(f=>[f.id,f.name,counts.get(f.id)||0])];
- const frag=document.createDocumentFragment();let focusTarget=null,activeChip=null;
+ const frag=document.createDocumentFragment();let focusTarget=null;
  for(const [key,label,count] of choices){
   const chip=button('','folder-chip',()=>selectFolder(key));chip.dataset.folderKey=key;chip.setAttribute('aria-pressed',String(key===active));chip.setAttribute('aria-label',label+' '+count+' 件');chip.title=label;
   if(key&&key!==FOLDER_NONE){const icon=element('span','folder-symbol');icon.setAttribute('aria-hidden','true');chip.append(icon)}
   chip.append(element('span','folder-chip-label',label),element('span','folder-chip-count',String(count)));chip.disabled=moveBusy;
   if(key&&key!==FOLDER_NONE&&existing.length>1&&folderOrderAllowed())bindFolderDrag(chip,o.id,key);
-  if(focused===key)focusTarget=chip;if(key===active)activeChip=chip;frag.append(chip);
+  if(focused===key)focusTarget=chip;frag.append(chip);
  }
- clearFolderDrag();list.replaceChildren(frag);list.scrollLeft=before;
- if(activeChip&&(list._activeFolder!==active||list._outfit!==o.id)){
-  const area=list.getBoundingClientRect(),rect=activeChip.getBoundingClientRect();
-  if(rect.right>area.right)list.scrollLeft+=rect.right-area.right+4;
-  else if(rect.left<area.left)list.scrollLeft+=rect.left-area.left-4;
- }
- list._activeFolder=active;list._outfit=o.id;
+ clearFolderDrag();list.replaceChildren(frag);
  if(focusTarget)focusTarget.focus({preventScroll:true});
  $('folderOrderHint').hidden=existing.length<2||!folderOrderAllowed();
  $('folderAdd').disabled=!ready||writeBlocked||moveBusy||importBusy||directoryDropBusy;$('folderEdit').hidden=!active||active===FOLDER_NONE;$('folderEdit').disabled=writeBlocked||moveBusy||importBusy||directoryDropBusy||folderOrderBusy;
