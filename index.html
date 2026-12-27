@@ -1045,6 +1045,91 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .pwa-settings .button{min-height:42px}
 .pwa-help{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--sub);font-size:12px;color:var(--ink)}
 .pwa-help p+p{margin-top:8px}
+
+/* Compact palette: image-first layout, secondary actions on demand. */
+#main:has(#palettePage:not([hidden])){padding-top:clamp(10px,1.5vw,20px)}
+#palettePage>.section-head{margin-bottom:6px;min-height:34px}
+#palettePage>.section-head h2{font-size:17px;line-height:1.25}
+#selectionManage{min-height:32px;padding:5px 10px;font-size:12px}
+#paletteSelection:not(.is-expanded){grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;background:var(--surface);border-radius:10px}
+#paletteSelection:not(.is-expanded) .selection-field{display:flex;flex-direction:column;gap:2px;padding:3px 6px;border:0;min-width:0}
+#paletteSelection:not(.is-expanded) .selection-field:not(:last-child){border-right:1px solid var(--line-soft)}
+#paletteSelection:not(.is-expanded) .field-heading{margin:0;min-height:0;line-height:1.3}
+#paletteSelection:not(.is-expanded) .field-heading>span{font-size:10px}
+#paletteSelection:not(.is-expanded) .field-heading .text-button,
+#paletteSelection:not(.is-expanded) .selection-total,
+#paletteSelection:not(.is-expanded) .current-thumb,
+#paletteSelection:not(.is-expanded) .selection-meta,
+#paletteSelection:not(.is-expanded) .field-footer{display:none}
+#paletteSelection:not(.is-expanded) .selection-tile{width:100%;min-height:32px;gap:3px;flex:1;padding:4px 2px;background:transparent;justify-content:space-between}
+#paletteSelection:not(.is-expanded) .selection-copy strong{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px;line-height:1.3}
+#paletteSelection:not(.is-expanded) .selection-open{font-size:0;gap:0;min-width:0;padding:0;margin:0;flex:0 0 auto}
+#paletteSelection:not(.is-expanded) .selection-open span{font-size:18px}
+#palettePage #gallerySection{margin-top:9px}
+#palettePage .asset-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+#palettePage .asset-switch{width:auto;max-width:none;flex:0 0 auto}
+#palettePage .asset-tab{min-height:34px;padding:5px 8px}
+#palettePage .asset-toolbar .search-controls{flex:1 1 130px;width:auto;min-width:105px;justify-content:stretch}
+#palettePage .asset-toolbar .search-box{max-width:none;width:100%}
+#palettePage .asset-toolbar .search-box input{min-height:34px}
+#palettePage .asset-toolbar .import-actions{flex:0 0 auto;width:auto;gap:5px;margin:0}
+#palettePage .import-actions .button,#palettePage .asset-toolbar #importTop{width:auto;min-height:34px;font-size:12px;padding:5px 9px;flex:0 0 auto}
+#palettePage .folder-panel{margin-top:6px;padding-bottom:3px}
+#palettePage .folder-list{gap:3px 4px;padding:1px 0 3px}
+#palettePage .folder-chip{min-height:31px;padding:4px 8px}
+#palettePage .folder-order-hint{display:none}
+#palettePage .batch-drop{display:none}
+#palettePage #gallerySection.drag-over .batch-drop{display:flex}
+#palettePage .gallery-status{min-height:34px;padding:5px 0 6px;gap:5px}
+#palettePage .gallery-status-left{flex:0 0 auto;gap:4px}
+#palettePage .gallery-status-right{flex:1 1 auto;justify-content:flex-end;gap:4px}
+#palettePage .gallery-status-right .button{min-height:32px;padding:4px 8px;font-size:12px;white-space:nowrap}
+#galleryOptionsToggle[aria-expanded=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+.compact-gallery-options{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;margin-bottom:7px;background:var(--surface);border:1px solid var(--line-soft);border-radius:8px}
+.compact-gallery-options label{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted);white-space:nowrap}
+.compact-gallery-options .size-control span{display:inline}
+.compact-gallery-options select{width:auto;min-height:34px;font-size:12px}
+.compact-gallery-options .drag-hint{padding:0;gap:5px;font-size:11px}
+.compact-gallery-options .transfer-progress{margin-left:auto}
+.import-status-wrap{display:flex;align-items:flex-start;gap:5px;margin:3px 0 5px;background:var(--sub);border-radius:7px}
+.import-status-wrap .import-inline-status{flex:1;margin:0;padding:6px 8px;min-width:0}
+#importStatusClose{min-height:30px;padding:2px 8px;font-size:18px}
+#palettePage .folder-move-panel{margin-bottom:7px;padding:6px 8px;gap:6px}
+#palettePage #folderSelectFiltered{min-height:34px;padding:5px 10px;font-weight:700;background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
+#palettePage #folderSelectFiltered:disabled{opacity:.5}
+@media(max-width:620px){
+ #palettePage>.section-head h2{font-size:15px}
+ #selectionManage{min-height:36px}
+ #paletteSelection:not(.is-expanded){gap:2px;padding:4px}
+ #paletteSelection:not(.is-expanded) .selection-field{padding:2px 4px}
+ #paletteSelection:not(.is-expanded) .selection-tile{min-height:38px}
+ #paletteSelection:not(.is-expanded) .selection-copy strong{font-size:13px}
+ #palettePage .asset-toolbar{gap:5px}
+ #palettePage .asset-switch{flex:1 1 auto;max-width:100%}
+ #palettePage .asset-toolbar .search-controls{order:3;flex:1 1 100%}
+ #palettePage .asset-toolbar .import-actions{flex:1 1 auto;justify-content:flex-end}
+ #palettePage .asset-tab,#palettePage .asset-toolbar .import-actions .button{min-height:40px}
+ #palettePage .asset-toolbar .search-box input{min-height:40px;font-size:16px}
+ #palettePage .folder-chip{min-height:38px}
+ #palettePage .gallery-status-right .button{min-height:38px;padding-inline:7px;font-size:11px}
+ #palettePage .gallery-status-right{flex:1 1 0}
+ .compact-gallery-options{gap:6px 10px;padding:7px}
+ .compact-gallery-options select{min-height:40px}
+ .compact-gallery-options .transfer-progress{margin-left:0}
+ #palettePage #folderSelectFiltered{min-height:42px}
+}
+
+
+/* Always-visible three-step image size switch, inline with the search field. */
+#palettePage .asset-toolbar .search-controls{min-width:min(100%,230px)}
+#palettePage .asset-toolbar .search-box{min-width:0;flex:1 1 110px}
+.density-switch{display:inline-flex;align-items:stretch;flex:0 0 auto;gap:2px;padding:3px;border:1px solid var(--line);border-radius:8px;background:var(--surface);white-space:nowrap}
+.density-switch button{display:flex;align-items:center;justify-content:center;width:34px;min-width:0;min-height:28px;padding:3px 5px;border:1px solid transparent;border-radius:5px;background:transparent;color:var(--muted);font-size:12px;font-weight:650;line-height:1;cursor:pointer}
+.density-switch button:hover:not([aria-pressed=true]){background:var(--sub);color:var(--ink)}
+.density-switch button[aria-pressed=true]{background:var(--accent-bg);border-color:var(--accent);color:var(--accent-text);font-weight:750}
+.density-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+@media(max-width:620px){.density-switch button{width:36px;min-height:36px}.density-switch{padding:2px;gap:2px}}
+
 </style>
 </head>
 <body>
@@ -1078,9 +1163,9 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   </section>
   <section id="palettePage" aria-labelledby="paletteHeading" hidden>
     <div class="section-head">
-      <div><h2 id="paletteHeading" tabindex="-1">パレット</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div>
+      <div><h2 id="paletteHeading" tabindex="-1">パレット</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div><button id="selectionManage" class="button quiet" type="button" aria-expanded="false" aria-controls="paletteSelection">登録・編集 ▾</button>
     </div>
-    <section class="selection-panel visual-selection" aria-label="キャラクター・衣装・シナリオの選択">
+    <section id="paletteSelection" class="selection-panel visual-selection" aria-label="キャラクター・衣装・シナリオの選択">
       <div class="selection-field">
         <div class="field-heading"><span id="characterFieldLabel">キャラクター <span id="characterTotal" class="selection-total"></span></span><button id="addCharacter" class="text-button" type="button">＋ 登録</button></div>
         <button id="characterPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="characterFieldLabel selectedCharacterName">
@@ -1124,8 +1209,9 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
       </div>
         <div class="search-controls">
           <label class="search-box"><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" placeholder="画像名を検索" aria-label="画像名を検索" autocomplete="off"></label>
-          <select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select>
-          <label class="size-control"><span>表示</span><select id="density" aria-label="画像サイズ"><option value="small">小</option><option value="medium" selected>中</option><option value="large">大</option></select></label>
+          <div id="density" class="density-switch" role="group" aria-label="画像の表示サイズ"><button type="button" data-density-value="small" aria-pressed="false" title="表示サイズ：小" aria-label="表示サイズ：小">小</button><button type="button" data-density-value="medium" aria-pressed="true" title="表示サイズ：中" aria-label="表示サイズ：中">中</button><button type="button" data-density-value="large" aria-pressed="false" title="表示サイズ：大" aria-label="表示サイズ：大">大</button></div>
+          
+          
         </div>
         <div id="importActions" class="import-actions" hidden><button id="importTop" type="button" class="button primary" hidden>＋ 差分を登録</button><button id="importDirectoryTop" type="button" class="button quiet" hidden><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div>
       </div>
@@ -1137,15 +1223,16 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
         <p id="folderOrderHint" class="folder-order-hint" hidden>フォルダをドラッグして並び替え（別の行へも移動可能）</p>
       </section>
       <div id="batchDrop" class="batch-drop"><strong>画像・複数フォルダをまとめてドロップ</strong><span id="batchDropHint">親フォルダを選んで一括読込もできます</span></div>
-      <div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div>
+      <div id="importStatusWrap" class="import-status-wrap" hidden><div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div><button id="importStatusClose" class="text-button" type="button" aria-label="登録のお知らせを閉じる">×</button></div>
       <div class="gallery-status">
-        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label></div>
-        <div class="gallery-status-right"><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
+        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span></div>
+        <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
+      <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
       <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
-        <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">表示中を選択</button><button id="folderSelectFiltered" class="text-button" type="button">該当全件を選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
+        <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">このページを選択</button><button id="folderSelectFiltered" class="button quiet select-all-button" type="button" title="現在のフォルダと絞り込みに該当する全ページの画像を選択">全選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
         <div id="folderMoveGroup" class="move-destination"><select id="folderMoveDestination" aria-label="移動先フォルダ"></select><button id="folderMoveSubmit" class="button quiet" type="button" disabled>移動</button></div>
         <div class="selection-end-actions"><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
       </div>
@@ -1245,8 +1332,8 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   <div class="dialog-head"><h2 id="guideTitle">操作ガイド</h2><button id="guideClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <div class="guide-text">
     <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
-    <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の現在の選択カードを押すと、画像付きの一覧が開きます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
-    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
+    <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の名前を押すと、画像付きの一覧が開きます。「登録・編集」で詳細や管理ボタンを表示でき、検索欄の横の「小・中・大」で画像サイズを切り替え、「表示設定」で並び順・表示件数・転送チェックなどを操作できます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
+    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
     <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」でパレットの設定名の画像を保存して取り込んでください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
@@ -1554,7 +1641,7 @@ function renderPalette(){
  $('paletteHeadingContext').textContent='';
  $('addScenario').disabled=!ready||writeBlocked;
  $('autoRecord').checked=prefs.autoRecord;$('autoRecord').disabled=!sc;$('autoRecordLabel').hidden=!sc;$('editScenario').hidden=!sc;$('editScenario').disabled=writeBlocked;
- $('useFilter').hidden=!sc;if(!sc)$('useFilter').value='all';
+ $('useFilterLabel').hidden=!sc;$('useFilter').hidden=!sc;if(!sc)$('useFilter').value='all';
  const label=kindLabel(prefs.assetKind),portraits=all.filter(e=>assetKind(e)==='portrait').length;
  $('portraitCount').textContent=String(portraits);$('expressionCount').textContent=String(all.length-portraits);
  $('assetSwitch').dataset.kind=prefs.assetKind;
@@ -1570,7 +1657,7 @@ function renderPalette(){
  else if(!o){$('onboardTitle').textContent='衣装を登録';$('onboardText').textContent='「'+c.name+'」の通常衣装や私服など、画像をまとめる衣装を作成します。';$('onboardAction').textContent='＋ 衣装を登録';$('onboardAction').onclick=()=>openEntity('outfit')}
  else {$('onboardTitle').textContent='表情差分を登録';$('onboardText').textContent='「'+o.name+'」に画像を追加します。複数の画像を一度に登録できます。';$('onboardAction').textContent='＋ 画像を選択';$('onboardAction').onclick=requestFiles}
  $('onboardAction').disabled=!ready||writeBlocked;$('dropFirst').hidden=!o;
- $('density').value=prefs.density;
+ syncDensityButtons();
  if(o)renderGallery();else {resetOrganize();$('folderPanel').hidden=true;$('gallery').replaceChildren();galleryVisible.clear();trimCache()}
 }
 // Registration order stays intact. Optional manual ranks live with image metadata for backups and sync.
@@ -1683,6 +1770,7 @@ function bindImageOrderCard(card,wrap,e,index,total){
 }
 
 function renderGallery(){
+ refreshGalleryOptionsLabel();
  const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
  const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
  $('galleryPageSize').value=String(size);
@@ -1755,6 +1843,21 @@ function renderHistory(){
  }list.replaceChildren(frag)
 }
 function resetFilters(){pageIndex=0;$('search').value='';$('useFilter').value='all'}
+$('selectionManage').onclick=()=>{
+ const expanded=$('paletteSelection').classList.toggle('is-expanded');
+ $('selectionManage').setAttribute('aria-expanded',String(expanded));
+ $('selectionManage').textContent=expanded?'登録・編集を閉じる ▴':'登録・編集 ▾';
+};
+$('galleryOptionsToggle').onclick=()=>{
+ const panel=$('galleryOptionsPanel'),expanded=panel.hidden;
+ panel.hidden=!expanded;
+ $('galleryOptionsToggle').setAttribute('aria-expanded',String(expanded));
+ refreshGalleryOptionsLabel();
+};
+function refreshGalleryOptionsLabel(){
+ const expanded=!$('galleryOptionsPanel').hidden,filtered=$('useFilter').value!=='all';
+ $('galleryOptionsToggle').textContent='表示設定'+(filtered?'・絞込中':'')+(expanded?' ▴':' ▾');
+}
 $('navCharacters').onclick=()=>setPage('characters');$('navPalette').onclick=()=>setPage('palette');$('navHistory').onclick=()=>{prefs.historyScenario=prefs.scenario;putPrefs();setPage('history')};$('historyGoPalette').onclick=()=>setPage('palette');
 function chooseAssetKind(kind){if(!['portrait','expression'].includes(kind)||prefs.assetKind===kind)return;resetOrganize();prefs.assetKind=kind;resetFilters();putPrefs();renderPalette();revealPaletteImages()}
 function preferAvailableKind(){const all=state.expressions.filter(e=>e.outfitId===prefs.outfit);if(all.length&&!all.some(e=>assetKind(e)===prefs.assetKind))prefs.assetKind=assetKind(all[0])}
@@ -1763,7 +1866,17 @@ $('autoRecord').onchange=()=>{prefs.autoRecord=$('autoRecord').checked;putPrefs(
 $('historyScenario').onchange=()=>{prefs.historyScenario=$('historyScenario').value;putPrefs();renderHistory()};
 $('historyCharacter').onchange=()=>{prefs.historyCharacter=$('historyCharacter').value;putPrefs();renderHistory()};
 $('search').oninput=()=>{pageIndex=0;renderGallery()};$('useFilter').onchange=()=>{pageIndex=0;renderGallery()};
-$('clearSearch').onclick=()=>{resetFilters();renderGallery()};$('density').onchange=()=>{prefs.density=$('density').value;putPrefs();$('gallery').dataset.density=prefs.density};
+$('clearSearch').onclick=()=>{resetFilters();renderGallery()};function syncDensityButtons(){
+ $('gallery').dataset.density=prefs.density;
+ for(const btn of $('density').querySelectorAll('button[data-density-value]')){
+  btn.setAttribute('aria-pressed',String(btn.dataset.densityValue===prefs.density))
+ }
+}
+function chooseDensity(value){
+ if(!['small','medium','large'].includes(value))return;
+ prefs.density=value;syncDensityButtons();putPrefs()
+}
+for(const btn of $('density').querySelectorAll('button[data-density-value]'))btn.onclick=()=>chooseDensity(btn.dataset.densityValue);
 $('galleryPageSize').onchange=()=>{const old=prefs.galleryPageSize;prefs.galleryPageSize=validPageSize($('galleryPageSize').value,GALLERY_PAGE_SIZES,60);pageIndex=Math.floor(pageIndex*old/prefs.galleryPageSize);putPrefs();renderGallery();revealPaletteImages()};
 $('prevPage').onclick=()=>{pageIndex--;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};$('nextPage').onclick=()=>{pageIndex++;renderGallery();revealPaletteImages();$('gallerySection').scrollIntoView({block:'start'})};
 async function askConfirm(message,action='削除する'){
@@ -1867,8 +1980,11 @@ function renderMovePanel(){
  const choices=[[FOLDER_CHOOSE,'移動先を選択'],...folderChoices(organizeScope)];
  setOptions(dest,choices,choices.some(([key])=>key===value)?value:FOLDER_CHOOSE);
  $('folderMoveCount').textContent=moveSelection.size+' 件選択';
- $('folderSelectAll').disabled=moveBusy||writeBlocked||!galleryVisible.size;
- $('folderSelectFiltered').hidden=eligible.length<=galleryVisible.size;$('folderSelectFiltered').disabled=moveBusy||writeBlocked||!eligible.length;
+ $('folderSelectAll').hidden=eligible.length<=galleryVisible.size;
+ $('folderSelectAll').disabled=moveBusy||writeBlocked||!galleryVisible.size||[...galleryVisible].every(key=>moveSelection.has(key));
+ $('folderSelectFiltered').hidden=false;
+ $('folderSelectFiltered').textContent='全選択 ('+eligible.length+')';
+ $('folderSelectFiltered').disabled=moveBusy||writeBlocked||!eligible.length||eligible.every(e=>moveSelection.has(e.id));
  $('folderDeselectAll').disabled=moveBusy||writeBlocked||!moveSelection.size;
  $('bulkDelete').textContent=moveSelection.size?'削除 ('+moveSelection.size+')':'削除';$('bulkDelete').disabled=moveBusy||writeBlocked||!moveSelection.size;
  dest.disabled=moveBusy||writeBlocked;$('folderMoveDone').disabled=moveBusy;
@@ -1877,8 +1993,8 @@ function renderMovePanel(){
 function toggleOrganize(){if(!ready||!currentOutfit()||writeBlocked||moveBusy||imageOrderMode||imageOrderBusy)return;if(organizeScope){resetOrganize()}else{if(!filteredExpressions().length)return;organizeScope=prefs.outfit;organizeKind=prefs.assetKind;moveSelection.clear();$('folderMoveDestination').value=FOLDER_CHOOSE}renderGallery()}
 $('folderOrganize').onclick=toggleOrganize;
 $('folderMoveDone').onclick=()=>{resetOrganize();renderGallery()};
-$('folderSelectAll').onclick=()=>{if(moveBusy||!organizeScope)return;for(const key of galleryVisible)moveSelection.add(key);renderGallery()};
-$('folderSelectFiltered').onclick=()=>{if(moveBusy||!organizeScope)return;for(const e of filteredExpressions())moveSelection.add(e.id);renderGallery()};
+$('folderSelectAll').onclick=()=>{if(moveBusy||writeBlocked||organizeScope!==prefs.outfit||organizeKind!==prefs.assetKind)return;for(const key of galleryVisible)moveSelection.add(key);renderGallery()};
+$('folderSelectFiltered').onclick=()=>{if(moveBusy||writeBlocked||organizeScope!==prefs.outfit||organizeKind!==prefs.assetKind)return;for(const e of filteredExpressions())moveSelection.add(e.id);renderGallery()};
 $('folderDeselectAll').onclick=()=>{if(moveBusy)return;moveSelection.clear();renderGallery()};
 $('folderMoveDestination').onchange=renderMovePanel;
 $('folderMoveSubmit').onclick=async()=>{
@@ -2062,8 +2178,9 @@ function updateImportControls(){
  for(const key of ['importTop','emptyAssetAdd','importDirectoryTop','emptyDirectoryAdd'])$(key).disabled=blocked;
 }
 function importStatus(message,error=false){
- const el=$('importInlineStatus');el.textContent=message;el.dataset.error=String(error);el.hidden=!message
+ const el=$('importInlineStatus');el.textContent=message;el.dataset.error=String(error);el.hidden=!message;$('importStatusWrap').hidden=!message
 }
+$('importStatusClose').onclick=()=>{$('importStatusWrap').hidden=true;};
 function requestImport(directory){
  if(importBusy||directoryDropBusy){notify('登録処理中です。少しお待ちください。');return}
  if(!ready||writeBlocked||settingsBusy||!currentOutfit())return;
