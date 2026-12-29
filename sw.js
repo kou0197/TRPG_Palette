@@ -1,6 +1,6 @@
 'use strict';
 // Increment this version when publishing a new package.
-const VERSION = '2026-12-29-v2';
+const VERSION = '2026-12-29-named-image-v1';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'expression-palette-pwa:' + SCOPE.href + '|';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
