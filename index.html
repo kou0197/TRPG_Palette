@@ -1130,6 +1130,12 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .density-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:620px){.density-switch button{width:36px;min-height:36px}.density-switch{padding:2px;gap:2px}}
 
+
+/* The preview is not a native drag source; the containing surface provides
+   the explicitly named File payload. */
+.card-image[draggable=true],#detailTransferSurface{cursor:grab;user-select:none;-webkit-user-select:none}
+.card-image[draggable=true]:active,#detailTransferSurface:active{cursor:grabbing}
+.card-image img[draggable=false],#detailImage{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -1294,7 +1300,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <dialog id="detailDialog" class="wide-dialog detail-dialog" aria-labelledby="detailTitle">
   <div class="dialog-head"><div><h2 id="detailTitle"></h2><p id="detailPath" class="subtle"></p></div><button id="detailClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <div class="detail-layout">
-    <div class="detail-image checker"><img id="detailImage" alt="" draggable="true"></div>
+    <div id="detailTransferSurface" class="detail-image checker" draggable="true"><img id="detailImage" alt="" draggable="false"></div>
     <div class="detail-side">
       <form id="renameForm">
         <label class="form-field"><span>画像名</span><input id="detailName" type="text" maxlength="100" required autocomplete="off"></label>
@@ -1304,7 +1310,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
         <p id="detailError" class="error" role="alert"></p>
         <button id="renameSubmit" class="button quiet" type="submit">変更を保存</button>
       </form>
-      <div class="detail-buttons"><button id="detailCopy" class="button primary" type="button">@付きの名前をコピー</button><button id="detailCopyName" class="button quiet" type="button">名前のみコピー</button><button id="detailDownload" class="button quiet" type="button">画像を保存</button></div>
+      <div class="detail-buttons"><button id="detailCopy" class="button primary" type="button">@付きの名前をコピー</button><button id="detailCopyName" class="button quiet" type="button">名前のみコピー</button><button id="detailDownload" class="button quiet" type="button">名前付き画像を保存</button></div>
       <button id="detailTransferMark" type="button" class="button quiet" aria-pressed="false">○ 転送チェックを付ける</button>
       <p id="detailStatus" class="subtle" role="status"></p>
       <section class="cover-settings" aria-labelledby="coverSettingsTitle">
@@ -1334,7 +1340,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
     <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の名前を押すと、画像付きの一覧が開きます。「登録・編集」で詳細や管理ボタンを表示でき、検索欄の横の「小・中・大」で画像サイズを切り替え、「表示設定」で並び順・表示件数・転送チェックなどを操作できます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
     <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
-    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>その場合はカードの「詳細」から「画像を保存」でパレットの設定名の画像を保存して取り込んでください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
+    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
     <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
@@ -1799,7 +1805,7 @@ function renderGallery(){
 }
 function buildCard(e,scId,index=0,total=1){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
- card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：パレットの設定名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
+ card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=false;img.title=uploadName(e)+'：パレットの設定名で転送';
  wrap.append(img,placeholder);card.append(wrap);
  const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
  if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
@@ -1818,6 +1824,9 @@ function buildCard(e,scId,index=0,total=1){
   input.onchange=update;img.draggable=false;wrap.onclick=()=>{if(!input.disabled){input.checked=!input.checked;update()}};wrap.classList.add('selectable-image');
   card.classList.toggle('is-picked',input.checked);body.append(name,check);card.append(body);return card
  }
+ // Drag a non-image surface, not the browser's native blob-URL image.
+ wrap.draggable=true;wrap.title=uploadName(e)+'：パレットの設定名で転送';
+ wrap.ondragstart=event=>transferDrag(event,e.id);wrap.ondragend=finishTransferDrag;
  const mark=button('','transfer-mark',()=>setTransferChecked(e.id,!isTransferChecked(e.id)));mark.dataset.focus=e.id+':transfer';mark.draggable=false;renderTransferMark(mark,e);wrap.append(mark);card.classList.toggle('transfer-checked',isTransferChecked(e.id));
  const actions=element('div','card-actions');
  const copy=button('コピー','button card-copy',()=>copyExpression(e.id));
@@ -2289,13 +2298,31 @@ function transferDrag(event,expressionId){
  clearTransferDrag();
  const e=expressionBy(state,expressionId),entry=cache.get(expressionId),dt=event.dataTransfer;
  if(!e||!entry||!dt){event.preventDefault();notify('画像の読み込み後にドラッグしてください。');return}
- try{const file=new File([entry.blob],uploadName(e),{type:e.mime});let added=false,download=false;dt.effectAllowed='copy';try{dt.clearData()}catch{}
-  try{added=!!dt.items?.add(file)}catch{}
-  try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);download=true}catch{}
-  // Do not offer a bare blob URL: a receiving site could use its generated URL as the filename.
-  if(!added&&!download){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の画像保存を利用してください。');return}
+ try{
+  // The original bytes are unchanged; create a new File with the CURRENT
+  // editable name. Never expose the preview blob URL as an image/URI drag.
+  const file=new File([entry.blob],uploadName(e),{type:e.mime});
+  dt.effectAllowed='copy';
+  try{dt.clearData()}catch{}
+  try{dt.items?.clear()}catch{}
+  // Prefer a single named File. Supplying both a file and a URL can cause
+  // receivers to choose the URL and invent an identifier-based filename.
+  let added=false;
+  try{const item=dt.items?.add(file);added=!!item&&item.kind==='file'&&item.getAsFile()?.name===file.name}catch{}
+  if(!added){
+   // Older browsers may only support the Chromium DownloadURL format.
+   // Remove any partial file item first, and preserve the explicit filename.
+   try{dt.items?.clear()}catch{}
+   try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);added=true}catch{}
+  }
+  if(!added){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の名前付き画像保存を利用してください。');return}
+  // Retain the visual image while the drag payload is produced by the div.
+  const preview=event.currentTarget?.querySelector('img');
+  if(preview&&typeof dt.setDragImage==='function'){
+   try{dt.setDragImage(preview,Math.round(preview.clientWidth/2),Math.round(preview.clientHeight/2))}catch{}
+  }
   cardDragActive=true;cardDragId=expressionId;
- }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から画像を保存してください。')}
+ }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から名前付き画像を保存してください。')}
 }
 document.addEventListener('dragover',event=>{if(!folderDrag&&!imageOrderDrag&&!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
 document.addEventListener('dragleave',event=>{if(!event.relatedTarget)$('gallerySection').classList.remove('drag-over')});
@@ -2385,7 +2412,7 @@ async function openDetail(key){
  try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
 }
 $('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
-$('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=finishTransferDrag;
+$('detailTransferSurface').ondragstart=event=>transferDrag(event,detailId);$('detailTransferSurface').ondragend=finishTransferDrag;
 $('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
 $('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
 function setDetailFolder(e){
