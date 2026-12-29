@@ -1130,12 +1130,6 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .density-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:620px){.density-switch button{width:36px;min-height:36px}.density-switch{padding:2px;gap:2px}}
 
-
-/* The preview is not a native drag source; the containing surface provides
-   the explicitly named File payload. */
-.card-image[draggable=true],#detailTransferSurface{cursor:grab;user-select:none;-webkit-user-select:none}
-.card-image[draggable=true]:active,#detailTransferSurface:active{cursor:grabbing}
-.card-image img[draggable=false],#detailImage{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -1300,7 +1294,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 <dialog id="detailDialog" class="wide-dialog detail-dialog" aria-labelledby="detailTitle">
   <div class="dialog-head"><div><h2 id="detailTitle"></h2><p id="detailPath" class="subtle"></p></div><button id="detailClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <div class="detail-layout">
-    <div id="detailTransferSurface" class="detail-image checker" draggable="true"><img id="detailImage" alt="" draggable="false"></div>
+    <div class="detail-image checker"><img id="detailImage" alt="" draggable="true"></div>
     <div class="detail-side">
       <form id="renameForm">
         <label class="form-field"><span>画像名</span><input id="detailName" type="text" maxlength="100" required autocomplete="off"></label>
@@ -1805,7 +1799,7 @@ function renderGallery(){
 }
 function buildCard(e,scId,index=0,total=1){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
- card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=false;img.title=uploadName(e)+'：パレットの設定名で転送';
+ card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：パレットの設定名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
  wrap.append(img,placeholder);card.append(wrap);
  const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
  if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
@@ -1824,9 +1818,6 @@ function buildCard(e,scId,index=0,total=1){
   input.onchange=update;img.draggable=false;wrap.onclick=()=>{if(!input.disabled){input.checked=!input.checked;update()}};wrap.classList.add('selectable-image');
   card.classList.toggle('is-picked',input.checked);body.append(name,check);card.append(body);return card
  }
- // Drag a non-image surface, not the browser's native blob-URL image.
- wrap.draggable=true;wrap.title=uploadName(e)+'：パレットの設定名で転送';
- wrap.ondragstart=event=>transferDrag(event,e.id);wrap.ondragend=finishTransferDrag;
  const mark=button('','transfer-mark',()=>setTransferChecked(e.id,!isTransferChecked(e.id)));mark.dataset.focus=e.id+':transfer';mark.draggable=false;renderTransferMark(mark,e);wrap.append(mark);card.classList.toggle('transfer-checked',isTransferChecked(e.id));
  const actions=element('div','card-actions');
  const copy=button('コピー','button card-copy',()=>copyExpression(e.id));
@@ -2298,31 +2289,13 @@ function transferDrag(event,expressionId){
  clearTransferDrag();
  const e=expressionBy(state,expressionId),entry=cache.get(expressionId),dt=event.dataTransfer;
  if(!e||!entry||!dt){event.preventDefault();notify('画像の読み込み後にドラッグしてください。');return}
- try{
-  // The original bytes are unchanged; create a new File with the CURRENT
-  // editable name. Never expose the preview blob URL as an image/URI drag.
-  const file=new File([entry.blob],uploadName(e),{type:e.mime});
-  dt.effectAllowed='copy';
-  try{dt.clearData()}catch{}
-  try{dt.items?.clear()}catch{}
-  // Prefer a single named File. Supplying both a file and a URL can cause
-  // receivers to choose the URL and invent an identifier-based filename.
-  let added=false;
-  try{const item=dt.items?.add(file);added=!!item&&item.kind==='file'&&item.getAsFile()?.name===file.name}catch{}
-  if(!added){
-   // Older browsers may only support the Chromium DownloadURL format.
-   // Remove any partial file item first, and preserve the explicit filename.
-   try{dt.items?.clear()}catch{}
-   try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);added=true}catch{}
-  }
-  if(!added){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の名前付き画像保存を利用してください。');return}
-  // Retain the visual image while the drag payload is produced by the div.
-  const preview=event.currentTarget?.querySelector('img');
-  if(preview&&typeof dt.setDragImage==='function'){
-   try{dt.setDragImage(preview,Math.round(preview.clientWidth/2),Math.round(preview.clientHeight/2))}catch{}
-  }
+ try{const file=new File([entry.blob],uploadName(e),{type:e.mime});let added=false,download=false;dt.effectAllowed='copy';try{dt.clearData()}catch{}
+  try{added=!!dt.items?.add(file)}catch{}
+  try{dt.setData('DownloadURL',e.mime+':'+file.name+':'+entry.url);download=true}catch{}
+  // Do not offer a bare blob URL: a receiving site could use its generated URL as the filename.
+  if(!added&&!download){event.preventDefault();notify('ドラッグ転送に対応していません。「詳細」の画像保存を利用してください。');return}
   cardDragActive=true;cardDragId=expressionId;
- }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から名前付き画像を保存してください。')}
+ }catch(err){event.preventDefault();notify('画像を転送できません。「詳細」から画像を保存してください。')}
 }
 document.addEventListener('dragover',event=>{if(!folderDrag&&!imageOrderDrag&&!cardDragActive&&Array.from(event.dataTransfer?.types||[]).includes('Files')){event.preventDefault();if(page==='palette'&&currentOutfit()&&!document.querySelector('dialog[open]'))$('gallerySection').classList.add('drag-over')}});
 document.addEventListener('dragleave',event=>{if(!event.relatedTarget)$('gallerySection').classList.remove('drag-over')});
@@ -2412,7 +2385,7 @@ async function openDetail(key){
  try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
 }
 $('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
-$('detailTransferSurface').ondragstart=event=>transferDrag(event,detailId);$('detailTransferSurface').ondragend=finishTransferDrag;
+$('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=finishTransferDrag;
 $('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
 $('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
 function setDetailFolder(e){
