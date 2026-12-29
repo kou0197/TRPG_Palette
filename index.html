@@ -1130,13 +1130,145 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
 .density-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 @media(max-width:620px){.density-switch button{width:36px;min-height:36px}.density-switch{padding:2px;gap:2px}}
 
+/* Independent CCFOLIA integration: does not alter existing transfer styles. */
+#ccLinkDialog{width:min(870px,calc(100vw - 20px))}
+#ccPickDialog{width:min(690px,calc(100vw - 20px))}
+.cc-heading-actions{display:flex;gap:6px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+#ccOpen{color:var(--accent-text);border-color:var(--accent);background:var(--accent-bg)}
+.cc-panel{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:14px;display:grid;gap:12px;min-width:0}
+.cc-panel h3{font-size:16px}
+.cc-line{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cc-line>button:last-child{margin-left:auto}
+.cc-count{margin-left:auto;color:var(--accent-text);font-weight:700}
+#ccProgress{width:100%;height:10px;accent-color:var(--accent)}
+#ccImportHelp{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--sub)}
+#ccImportHelp[open]>*:not(summary){margin-top:10px}
+#ccImportHelp summary{font-weight:700;cursor:pointer}
+.cc-steps{font-size:13px;padding-left:23px;margin-bottom:0}
+.cc-steps li+li{margin-top:5px}
+.cc-panel textarea{resize:vertical;font-family:inherit;min-height:65px}
+.cc-tools>label{flex:1 1 145px;min-width:0;font-size:12px;color:var(--muted);display:grid;gap:4px}
+.cc-status{font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--accent-text)}
+.cc-status.error{color:var(--danger)}
+.cc-list-legend,.cc-row{display:grid;grid-template-columns:38px minmax(0,1fr) minmax(0,1fr) minmax(102px,auto);gap:8px;align-items:center}
+.cc-list-legend{font-size:11px;color:var(--muted);padding-inline:6px}
+.cc-rows{max-height:48dvh;overflow-y:auto;overflow-x:hidden;border:1px solid var(--line);border-radius:9px;min-height:60px}
+.cc-row{padding:8px 6px;border-bottom:1px solid var(--line-soft)}
+.cc-row:last-child{border-bottom:none}
+.cc-row>input{justify-self:center}
+.cc-image-cell{display:flex;align-items:center;gap:7px;min-width:0}
+.cc-image-cell>div:last-child{min-width:0;overflow-wrap:anywhere;font-size:12px}
+.cc-thumb{display:grid;place-items:center;flex:none;width:58px;height:70px;overflow:hidden;border-radius:6px;background:var(--sub);border:1px solid var(--line-soft);color:var(--muted);font-size:10px;text-align:center}
+.cc-thumb img{display:block;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain}
+.cc-thumb.big{width:88px;height:100px}
+.cc-row-actions{display:grid;gap:5px;justify-items:start}
+.cc-row-actions .button{white-space:normal;min-height:30px;padding:4px 7px;font-size:12px}
+.cc-linked{color:var(--success);font-weight:700;font-size:12px}
+.cc-pending{color:var(--accent-text);font-size:12px;font-weight:700}
+.cc-pick-local{display:flex;align-items:center;gap:12px;margin-bottom:12px;color:var(--muted);font-size:12px}
+.cc-pick-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(95px,1fr));gap:8px;margin:12px 0;max-height:40dvh;overflow:auto}
+.cc-pick-item{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;border:1px solid var(--line);background:var(--sub);border-radius:8px;color:var(--ink);text-align:center;overflow:hidden;overflow-wrap:anywhere;font-size:11px}
+.cc-pick-item .cc-thumb{width:100%;height:100px}
+.cc-pick-item:hover{border-color:var(--accent)}
+.cc-copy{width:100%;white-space:normal}
+@media(max-width:600px){
+ .cc-heading-actions .button{font-size:11px;padding-inline:7px;min-height:36px}
+ .cc-panel{padding:10px;gap:10px}
+ .cc-list-legend,.cc-row{grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) minmax(68px,auto);gap:5px}
+ .cc-image-cell{flex-direction:column;align-items:flex-start}
+ .cc-row-actions .button{font-size:11px;padding:4px 5px;min-height:36px;max-width:90px}
+ .cc-thumb{width:52px;height:60px}
+ .cc-line .button{white-space:normal}
+ .cc-rows{max-height:54dvh}
+}
 
-#namedExportFiltered,#namedExportSelected{white-space:normal;font-size:12px;min-height:36px}
-.selection-end-actions{flex-wrap:wrap}
-@media(pointer:coarse){#namedExportFiltered,#namedExportSelected{min-height:44px}}
+/* CCFOLIA: separate the everyday export workflow from initial URL setup. */
+#ccLinkDialog[open]{width:min(900px,calc(100vw - 20px));height:min(850px,calc(100dvh - 24px));display:flex;flex-direction:column;gap:12px;overflow:hidden;padding:18px}
+#ccLinkDialog .dialog-head{margin:0;flex:none;align-items:center}
+#ccLinkDialog .dialog-head .subtle{line-height:1.35}
+.cc-nav{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:4px;border:1px solid var(--line);border-radius:12px;background:var(--sub);flex:none}
+.cc-nav button{display:flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:8px;color:var(--muted);background:transparent;padding:10px 8px;min-height:45px;font-weight:700}
+.cc-nav button[aria-pressed=true]{color:var(--accent-text);background:var(--surface);box-shadow:0 0 0 1px var(--accent)}
+.cc-nav small{font-size:11px;font-weight:550;white-space:nowrap}
+.cc-body{min-height:0;flex:1;overflow:auto;overscroll-behavior:contain;padding:1px 4px 4px 1px;scrollbar-gutter:stable}
+.cc-view{display:grid;gap:13px;min-width:0}
+.cc-overview{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 12px;align-items:center;padding:13px 15px;border-radius:12px;background:var(--accent-bg);color:var(--accent-text);border:1px solid var(--line)}
+.cc-overview-label{font-size:12px;font-weight:700}
+.cc-overview-number{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.cc-overview-number strong{font-size:31px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.cc-overview-number span{font-size:13px}
+.cc-overview-side{display:grid;gap:5px;justify-items:end;text-align:right}
+.cc-overview-side .cc-count{font-size:12px}
+.cc-overview progress{grid-column:1/-1;margin-top:2px}
+.cc-notice{border-left:3px solid var(--accent);background:var(--sub);border-radius:6px;padding:9px 11px;font-size:12px;color:var(--ink)}
+.cc-output-tools{margin-top:0}
+.cc-tools select,.cc-tools input{min-height:39px}
+.cc-selection-toolbar,.cc-link-toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:space-between}
+.cc-selection-actions{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.cc-selection-actions .button{font-size:12px;min-height:33px;padding:5px 9px}
+.cc-check{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:12px;cursor:pointer;line-height:1.4}
+.cc-check input{flex:none}
+.cc-grid-caption{justify-content:space-between;gap:5px}
+.cc-out-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;min-width:0;max-height:390px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:3px;border-radius:9px}
+.cc-out-grid .empty-small{grid-column:1/-1;margin:0;padding:20px;text-align:center}
+.cc-out-card{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;overflow:hidden;align-items:stretch;padding:6px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);text-align:left;cursor:pointer}
+.cc-out-card:hover{border-color:var(--accent)}
+.cc-out-card[aria-pressed=true]{border-color:var(--accent);background:var(--accent-bg);box-shadow:inset 0 0 0 1px var(--accent)}
+.cc-out-card .cc-thumb{width:100%;height:99px;border-radius:6px}
+.cc-out-mark{position:absolute;top:10px;right:10px;display:grid;place-items:center;width:23px;height:23px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:14px;font-weight:750;color:transparent;z-index:1}
+.cc-out-card[aria-pressed=true] .cc-out-mark{background:var(--accent);border-color:var(--accent);color:#fff}
+:root[data-theme=dark] .cc-out-card[aria-pressed=true] .cc-out-mark{color:var(--page)}
+.cc-out-order{position:absolute;top:10px;left:10px;z-index:2;min-width:23px;height:23px;padding:0 5px;display:grid;place-items:center;border-radius:6px;background:var(--ink);color:var(--surface);font-size:11px;font-weight:750;font-variant-numeric:tabular-nums}
+.cc-order-options{display:flex;align-items:center;gap:7px 14px;flex-wrap:wrap}
+.cc-order-options .cc-check{white-space:normal}
+.cc-order-options .subtle{font-size:11px;flex:1 1 200px}
+.cc-out-name{font-size:12px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-out-folder{color:var(--muted);font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cc-config{display:grid;gap:8px;padding-top:9px;border-top:1px solid var(--line)}
+.cc-config .form-field{margin:0}
+.cc-details{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:10px 12px}
+.cc-details summary{display:flex;gap:8px;align-items:center;cursor:pointer;font-weight:700;list-style:none}
+.cc-details summary::-webkit-details-marker{display:none}
+.cc-details summary::after{content:'›';font-size:20px;color:var(--muted);line-height:1;margin-left:auto;flex:none}
+.cc-details[open] summary::after{transform:rotate(90deg)}
+.cc-details[open] > :not(summary){margin-top:10px}
+.cc-details-badge{font-size:11px;color:var(--muted);font-weight:550}
+.cc-details textarea{resize:vertical}
+.cc-link-toolbar .subtle{flex:1 1 170px}
+.cc-list-legend,.cc-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(100px,auto);gap:8px}
+.cc-row{padding:9px}
+.cc-rows{max-height:none}
+.cc-footer{flex:none;display:grid;gap:7px;padding-top:11px;border-top:1px solid var(--line);background:var(--surface)}
+.cc-footer .cc-status{line-height:1.4;font-weight:650}
+.cc-footer .cc-copy{min-height:46px}
+.cc-footer .subtle{text-align:center;line-height:1.4}
+.cc-footer-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cc-footer .button{white-space:normal}
+#ccCopyMessage.cc-copied{color:var(--success);font-weight:700}
+#ccImportStatus:empty{display:none}
+@media(max-width:600px){
+ #ccLinkDialog[open]{height:calc(100dvh - 12px);max-height:calc(100dvh - 12px);width:calc(100vw - 12px);max-width:calc(100vw - 12px);padding:12px;gap:9px}
+ .cc-nav button{flex-direction:column;gap:2px;min-height:44px;padding:5px;font-size:13px;line-height:1.25}
+ .cc-nav small{font-size:10px}
+ .cc-view{gap:11px}
+ .cc-overview{padding:10px 12px;gap:6px}
+ .cc-overview-number strong{font-size:28px}
+ .cc-overview-side .button{min-height:33px;font-size:12px}
+ .cc-body{padding-right:2px}
+ .cc-out-grid{grid-template-columns:repeat(auto-fill,minmax(86px,1fr));max-height:310px;gap:6px}
+ .cc-out-card{padding:4px;gap:3px}
+ .cc-out-card .cc-thumb{height:87px}
+ .cc-out-name{font-size:11px}
+ .cc-out-mark{top:7px;right:7px;width:21px;height:21px}
+ .cc-out-order{top:7px;left:7px;height:21px;min-width:21px}
+ .cc-list-legend,.cc-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(72px,auto);gap:5px}
+ .cc-row{padding:7px}
+ .cc-row .cc-thumb{width:58px;height:72px}
+ .cc-footer{gap:6px;padding-top:8px}
+ .cc-footer .cc-status{font-size:12px}
+ .cc-selection-actions .button{min-height:36px}
+}
 
-.named-drag-option input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
-#namedDragStatus{font-size:11px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -1170,7 +1302,7 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
   </section>
   <section id="palettePage" aria-labelledby="paletteHeading" hidden>
     <div class="section-head">
-      <div><h2 id="paletteHeading" tabindex="-1">パレット</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div><button id="selectionManage" class="button quiet" type="button" aria-expanded="false" aria-controls="paletteSelection">登録・編集 ▾</button>
+      <div><h2 id="paletteHeading" tabindex="-1">パレット</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div><div class="cc-heading-actions"><button id="ccOpen" class="button quiet" type="button" hidden>ココフォリア連携</button><button id="selectionManage" class="button quiet" type="button" aria-expanded="false" aria-controls="paletteSelection">登録・編集 ▾</button></div>
     </div>
     <section id="paletteSelection" class="selection-panel visual-selection" aria-label="キャラクター・衣装・シナリオの選択">
       <div class="selection-field">
@@ -1235,13 +1367,13 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
         <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span></div>
         <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
-      <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="namedExportFiltered" class="button quiet" type="button" title="現在の絞り込みの全ページを、登録名付き画像でZIP保存">名前付き一括保存</button><label class="named-drag-option"><input id="namedDragEnabled" type="checkbox" checked> 名前付き直接転送（試験）</label><span id="namedDragStatus" role="status" aria-live="polite"></span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
+      <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
       <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
         <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">このページを選択</button><button id="folderSelectFiltered" class="button quiet select-all-button" type="button" title="現在のフォルダと絞り込みに該当する全ページの画像を選択">全選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
         <div id="folderMoveGroup" class="move-destination"><select id="folderMoveDestination" aria-label="移動先フォルダ"></select><button id="folderMoveSubmit" class="button quiet" type="button" disabled>移動</button></div>
-        <div class="selection-end-actions"><button id="namedExportSelected" class="button quiet" type="button" disabled>名前付き保存</button><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
+        <div class="selection-end-actions"><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
       </div>
       <div id="gallery" class="gallery" data-density="medium" aria-label="画像一覧"></div>
       <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span></div>
@@ -1341,12 +1473,114 @@ dialog[open]::backdrop{animation:backdropAppear .18s ease-out}
     <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
     <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の名前を押すと、画像付きの一覧が開きます。「登録・編集」で詳細や管理ボタンを表示でき、検索欄の横の「小・中・大」で画像サイズを切り替え、「表示設定」で並び順・表示件数・転送チェックなどを操作できます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
     <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
-    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。「名前付き直接転送（試験）」は公開URLでPWA更新後に利用できる、登録名付きローカル画像URLの転送方式です。直接転送できない場合は表示設定でOFFにして通常方式へ戻せます。ブラウザやココフォリアによってタイトルの反映は異なります。</p><p>直接転送後に数字・英字の画像名になった場合は、「表示設定」の「名前付き一括保存」で現在の絞り込みの全ページをZIP保存できます。「選択」モードの「名前付き保存」では選択中の画像だけ保存できます。ZIPを展開し、画像をココフォリアへドロップしてください。1枚の場合は詳細の「名前付き画像を保存」も利用できます。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
+    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
+    <h3>ココフォリア連携</h3><p>パレット上部の「ココフォリア連携」には「駒をコピー」と「画像を連携」の2つの画面があります。初回は「画像を連携」でココフォリアへ登録した画像の情報をブックマークレットから取り込み、左右の候補を見比べて承認・保存します。次回は「駒をコピー」が開き、連携済みの表情差分が初期選択されます。画像を押すと選択・解除でき、未連携の画像は出力一覧から除外されます。「出力順」でパレットの並び順や手動順・名前順などを選択できます。「フォルダの並び順でまとめる」を有効にすると、立ち絵・未分類・登録済みフォルダの並び順でまとめ、各グループ内を指定順で出力します。画像に表示される番号は今回追加する差分の順番です。基本立ち絵は任意で、指定しない場合も選択した表情差分だけを出力できます。いあきゃらの駒データを貼り付けると、画像以外の設定も保持できます。「駒データを保存」で次回以降の出力にも使用できます。画像URLと保存した駒データはバックアップとGoogleドライブ同期に含まれます。URLが無効になった場合は再紐付けしてください。差分の出力は使用履歴・転送チェックには記録されません。</p>
     <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
     <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
     <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
   </div>
 </dialog>
+<dialog id="ccLinkDialog" class="wide-dialog" aria-labelledby="ccLinkTitle">
+  <div class="dialog-head">
+    <div><h2 id="ccLinkTitle">ココフォリア連携</h2><p id="ccContext" class="subtle"></p></div>
+    <button id="ccClose" type="button" class="icon-button" aria-label="閉じる">×</button>
+  </div>
+  <nav class="cc-nav" aria-label="ココフォリア連携の操作">
+    <button id="ccTabOutput" type="button" aria-pressed="true" aria-controls="ccOutputPanel"><span>駒をコピー</span><small id="ccTabOutputCount">0枚選択</small></button>
+    <button id="ccTabLink" type="button" aria-pressed="false" aria-controls="ccLinkPanel"><span>画像を連携</span><small id="ccTabLinkCount">0 / 0枚</small></button>
+  </nav>
+  <div id="ccBody" class="cc-body">
+    <section id="ccOutputPanel" class="cc-view" aria-labelledby="ccTabOutput">
+      <div class="cc-overview">
+        <div><span class="cc-overview-label">出力する画像</span><div class="cc-overview-number"><strong id="ccSelectedCount">0</strong><span>枚選択中</span></div></div>
+        <div class="cc-overview-side"><span id="ccOutputLinked" class="cc-linked"></span><button id="ccGoLink" class="button small quiet" type="button">画像を連携する</button></div>
+      </div>
+      <div id="ccMissingNotice" class="cc-notice" hidden></div>
+      <div class="cc-tools cc-line cc-output-tools">
+        <label>フォルダ・種類<select id="ccOutScope"></select></label>
+        <label>画像名で検索<input id="ccOutSearch" type="search" placeholder="画像名で絞り込み"></label>
+        <label>出力順<select id="ccOutSort"></select></label>
+      </div>
+      <div class="cc-order-options">
+        <label class="cc-check"><input id="ccGroupFolders" type="checkbox"> フォルダの並び順でまとめる</label>
+        <span class="subtle" id="ccOrderExplanation"></span>
+      </div>
+      <div class="cc-selection-toolbar">
+        <div class="cc-selection-actions">
+          <button id="ccSelectShown" class="button small quiet" type="button">表示中を全選択</button>
+          <button id="ccDeselectShown" class="button small quiet" type="button">表示中だけ選択</button>
+          <button id="ccClearSelected" class="text-button" type="button">全解除</button>
+        </div>
+        <label class="cc-check"><input id="ccOutOnly" type="checkbox"> 選択済みのみ</label>
+      </div>
+      <div class="cc-line cc-grid-caption"><span id="ccOutVisible" class="subtle" role="status"></span><span class="subtle">番号＝出力順・画像を押して選択／解除</span></div>
+      <div id="ccOutGrid" class="cc-out-grid" aria-label="出力する画像の選択"></div>
+      <div class="cc-config">
+        <label class="form-field"><span>基本立ち絵（任意）</span><select id="ccMain"></select></label>
+        <p class="subtle">指定しない場合は元の駒の立ち絵を保持します。立ち絵なしでも差分を出力できます。</p>
+        <details id="ccBaseDetails" class="cc-details">
+          <summary><span>いあきゃらの駒データ</span><span id="ccBaseBadge" class="cc-details-badge">未設定・任意</span></summary>
+          <p class="subtle">ココフォリア用の駒データを貼り付けると、ステータス・チャットパレット・文字色なども引き継げます。 <a id="ccIacharaLink" href="#" target="_blank" rel="noopener noreferrer" hidden>いあきゃらを開く ↗</a></p>
+          <label class="form-field"><span>駒データ（JSON）</span><textarea id="ccBase" rows="4" placeholder="いあきゃらでコピーした駒データを貼り付け"></textarea></label>
+          <div class="cc-line"><span id="ccBaseNote" class="subtle" role="status"></span><button id="ccSaveBase" class="button quiet small" type="button">駒データを保存</button></div>
+          <label class="cc-check"><input id="ccKeepFaces" type="checkbox" checked> 元の駒の差分も残す（同名を更新・残す差分は先頭）</label>
+        </details>
+      </div>
+    </section>
+    <section id="ccLinkPanel" class="cc-view" aria-labelledby="ccTabLink" hidden>
+      <div class="cc-overview">
+        <div><span class="cc-overview-label">画像の連携状況</span><div class="cc-overview-number"><strong id="ccLinkedCount">0</strong><span id="ccLinkedTotal">/ 0枚 保存済み</span></div></div>
+        <div class="cc-overview-side"><span id="ccProgressText" class="cc-count" role="status"></span></div>
+        <progress id="ccProgress" value="0" max="1"></progress>
+      </div>
+      <details id="ccImportHelp" class="cc-details">
+        <summary><span>画像情報を取り込む</span><span id="ccImportBadge" class="cc-details-badge">初回・追加時</span></summary>
+        <ol class="cc-steps">
+          <li>ココフォリアに使用する画像をアップロードします。</li>
+          <li>下のコードをコピーし、ChromeのブックマークのURL欄に登録します（初回のみ）。</li>
+          <li>ココフォリアの画像選択画面でブックマークを実行し、取得結果をコピーします。</li>
+          <li>取得結果を下に貼り付けて取り込みます。</li>
+        </ol>
+        <div class="cc-line"><button id="ccBookmark" class="button quiet" type="button">ブックマークレットをコピー</button><a href="https://ccfolia.com/" target="_blank" rel="noopener noreferrer">ココフォリアを開く ↗</a></div>
+        <label class="form-field"><span>取得した画像情報（JSON）</span><textarea id="ccImport" rows="3" placeholder="取得結果を貼り付け"></textarea></label>
+        <button id="ccReadImport" class="button primary" type="button">画像情報を取り込む</button>
+        <p class="subtle">完全一致の照合ができない場合は、画像の見た目で確認してください。</p>
+      </details>
+      <p id="ccImportStatus" class="cc-status" role="status" aria-live="polite"></p>
+      <div class="cc-tools cc-line">
+        <label>フォルダ・種類<select id="ccScope"></select></label>
+        <label>画像名で検索<input id="ccSearch" type="search" placeholder="画像名で絞り込み"></label>
+        <label>紐付け状況<select id="ccFilter"><option value="all">すべて</option><option value="unconfirmed">未連携・未保存</option><option value="proposed">候補あり</option><option value="linked">保存済み</option></select></label>
+      </div>
+      <div class="cc-link-toolbar"><p class="subtle">候補の左右の画像を確認してから承認してください。</p><div class="cc-selection-actions"><button id="ccMatchBytes" class="button small quiet" type="button" disabled>画像データで照合</button><button id="ccConfirmProposed" class="button small quiet" type="button">表示中の候補を一括承認</button></div></div>
+      <div class="cc-line cc-grid-caption"><span id="ccLinkVisible" class="subtle" role="status"></span></div>
+      <div class="cc-line cc-list-legend"><span>パレット画像</span><span>ココフォリア画像</span><span>紐付け</span></div>
+      <div id="ccRows" class="cc-rows" aria-label="画像の紐付け一覧"></div>
+    </section>
+  </div>
+  <footer id="ccFooterOutput" class="cc-footer">
+    <div id="ccOutputStatus" class="cc-status" role="status" aria-live="polite"></div>
+    <button id="ccCopy" type="button" class="button primary cc-copy">キャラクター駒をコピー</button>
+    <p id="ccCopyMessage" class="subtle" role="status" aria-live="polite">ココフォリアの盤面で Ctrl+V して、新しい駒を作成します。</p>
+  </footer>
+  <footer id="ccFooterLink" class="cc-footer" hidden>
+    <span id="ccSaveNote" class="subtle" role="status"></span>
+    <div class="cc-footer-actions">
+      <button id="ccGoOutput" class="button quiet" type="button">駒のコピーへ</button>
+      <button id="ccSave" type="button" class="button primary">紐付けを保存</button>
+    </div>
+  </footer>
+</dialog>
+<dialog id="ccPickDialog" class="wide-dialog" aria-labelledby="ccPickTitle">
+  <div class="dialog-head"><div><h2 id="ccPickTitle">画像URLを選択</h2><p id="ccPickName" class="subtle"></p></div><button id="ccPickClose" class="icon-button" type="button" aria-label="閉じる">×</button></div>
+  <div class="cc-pick-local"><div id="ccPickLocal" class="cc-thumb big"></div><span>パレットに登録されている画像</span></div>
+  <label class="form-field"><span>ココフォリアで取得した画像を検索</span><input id="ccPickSearch" type="search" placeholder="ファイル名"></label>
+  <div id="ccPickGrid" class="cc-pick-grid"></div><div class="cc-line"><button id="ccPickPrev" type="button" class="button small">前へ</button><span id="ccPickPages" class="subtle"></span><button id="ccPickNext" type="button" class="button small">次へ</button></div>
+  <label class="form-field"><span>画像URLを直接指定</span><input id="ccManualUrl" type="url" placeholder="https://storage.ccfolia-cdn.net/users/…/files/…"></label>
+  <div class="cc-line"><button id="ccManualConfirm" type="button" class="button primary">このURLを紐付け</button><button id="ccClearLink" type="button" class="button dangerous">紐付けを解除</button></div>
+  <p id="ccPickStatus" class="cc-status" role="status"></p>
+</dialog>
+
 <dialog id="manualDialog" aria-labelledby="manualTitle">
   <div class="dialog-head"><h2 id="manualTitle">手動でコピー</h2><button id="manualClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <p class="subtle">自動コピーが許可されなかったため、下の文字を選択してコピーしてください。使用済みの記録は手動で付けられます。</p><input id="manualValue" class="manual-value" type="text" readonly aria-label="コピーする文字">
@@ -1368,9 +1602,6 @@ let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacte
 let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false,cardDragId='';
 const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
 let imageOrderMode=false,imageOrderBusy=false,imageOrderDrag=null;
-let namedExportBusy=false;
-let namedDragAvailable=false,namedDragEpoch=0,namedDragEnabled=true;
-try{namedDragEnabled=localStorage.getItem(DB_NAME+'_named_drag')!=='0'}catch{}
 let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false,folderOrderBusy=false,folderDrag=null;
 const copyFeedback=new Map(),regionAnimations=new WeakMap();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1500,7 +1731,7 @@ function validateState(input){
   const labels=new Set();for(const x of arr){const k=JSON.stringify([group(x),nameKey(x.name)]);if(labels.has(k))throw Error('キャラクター・衣装・シナリオ名が重複しています。');labels.add(k)}
  }
  const chars=new Set(input.characters.map(c=>c.id)),outfits=new Map(input.outfits.map(o=>[o.id,o])),expressions=new Set(input.expressions.map(e=>e.id)),scenarios=new Set(input.scenarios.map(s=>s.id));
- for(const c of input.characters){if(typeof c.link!=='string'||safeLink(c.link)!==c.link)throw Error('いあきゃらリンクの形式が正しくありません。')}
+ for(const c of input.characters){if(typeof c.link!=='string'||safeLink(c.link)!==c.link)throw Error('いあきゃらリンクの形式が正しくありません。');if(c.ccfoliaPiece!==undefined)ccParseBase(c.ccfoliaPiece)}
  for(const o of input.outfits)if(!chars.has(o.characterId))throw Error('衣装の所属キャラクターが見つかりません。');
  const folders=new Map(input.folders.map(f=>[f.id,f])),folderNames=new Set();
  for(const f of input.folders){
@@ -1510,6 +1741,7 @@ function validateState(input){
  const names=new Set();
  for(const e of input.expressions){
   if((e.assetKind!==undefined&&!['portrait','expression'].includes(e.assetKind))||!outfits.has(e.outfitId)||!Object.hasOwn(TYPES,e.mime)||expressionNameError(e.name)||cleanExpression(e.name)!==e.name||typeof e.originalName!=='string')throw Error('画像データの形式が正しくありません。');
+  if(e.ccfoliaUrl!==undefined&&(!ccSafeUrl(e.ccfoliaUrl)||ccSafeUrl(e.ccfoliaUrl)!==e.ccfoliaUrl))throw Error('ココフォリアの画像URLが正しくありません。');
   if(e.manualOrder!==undefined&&(!Number.isSafeInteger(e.manualOrder)||e.manualOrder<0))throw Error('画像の並び順データが正しくありません。');
   if(e.folderId!==undefined&&(!e.folderId||assetKind(e)!=='expression'||folders.get(e.folderId)?.outfitId!==e.outfitId))throw Error('画像のフォルダ参照が正しくありません。');
   const key=JSON.stringify([e.outfitId,nameKey(e.name)]);
@@ -1564,54 +1796,6 @@ const coverThumbCache=new Map();
 function clearCoverThumb(key){const previous=coverThumbCache.get(key);if(previous){URL.revokeObjectURL(previous.url);coverThumbCache.delete(key)}}
 async function loadCoverThumb(key){if(coverThumbCache.has(key)){const c=coverThumbCache.get(key);coverThumbCache.delete(key);coverThumbCache.set(key,c);return c}if(!globalThis.createImageBitmap)return loadImage(key);const generation=imageGeneration,blob=await readStore('images',key);if(!(blob instanceof Blob))throw Error('画像が見つかりません。');let bitmap;try{bitmap=await createImageBitmap(blob);const ratio=Math.min(1,320/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=canvas.getContext('2d');if(!ctx)throw Error('サムネイル不可');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);const thumb=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));if(!thumb)throw Error('サムネイル不可');if(generation!==imageGeneration||!expressionBy(state,key))throw Error('画像が更新されました。');const entry={url:URL.createObjectURL(thumb)};clearCoverThumb(key);coverThumbCache.set(key,entry);for(const k of coverThumbCache.keys()){if(coverThumbCache.size<=160)break;if(!characterGalleryCoverIds.has(k)&&!selectionCoverIds.has(k)&&!pickerCoverIds.has(k))clearCoverThumb(k)}return entry}catch(e){if(generation!==imageGeneration)throw e;return loadImage(key)}finally{bitmap?.close()}}
 
-function namedDragURL(e){
- if(!namedDragEnabled||!namedDragAvailable||!e||!/^[-A-Za-z0-9_]{1,200}$/.test(e.id))return '';
- return new URL('./__palette_named_image__/'+encodeURIComponent(e.id)+'/'+encodeURIComponent(uploadName(e)),location.href).href;
-}
-function setDragPreview(img,e,entry){
- const named=namedDragURL(e),src=named||entry.url;
- img.dataset.namedDragSource=named||'';img.dataset.blobFallback=entry.url;
- if(img.getAttribute('src')!==src)img.src=src;
-}
-function fallbackDragPreview(img){
- const fallback=img.dataset.blobFallback;
- if(!img.dataset.namedDragSource||!fallback)return false;
- img.dataset.namedDragSource='';img.src=fallback;return true;
-}
-function refreshDragPreviews(){
- for(const card of $('gallery').children){
-  const e=expressionBy(state,card.dataset.expressionId),entry=e&&cache.get(e.id),img=card.querySelector('.card-image img');
-  if(e&&entry&&img)setDragPreview(img,e,entry);
- }
- const e=expressionBy(state,detailId),entry=e&&cache.get(e.id);
- if(e&&entry&&$('detailDialog').open)setDragPreview($('detailImage'),e,entry);
-}
-function updateNamedDragStatus(){
- $('namedDragEnabled').checked=namedDragEnabled;
- $('namedDragStatus').textContent=!namedDragEnabled?'通常転送':namedDragAvailable?'名前付き画像URLを使用':'通常転送（PWA準備中または未対応）';
-}
-function checkNamedDragWorker(){
- const epoch=++namedDragEpoch,worker=navigator.serviceWorker?.controller;
- if(!worker||typeof MessageChannel!=='function'){namedDragAvailable=false;updateNamedDragStatus();return}
- const channel=new MessageChannel();
- const finish=ok=>{
-  clearTimeout(timer);channel.port1.close();if(epoch!==namedDragEpoch)return;
-  const next=ok&&navigator.serviceWorker.controller===worker,changed=next!==namedDragAvailable;
-  namedDragAvailable=next;updateNamedDragStatus();if(changed&&!cardDragActive)refreshDragPreviews();
- };
- const timer=setTimeout(()=>finish(false),1200);
- channel.port1.onmessage=ev=>finish(ev.data?.kind==='palette-named-image-v1-ready');
- try{worker.postMessage({kind:'palette-named-image-v1-check'},[channel.port2])}catch{finish(false)}
-}
-$('namedDragEnabled').onchange=()=>{
- namedDragEnabled=$('namedDragEnabled').checked;try{localStorage.setItem(DB_NAME+'_named_drag',namedDragEnabled?'1':'0')}catch{}
- updateNamedDragStatus();refreshDragPreviews();
-};
-updateNamedDragStatus();
-if('serviceWorker' in navigator){
- navigator.serviceWorker.addEventListener('controllerchange',checkNamedDragWorker);
- checkNamedDragWorker();
-}
 function releaseImage(key){clearCoverThumb(key);const entry=cache.get(key);if(entry)URL.revokeObjectURL(entry.url);cache.delete(key)}
 function resetImageCache(){for(const key of coverThumbCache.keys())clearCoverThumb(key);for(const token of copyFeedback.values())clearTimeout(token.timer);copyFeedback.clear();imageGeneration++;for(const key of cache.keys())releaseImage(key);loadingImages.clear()}
 function trimCache(){
@@ -1697,6 +1881,7 @@ function renderPalette(){
  $('editCharacter').hidden=!c;$('editOutfit').hidden=!o;$('editCharacter').disabled=writeBlocked;$('editOutfit').disabled=writeBlocked;
  $('characterLink').hidden=!c?.link;if(c?.link)$('characterLink').href=c.link;else $('characterLink').removeAttribute('href');
  $('paletteHeadingContext').textContent='';
+ $('ccOpen').hidden=!o||!all.length;$('ccOpen').disabled=!ready||writeBlocked;
  $('addScenario').disabled=!ready||writeBlocked;
  $('autoRecord').checked=prefs.autoRecord;$('autoRecord').disabled=!sc;$('autoRecordLabel').hidden=!sc;$('editScenario').hidden=!sc;$('editScenario').disabled=writeBlocked;
  $('useFilterLabel').hidden=!sc;$('useFilter').hidden=!sc;if(!sc)$('useFilter').value='all';
@@ -1845,7 +2030,7 @@ function renderGallery(){
  updateImportControls();
  renderFolderBar();
  const active=organizeScope===prefs.outfit&&organizeKind===prefs.assetKind;
- $('dragHint').hidden=active||imageOrderMode;$('namedExportFiltered').disabled=!list.length||namedExportBusy;updateTransferSummary();updateImageOrderUi(list);
+ $('dragHint').hidden=active||imageOrderMode;updateTransferSummary();updateImageOrderUi(list);
  $('folderOrganize').hidden=imageOrderMode||(!list.length&&!active);$('folderOrganize').disabled=!ready||writeBlocked||moveBusy||imageOrderBusy;
  $('folderOrganize').setAttribute('aria-pressed',String(active));$('folderOrganize').textContent=active?'選択中':'選択';
  $('noMatches').hidden=total===0||list.length>0;grid.dataset.assetKind=prefs.assetKind;grid.dataset.density=prefs.density;galleryVisible=new Set(shown.map(e=>e.id));
@@ -1859,10 +2044,10 @@ function buildCard(e,scId,index=0,total=1){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
  card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：パレットの設定名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
  wrap.append(img,placeholder);card.append(wrap);
- const set=entry=>{if(img.isConnected||card.parentNode){setDragPreview(img,e,entry);placeholder.hidden=true}else if(card.isConnected){setDragPreview(img,e,entry);placeholder.hidden=true}};
- if(cache.has(e.id)){setDragPreview(img,e,cache.get(e.id));placeholder.hidden=true}
+ const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
+ if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
  else nearViewport(card,()=>loadImage(e.id).then(set).catch(()=>{placeholder.textContent='画像を表示できません'}));
- img.onerror=()=>{if(fallbackDragPreview(img))return;img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
+ img.onerror=()=>{img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
  const body=element('div','card-body'),name=element('div','card-name','@'+e.name);name.title='@'+e.name;
  if(assetKind(e)==='expression'&&!folderFilter()&&outfitFolders(state,e.outfitId).length){const tag=element('span','card-folder-name',folderBy(state,folderOf(e))?.name||'未分類');tag.title=tag.textContent;body.append(tag)}
  if(imageOrderMode){
@@ -2044,7 +2229,6 @@ function renderMovePanel(){
  $('folderSelectFiltered').textContent='全選択 ('+eligible.length+')';
  $('folderSelectFiltered').disabled=moveBusy||writeBlocked||!eligible.length||eligible.every(e=>moveSelection.has(e.id));
  $('folderDeselectAll').disabled=moveBusy||writeBlocked||!moveSelection.size;
- $('namedExportSelected').disabled=namedExportBusy||moveBusy||!moveSelection.size;
  $('bulkDelete').textContent=moveSelection.size?'削除 ('+moveSelection.size+')':'削除';$('bulkDelete').disabled=moveBusy||writeBlocked||!moveSelection.size;
  dest.disabled=moveBusy||writeBlocked;$('folderMoveDone').disabled=moveBusy;
  $('folderMoveSubmit').disabled=!canMove||moveBusy||writeBlocked||!moveSelection.size||dest.value===FOLDER_CHOOSE;
@@ -2441,10 +2625,9 @@ async function openDetail(key){
  const e=expressionBy(state,key);if(!e)return;detailId=key;$('detailName').value=e.name;$('detailAssetKind').value=assetKind(e);$('detailError').textContent='';$('detailStatus').textContent='';$('detailImage').removeAttribute('src');$('detailImage').alt=e.name;
  $('renameSubmit').disabled=writeBlocked;$('detailDelete').disabled=writeBlocked;setDetailFolder(e);refreshDetailHistory();
  if(!$('detailDialog').open)$('detailDialog').showModal();
- try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)setDragPreview($('detailImage'),e,entry)}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
+ try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
 }
 $('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
-$('detailImage').onerror=()=>{if(!fallbackDragPreview($('detailImage'))&&detailId)$('detailError').textContent='画像を表示できません。'};
 $('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=finishTransferDrag;
 $('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
 $('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
@@ -2460,59 +2643,11 @@ $('renameForm').onsubmit=async event=>{
  if(name===e.name&&kind===assetKind(e)&&newFolder===folderOf(e)){$('detailName').value=name;$('detailError').textContent='';return}
  $('renameSubmit').disabled=true;
  const ok=await queueMutation(s=>{const current=expressionBy(s,key);if(!current)throw Error('画像が見つかりません。');if(nameConflict(s,current.outfitId,name,key))throw Error('同じ衣装内で画像名が重複しています。');if(!validFolder(s,current.outfitId,newFolder))throw Error('フォルダが見つかりません。');current.name=name;if(assetKind(current)!==kind)delete current.manualOrder;current.assetKind=kind;assignFolder(current,newFolder)},{after:()=>{if(page==='palette'&&prefs.outfit===e.outfitId&&(kind!==assetKind(e)||newFolder!==folderOf(e))){prefs.assetKind=kind;resetOrganize();if(kind==='expression'&&folderFilter())storeFolderFilter(newFolder||FOLDER_NONE);resetFilters()}}});
- $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';{const updated=expressionBy(state,key),entry=cache.get(key);if(updated&&entry)setDragPreview($('detailImage'),updated,entry)}setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
+ $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
 };
 function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
-// Local, UTF-8 ZIP (stored images). No server upload, recompression or renaming.
-const namedZipCRC=(()=>{const table=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let i=0;i<8;i++)c=(c&1)?0xedb88320^(c>>>1):c>>>1;table[n]=c>>>0}return table})();
-async function namedZipChecksum(blob){
- let crc=0xffffffff;
- // Bound working memory even for large original images.
- for(let off=0;off<blob.size;off+=1024*1024){const bytes=new Uint8Array(await blob.slice(off,off+1024*1024).arrayBuffer());for(const b of bytes)crc=namedZipCRC[(crc^b)&255]^(crc>>>8)}
- return (crc^0xffffffff)>>>0;
-}
-async function makeNamedImageZip(items,read,progress=()=>{}){
- if(!items.length||items.length>65535)throw Error('一度に保存できる画像は1〜65535件です。');
- const files=[],central=[],encoder=new TextEncoder(),max=0xfffffffe;let offset=0,centralSize=0;
- const now=new Date(),year=Math.min(2107,Math.max(1980,now.getFullYear())),date=((year-1980)<<9)|((now.getMonth()+1)<<5)|now.getDate(),time=(now.getHours()<<11)|(now.getMinutes()<<5)|(now.getSeconds()>>1);
- const names=new Set();
- for(let i=0;i<items.length;i++){
-  const e=items[i],name=uploadName(e),bytes=encoder.encode(name);
-  if(!bytes.length||bytes.length>65535||expressionNameError(e.name)||names.has(name.toLocaleLowerCase()))throw Error('画像名が不正または重複しています：'+name);
-  names.add(name.toLocaleLowerCase());
-  const blob=await read(e.id);if(!(blob instanceof Blob))throw Error('画像を読み込めません：'+name);
-  if(blob.size>max||offset+30+bytes.length+blob.size>max)throw Error('ZIPのサイズが4GBを超えます。対象を分けて保存してください。');
-  const crc=await namedZipChecksum(blob),local=new Uint8Array(30+bytes.length),l=new DataView(local.buffer);
-  l.setUint32(0,0x04034b50,true);l.setUint16(4,20,true);l.setUint16(6,0x800,true);l.setUint16(10,time,true);l.setUint16(12,date,true);l.setUint32(14,crc,true);l.setUint32(18,blob.size,true);l.setUint32(22,blob.size,true);l.setUint16(26,bytes.length,true);local.set(bytes,30);
-  const dir=new Uint8Array(46+bytes.length),d=new DataView(dir.buffer);
-  d.setUint32(0,0x02014b50,true);d.setUint16(4,20,true);d.setUint16(6,20,true);d.setUint16(8,0x800,true);d.setUint16(12,time,true);d.setUint16(14,date,true);d.setUint32(16,crc,true);d.setUint32(20,blob.size,true);d.setUint32(24,blob.size,true);d.setUint16(28,bytes.length,true);d.setUint32(42,offset,true);dir.set(bytes,46);
-  files.push(local,blob);central.push(dir);offset+=local.length+blob.size;centralSize+=dir.length;
-  if(offset+centralSize+22>max)throw Error('ZIPのサイズが4GBを超えます。対象を分けて保存してください。');
-  progress(i+1,items.length);
- }
- const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,items.length,true);v.setUint16(10,items.length,true);v.setUint32(12,centralSize,true);v.setUint32(16,offset,true);
- return new Blob([...files,...central,end],{type:'application/zip'});
-}
-async function saveNamedImages(selectedOnly){
- if(namedExportBusy||!ready)return;
- const items=filteredExpressions().filter(e=>!selectedOnly||moveSelection.has(e.id)).map(e=>({id:e.id,name:e.name,mime:e.mime}));
- if(!items.length){notify('保存する画像がありません。');return}
- if(!await askConfirm((selectedOnly?'選択した画像':'現在の絞り込みに一致する全ページの画像')+' '+items.length+'件を登録名付きで保存します。ZIPを展開してココフォリアへ登録してください。','保存する'))return;
- if(namedExportBusy)return;
- namedExportBusy=true;$('namedExportFiltered').disabled=true;$('namedExportSelected').disabled=true;
- const revision=state.rev;
- try{
-  const zip=await makeNamedImageZip(items,id=>readStore('images',id),(n,total)=>{if(n===1||n===total||n%5===0)notify('画像保存の準備 '+n+'/'+total)});
-  if(state.rev!==revision)throw Error('準備中に登録データが変更されました。もう一度保存してください。');
-  downloadBlob(zip,'ココフォリア用_名前付き画像_'+new Date().toISOString().slice(0,10)+'.zip');
-  notify('ZIPを保存しました。展開してココフォリアへ登録してください。');
- }catch(e){notify('画像の保存に失敗しました：'+(e.message||''))}
- finally{namedExportBusy=false;$('namedExportFiltered').disabled=!filteredExpressions().length;renderMovePanel()}
-}
-$('namedExportFiltered').onclick=()=>saveNamedImages(false);
-$('namedExportSelected').onclick=()=>saveNamedImages(true);
 $('detailDownload').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;try{const entry=await loadImage(e.id);downloadBlob(entry.blob,uploadName(e));$('detailStatus').textContent='画像の保存を開始しました。';notify('画像の保存を開始しました')}catch{notify('画像を保存できませんでした。')}};
 $('detailDelete').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;const uses=state.usages.filter(u=>u.expressionId===e.id).length;if(!await askConfirm('「@'+e.name+'」を削除しますか？'+(uses?'\n使用記録 '+uses+' 件も削除されます。':'')+'\nこの操作は取り消せません。'))return;
  const ok=await queueMutation(s=>removeExpression(s,e.id),{deletes:[e.id]});if(ok){if($('detailDialog').open)$('detailDialog').close();notify('画像を削除しました')}};
@@ -2769,6 +2904,304 @@ async function toggleCover(kind){
 $('setCharacterCover').onclick=()=>toggleCover('character');$('setOutfitCover').onclick=()=>toggleCover('outfit');
 
 window.addEventListener('beforeunload',e=>{if(savingCount||importBusy||directoryDropBusy||settingsBusy){e.preventDefault();e.returnValue=''}});
+// CCFOLIA URL metadata is optional and travels with the existing image record.
+// No changes to IndexedDB schema, image bytes, drag-transfer, PWA or Drive transport.
+function ccSafeUrl(value){
+ if(typeof value!=='string'||value.length>3000)return '';
+ try{const u=new URL(value.trim());return u.protocol==='https:'&&u.hostname==='storage.ccfolia-cdn.net'&&!u.port&&!u.username&&!u.password&&/^\/users\/[^/]+\/files\/[^/]+$/.test(u.pathname)&&!u.hash?u.href:''}catch{return ''}
+}
+function ccUrlKey(url){const u=new URL(url);return u.origin+u.pathname}
+function ccParseImport(raw){
+ if(raw.length>6000000)throw Error('画像情報が大きすぎます。フォルダごとに取り込んでください。');
+ const data=JSON.parse(raw);if(!Array.isArray(data)||data.length>5000)throw Error('画像取得結果のJSON配列を貼り付けてください。');
+ const result=new Map();let skipped=0;
+ for(const x of data){const url=ccSafeUrl(x?.url);if(!url){skipped++;continue}const name=typeof x.name==='string'?x.name.trim().slice(0,500):'',key=ccUrlKey(url);if(!result.has(key)||(!result.get(key).name&&name))result.set(key,{name,url});}
+ if(!result.size)throw Error('ココフォリアの有効な画像URLが見つかりません。');
+ return {items:[...result.values()],skipped};
+}
+function ccNameCandidates(e,items){
+ const keys=new Set([uploadName(e),originalFileName(e)].map(nameKey));
+ return items.filter(x=>x.name&&(keys.has(nameKey(x.name))||(!/\.[^.]+$/.test(x.name)&&nameKey(x.name)===nameKey(e.name))));
+}
+function ccParseBase(raw){
+ if(typeof raw!=='string'||raw.length>500000)throw Error('駒データは50万文字以内のJSONを指定してください。');
+ let parsed;try{parsed=JSON.parse(raw)}catch{throw Error('いあきゃらの駒データが正しいJSONではありません。')}
+ if(parsed?.kind!=='character'||!parsed.data||typeof parsed.data!=='object'||Array.isArray(parsed.data))throw Error('「kind: character」のココフォリア駒データを貼り付けてください。');
+ return parsed;
+}
+function ccBuildPiece(raw,character,main,selected,keepFaces,urlFor){
+ let data;
+ if(raw.trim()){
+  data=clone(ccParseBase(raw).data);
+  if(typeof data.name!=='string'||!data.name.trim())data.name=character.name;
+ }else{
+  data={name:character.name,initiative:0,width:4,height:4,commands:selected.map(e=>'@'+e.name).join('\n')};
+  if(character.link)data.externalUrl=character.link;
+ }
+ const mainUrl=main?ccSafeUrl(urlFor(main)):'';if(main&&!mainUrl)throw Error('指定した基本立ち絵の画像URLを紐付けるか、指定しないに変更してください。');
+ const newFaces=selected.map(e=>{const iconUrl=ccSafeUrl(urlFor(e));if(!iconUrl)throw Error(e.name+' の画像URLが未連携です。');return {label:'@'+e.name,iconUrl}});
+ // Compare labels ignoring a leading @; keep untouched faces and all other base fields.
+ const updatedLabels=new Set(newFaces.map(f=>nameKey(cleanExpression(f.label))));
+ const previous=keepFaces&&Array.isArray(data.faces)?data.faces.filter(f=>f&&typeof f.label==='string'&&!updatedLabels.has(nameKey(cleanExpression(f.label)))):[];
+ if(main)data.iconUrl=mainUrl;data.faces=[...previous,...newFaces];
+ return {kind:'character',data};
+}
+const ccBookmarklet="javascript:(async()=>{if(location.hostname!=='ccfolia.com'&&!location.hostname.endsWith('.ccfolia.com'))return alert('ココフォリアの画像一覧で実行してください。');if(document.getElementById('cc-palette-collector'))return;const ds=[...document.querySelectorAll('[role=dialog]')];const root=ds.at(-1);if(!root)return alert('画像選択画面を開いてから実行してください。');const candidates=[root,...root.querySelectorAll('*')].filter(e=>e.clientHeight>100&&e.scrollHeight>e.clientHeight+20&&/auto|scroll/.test(getComputedStyle(e).overflowY));const s=candidates.sort((a,b)=>(b.scrollHeight-b.clientHeight)-(a.scrollHeight-a.clientHeight))[0];const m=new Map();const wait=ms=>new Promise(r=>setTimeout(r,ms));const collect=()=>{root.querySelectorAll('img,[style]').forEach(e=>{const urls=[e.currentSrc,e.src,...Array.from((getComputedStyle(e).backgroundImage||'').matchAll(/url\\([\"']?(.*?)[\"']?\\)/g),x=>x[1])];for(const u of urls){if(!u||!u.startsWith('https://storage.ccfolia-cdn.net/')||!new URL(u).pathname.includes('/files/'))continue;const name=e.getAttribute('alt')||e.getAttribute('title')||e.closest('[title]')?.getAttribute('title')||'';const key=new URL(u).origin+new URL(u).pathname;if(!m.has(key)||name&&!m.get(key).name)m.set(key,{name,url:u});}});};const old=s?.scrollTop||0;const w=document.createElement('div');w.id='cc-palette-collector';w.style.cssText='position:fixed;inset:8%;z-index:2147483647;background:#202124;color:white;padding:20px;display:flex;flex-direction:column;gap:12px;border:1px solid #888;border-radius:12px';const h=document.createElement('div');h.textContent='画像情報を取得中…';const t=document.createElement('textarea');t.readOnly=true;t.style.cssText='flex:1;width:100%;background:#111;color:white';const b=document.createElement('button');b.textContent='コピー';b.disabled=true;b.onclick=async()=>{try{await navigator.clipboard.writeText(t.value);h.textContent='コピーしました。パレットに貼り付けてください。'}catch{t.focus();t.select();h.textContent=document.execCommand('copy')?'コピーしました。':'選択したテキストを Ctrl+C でコピーしてください。'}};let cancelled=false;const c=document.createElement('button');c.textContent='閉じる';c.onclick=()=>{cancelled=true;w.remove()};w.append(h,t,b,c);document.body.append(w);try{if(s){s.scrollTop=0;await wait(500);for(let i=0;i<200&&!cancelled;i++){collect();h.textContent='画像情報を取得中… '+m.size+'件';const before=s.scrollTop;s.scrollTop+=Math.max(100,s.clientHeight*0.65);await wait(350);if(s.scrollTop===before){await wait(800);collect();if(s.scrollTop>=s.scrollHeight-s.clientHeight-2)break;}}}else collect();}finally{if(s)s.scrollTop=old;}if(cancelled)return;t.value=JSON.stringify([...m.values()],null,2);h.textContent='画像取得結果：'+m.size+'件／名前あり：'+[...m.values()].filter(x=>x.name).length+'件／スクロール：'+(s?'検出':'未検出');b.disabled=!m.size;})()";
+let ccSession=null,ccPickId='',ccPickPage=0,ccSaving=false,ccMatching=false,ccAbort=null;
+const ccItems=()=>ccSession?state.expressions.filter(e=>e.outfitId===ccSession.outfitId):[];
+const ccSaved=e=>ccSafeUrl(e?.ccfoliaUrl)||'';
+const ccEffective=e=>ccSession?.draft.has(e.id)?ccSession.draft.get(e.id):ccSaved(e);
+function ccStatus(id,message='',error=false){const el=$(id);el.textContent=message;el.classList.toggle('error',error)}
+function ccSetOptions(el,options,value){el.replaceChildren();for(const [key,label] of options){const opt=element('option','',label);opt.value=key;el.append(opt)}if(options.some(x=>x[0]===value))el.value=value;}
+function ccAllowed(){return ready&&!writeBlocked&&!settingsBusy&&!savingCount&&!importBusy&&!directoryDropBusy&&!imageOrderBusy&&!moveBusy&&!folderOrderBusy&&!folderBusy&&!imageOrderMode&&!organizeScope}
+function ccScopeOptions(outfitId){
+ return [['all','すべて'],['portrait','立ち絵'],['expression','表情差分：すべて'],['unclassified','表情差分：未分類'],...outfitFolders(state,outfitId).map(f=>['folder:'+f.id,f.name])];
+}
+function ccScopeMatches(e,scope){
+ return scope==='all'||scope==='portrait'&&assetKind(e)==='portrait'||scope==='expression'&&assetKind(e)==='expression'||scope==='unclassified'&&assetKind(e)==='expression'&&!folderOf(e)||scope.startsWith('folder:')&&folderOf(e)===scope.slice(7);
+}
+function ccQueryMatches(e,query){return !query||nameKey(e.name).includes(query)||nameKey(originalFileName(e)).includes(query)}
+function ccDefaultSelection(list){return new Set(list.filter(e=>assetKind(e)==='expression'&&!!ccSaved(e)).map(e=>e.id))}
+const CC_ORDER_KEY='TRPG_Palette:cc-output-order';
+const CC_ORDER_LABELS={'registration':'登録順','registration-desc':'新しい順','name':'名前順（昇順）','name-desc':'名前順（降順）','filename':'元ファイル名順（昇順）','filename-desc':'元ファイル名順（降順）','manual':'手動順'};
+function ccOrderPrefs(){
+ try{const saved=JSON.parse(localStorage.getItem(CC_ORDER_KEY)||'{}');return {sort:GALLERY_SORTS.includes(saved.sort)?saved.sort:'palette',group:saved.group===true}}catch{return {sort:'palette',group:false}}
+}
+function ccSaveOrderPrefs(){
+ try{localStorage.setItem(CC_ORDER_KEY,JSON.stringify({sort:$('ccOutSort').value,group:$('ccGroupFolders').checked}))}catch{}
+}
+function ccOrderMode(){const value=$('ccOutSort').value;return GALLERY_SORTS.includes(value)?value:(GALLERY_SORTS.includes(prefs.gallerySort)?prefs.gallerySort:'registration')}
+function ccOrderImages(list,mode,group,folders){
+ const ordered=sortGalleryList(list,mode);
+ if(!group)return ordered;
+ // Same order as folder navigation, with selected portraits first and unclassified next.
+ const rank=new Map(folders.map((f,i)=>[f.id,i+2]));
+ const groupRank=e=>assetKind(e)==='portrait'?0:!folderOf(e)?1:(rank.get(folderOf(e))??Number.MAX_SAFE_INTEGER);
+ return ordered.map((e,i)=>({e,i})).sort((a,b)=>groupRank(a.e)-groupRank(b.e)||a.i-b.i).map(x=>x.e);
+}
+function ccOrderedImages(list){return ccOrderImages(list,ccOrderMode(),$('ccGroupFolders').checked,outfitFolders(state,ccSession.outfitId))}
+function ccOrderedSelection(){return ccOrderedImages(ccItems().filter(e=>ccSession.selected.has(e.id)))}
+function ccUpdateOrderExplanation(){
+ const mode=ccOrderMode(),group=$('ccGroupFolders').checked;
+ $('ccOrderExplanation').textContent=group?'立ち絵 → 未分類 → フォルダ順／各グループ内：'+CC_ORDER_LABELS[mode]:( $('ccOutSort').value==='palette'?'パレットと同じ：':'')+CC_ORDER_LABELS[mode];
+}
+function ccOpen(){
+ if(!ccAllowed()){notify('画像の登録・編集などを完了してから開いてください。');return}
+ const outfit=currentOutfit(),character=currentCharacter();if(!outfit||!character)return;
+ const list=state.expressions.filter(e=>e.outfitId===outfit.id);
+ if(!list.length){notify('先に衣装へ立ち絵や表情差分を登録してください。');return}
+ const hasLinks=list.some(ccSaved);
+ ccSession={outfitId:outfit.id,characterId:character.id,items:[],draft:new Map(),proposals:new Map(),selected:ccDefaultSelection(list),tab:hasLinks?'output':'link',rev:state.rev};
+ $('ccContext').textContent=character.name+' ／ '+outfit.name;$('ccIacharaLink').hidden=!character.link;if(character.link)$('ccIacharaLink').href=character.link;else $('ccIacharaLink').removeAttribute('href');
+ $('ccImport').value='';$('ccSearch').value='';$('ccOutSearch').value='';$('ccOutOnly').checked=false;$('ccFilter').value=list.every(ccSaved)?'all':'unconfirmed';$('ccBase').value=character.ccfoliaPiece||'';$('ccKeepFaces').checked=true;$('ccBaseDetails').open=false;
+ const scopes=ccScopeOptions(outfit.id);ccSetOptions($('ccScope'),scopes,'all');ccSetOptions($('ccOutScope'),scopes,'all');
+ const order=ccOrderPrefs(),paletteOrder=GALLERY_SORTS.includes(prefs.gallerySort)?prefs.gallerySort:'registration';ccSetOptions($('ccOutSort'),[['palette','パレットと同じ（'+CC_ORDER_LABELS[paletteOrder]+'）'],...GALLERY_SORTS.map(key=>[key,CC_ORDER_LABELS[key]])],order.sort);$('ccGroupFolders').checked=order.group;
+ ccRefreshMain('');
+ $('ccImportHelp').open=!hasLinks;ccStatus('ccImportStatus');ccResetCopyFeedback();$('ccLinkDialog').showModal();ccSwitchTab(ccSession.tab);
+}
+function ccSwitchTab(tab){
+ if(!ccSession||ccSaving||(ccMatching&&tab!=='link'))return;
+ ccSession.tab=tab==='link'?'link':'output';
+ const output=ccSession.tab==='output';
+ $('ccTabOutput').setAttribute('aria-pressed',String(output));$('ccTabLink').setAttribute('aria-pressed',String(!output));
+ $('ccOutputPanel').hidden=!output;$('ccLinkPanel').hidden=output;$('ccFooterOutput').hidden=!output;$('ccFooterLink').hidden=output;
+ if(output)$('ccRows').replaceChildren();else $('ccOutGrid').replaceChildren();$('ccBody').scrollTop=0;ccResetCopyFeedback();ccRender();
+}
+function ccVisible(){
+ const scope=$('ccScope').value,query=nameKey($('ccSearch').value.trim()),filter=$('ccFilter').value;
+ return ccItems().filter(e=>{
+  if(!ccScopeMatches(e,scope)||!ccQueryMatches(e,query))return false;
+  if(filter==='proposed')return !ccEffective(e)&&ccSession.proposals.has(e.id);
+  if(filter==='linked')return !!ccSaved(e)&&!ccSession.draft.has(e.id);
+  if(filter==='unconfirmed')return !ccSaved(e)||ccSession.draft.has(e.id);
+  return true;
+ });
+}
+function ccOutputVisible(){
+ const scope=$('ccOutScope').value,query=nameKey($('ccOutSearch').value.trim()),only=$('ccOutOnly').checked;
+ return ccOrderedImages(ccItems().filter(e=>!!ccSaved(e)&&ccScopeMatches(e,scope)&&ccQueryMatches(e,query)&&(!only||ccSession.selected.has(e.id))));
+}
+function ccRefreshMain(value=$('ccMain').value){
+ const options=[['','指定しない（元の立ち絵を維持）'],...ccItems().filter(ccSaved).map(e=>[e.id,kindLabel(assetKind(e))+'：'+e.name])];
+ ccSetOptions($('ccMain'),options,options.some(x=>x[0]===value)?value:'');
+}
+function ccResetCopyFeedback(){
+ const message=$('ccCopyMessage');message.textContent='ココフォリアの盤面で Ctrl+V して、新しい駒を作成します。';message.classList.remove('cc-copied');
+}
+function ccRenderOutputGrid(){
+ const visible=ccOutputVisible(),host=$('ccOutGrid');
+ host.replaceChildren();
+ $('ccOutVisible').textContent=visible.length+'枚を表示';
+ if(!visible.length)host.append(element('div','empty-small',ccItems().some(ccSaved)?'表示条件に一致する画像がありません。':'画像連携画面で画像URLを登録してください。'));
+ for(const e of visible){
+  const selected=ccSession.selected.has(e.id),card=button('','cc-out-card',()=>{
+   if(ccSession.selected.has(e.id))ccSession.selected.delete(e.id);else ccSession.selected.add(e.id);
+   if($('ccOutOnly').checked)ccRenderOutputGrid();else{card.setAttribute('aria-pressed',String(ccSession.selected.has(e.id)));ccUpdateOutputSelection()}
+   ccUpdateOutput();
+  });
+  card.setAttribute('aria-pressed',String(selected));card.setAttribute('aria-label',e.name+'を出力');card.title=e.name;card.dataset.ccOrderId=e.id;
+  const thumb=element('div','cc-thumb'),check=element('span','cc-out-mark','✓'),orderMark=element('span','cc-out-order');orderMark.hidden=true;check.setAttribute('aria-hidden','true');ccLocalThumb(thumb,e);
+  const folder=outfitFolders(state,ccSession.outfitId).find(f=>f.id===folderOf(e));
+  card.append(thumb,check,orderMark,element('span','cc-out-name',e.name),element('span','cc-out-folder',assetKind(e)==='portrait'?'立ち絵':folder?.name||'未分類'));host.append(card);
+ }
+ ccUpdateOutputSelection();
+}
+function ccUpdateOutputSelection(){
+ const visible=ccOutputVisible(),ranks=new Map(ccOrderedSelection().map((e,i)=>[e.id,i+1]));
+ for(const card of $('ccOutGrid').children){const mark=card.querySelector('.cc-out-order');if(!mark)continue;const rank=ranks.get(card.dataset.ccOrderId);mark.hidden=!rank;mark.textContent=rank?String(rank):'';const e=expressionBy(state,card.dataset.ccOrderId);if(e)card.setAttribute('aria-label',e.name+(rank?'、出力順 '+rank+'番':'、未選択'));}
+ ccUpdateOrderExplanation();
+ $('ccOutVisible').textContent=visible.length+'枚を表示（うち '+visible.filter(e=>ccSession.selected.has(e.id)).length+'枚選択）';
+ $('ccSelectShown').disabled=!visible.some(e=>!ccSession.selected.has(e.id));
+ $('ccDeselectShown').disabled=!visible.length||(visible.every(e=>ccSession.selected.has(e.id))&&visible.length===ccSession.selected.size);
+ $('ccClearSelected').disabled=!ccSession.selected.size;
+}
+function ccLocalThumb(host,e){
+ host.textContent='読込中';nearViewport(host,async()=>{try{const thumb=await loadCoverThumb(e.id);if(!host.isConnected)return;const img=element('img');img.alt=e.name;img.src=thumb.url;host.replaceChildren(img)}catch{if(host.isConnected)host.textContent='表示不可'}});
+}
+function ccRemoteThumb(host,url,name){
+ if(!url){host.textContent='未連携';return}const img=element('img');img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.alt=name||'ココフォリア画像';img.onerror=()=>{if(img.isConnected)host.textContent='表示不可'};img.src=url;host.replaceChildren(img);
+}
+function ccProposalList(){
+ const list=ccItems(),raw=new Map(),counts=new Map();
+ for(const e of list){if(ccEffective(e))continue;const candidates=ccNameCandidates(e,ccSession.items);raw.set(e.id,candidates);if(candidates.length===1){const k=ccUrlKey(candidates[0].url);counts.set(k,(counts.get(k)||0)+1)}}
+ const prior=ccSession.proposals;ccSession.proposals=new Map();
+ for(const e of list){if(ccEffective(e))continue;const p=prior.get(e.id);if(p?.reason==='画像一致'&&ccSession.items.some(x=>x.url===p.url)){ccSession.proposals.set(e.id,p);continue}const candidates=raw.get(e.id)||[];
+  if(candidates.length===1&&counts.get(ccUrlKey(candidates[0].url))===1)ccSession.proposals.set(e.id,{...candidates[0],reason:'名前一致'});
+ }
+}
+function ccReadImport(){
+ try{const {items,skipped}=ccParseImport($('ccImport').value);const merged=new Map(ccSession.items.map(x=>[ccUrlKey(x.url),x]));for(const item of items){const k=ccUrlKey(item.url);if(!merged.has(k)||item.name)merged.set(k,item)}ccSession.items=[...merged.values()];$('ccFilter').value='unconfirmed';$('ccImportHelp').open=false;ccProposalList();ccStatus('ccImportStatus',items.length+'件を取り込みました（合計 '+ccSession.items.length+'件）。'+(skipped?'無効なURL '+skipped+'件を除外。':'')+' 名前一致などの候補を確認してください。');ccRender()}catch(e){ccStatus('ccImportStatus',e.message,true)}
+}
+function ccRender(){
+ if(!ccSession)return;
+ const list=ccItems(),linked=list.filter(ccSaved).length,proposed=list.filter(e=>!ccEffective(e)&&ccSession.proposals.has(e.id)).length,unlinked=list.length-linked;
+ $('ccTabLinkCount').textContent=linked+' / '+list.length+'枚'+(ccSession.draft.size?' ・ 未保存':'');
+ $('ccTabOutput').disabled=ccSaving||ccMatching;$('ccTabLink').disabled=ccSaving;$('ccGoOutput').disabled=ccSaving||ccMatching;$('ccClose').disabled=ccSaving;
+ $('ccLinkedCount').textContent=String(linked);$('ccLinkedTotal').textContent='/ '+list.length+'枚 保存済み';$('ccProgress').max=Math.max(1,list.length);$('ccProgress').value=linked;
+ $('ccProgressText').textContent=unlinked?'未連携 '+unlinked+'枚'+(proposed?' ／ 候補 '+proposed+'枚':''):'すべて連携済み';
+ $('ccImportBadge').textContent=ccSession.items.length?'取込済み '+ccSession.items.length+'件':'初回・追加時';
+ $('ccOutputLinked').textContent=linked+'枚 連携済み';
+ const excluded=list.filter(e=>assetKind(e)==='expression'&&!ccSaved(e)).length;
+ $('ccMissingNotice').hidden=!excluded&&!ccSession.draft.size;
+ $('ccMissingNotice').textContent=ccSession.draft.size?'画像の連携に未保存の変更があります。「画像を連携」で保存してください。':excluded?'未連携の表情差分 '+excluded+'枚は表示・出力対象から除外しています。必要な場合は「画像を連携」で登録してください。':'';
+ $('ccGoLink').textContent=unlinked||ccSession.draft.size?'画像を連携する':'紐付けを確認';
+ if(ccSession.tab==='link'){
+  ccRenderLinks();
+ }else{
+  ccRefreshMain();ccRenderOutputGrid();
+ }
+ ccUpdateOutput();
+}
+function ccRenderLinks(){
+ const visible=ccVisible(),host=$('ccRows');host.replaceChildren();
+ $('ccLinkVisible').textContent=visible.length+'枚を表示';
+ if(!visible.length)host.append(element('div','empty-small','表示条件に一致する画像がありません。'));
+ for(const e of visible){
+  const row=element('div','cc-row');
+  const local=element('div','cc-image-cell'),lt=element('div','cc-thumb'),ln=element('div');ln.append(element('strong','',e.name),element('div','subtle',originalFileName(e)));local.append(lt,ln);ccLocalThumb(lt,e);
+  const url=ccEffective(e),proposal=!url&&ccSession.proposals.get(e.id),remote=element('div','cc-image-cell'),rt=element('div','cc-thumb'),rn=element('div');
+  const match=ccSession.items.find(x=>(url||proposal?.url)&&ccUrlKey(x.url)===ccUrlKey(url||proposal.url));
+  rn.textContent=url?(match?.name||'紐付け済み画像'):proposal?proposal.name||'画像一致候補':ccNameCandidates(e,ccSession.items).length?'複数候補あり':'未連携';
+  remote.append(rt,rn);ccRemoteThumb(rt,url||proposal?.url,match?.name||proposal?.name);
+  const actions=element('div','cc-row-actions'),status=ccSession.draft.has(e.id)?url?'承認済・未保存':'解除予定':url?'連携済み':proposal?proposal.reason+'候補':'未連携';
+  actions.append(element('span',url&&!ccSession.draft.has(e.id)?'cc-linked':'cc-pending',status));
+  if(proposal){const approve=button('承認','button small',()=>{ccSession.draft.set(e.id,proposal.url);ccSession.proposals.delete(e.id);ccRender()});approve.disabled=ccSaving||ccMatching;actions.append(approve)}
+  const pick=button(url?'変更・解除':'画像を選択','button small quiet',()=>ccOpenPick(e.id));pick.disabled=ccSaving||ccMatching;actions.append(pick);row.append(local,remote,actions);host.append(row);
+ }
+ const proposals=visible.filter(e=>!ccEffective(e)&&ccSession.proposals.has(e.id)).length;
+ $('ccMatchBytes').disabled=!ccSession.items.length||ccSaving||(!globalThis.crypto?.subtle&&!ccMatching);$('ccMatchBytes').textContent=ccMatching?'照合を中止':'画像データで照合';
+ $('ccReadImport').disabled=ccSaving||ccMatching;$('ccConfirmProposed').disabled=ccSaving||ccMatching||!proposals;$('ccConfirmProposed').textContent=proposals?'候補を一括承認（'+proposals+'枚）':'候補を一括承認';
+ $('ccSave').disabled=ccSaving||ccMatching||!ccSession.draft.size||writeBlocked;
+ $('ccSaveNote').textContent=ccSaving?'保存中…':ccSession.draft.size?ccSession.draft.size+'件の変更が未保存です':ccSession.savedFeedback||'保存した画像URLは次回も利用できます。';
+}
+function ccUpdateOutput(){
+ const list=ccItems(),selected=ccOrderedSelection(),main=list.find(e=>e.id===$('ccMain').value),missing=selected.filter(e=>!ccSaved(e));
+ const stored=characterBy(state,ccSession.characterId)?.ccfoliaPiece||'',raw=$('ccBase').value.trim();
+ $('ccSaveBase').disabled=ccSaving||ccMatching||writeBlocked||raw===stored;$('ccBaseNote').textContent=raw===stored?(stored?'保存済み（キャラクター共通）':'保存すると次回も使用できます。'):'未保存の駒データ'+(!raw?'（保存すると登録済みデータを解除）':'');
+ $('ccBaseBadge').textContent=raw===stored?(stored?'保存済み':'未設定・任意'):'未保存';
+ $('ccSelectedCount').textContent=String(selected.length);$('ccTabOutputCount').textContent=selected.length+'枚選択';
+ let message=selected.length+'枚を出力 ／ 基本立ち絵：'+(main?.name||'指定なし');
+ let error='';
+ if(main&&!ccSaved(main))error='指定した基本立ち絵が未連携です。';
+ if(missing.length)error+=(error?' ':'')+'選択中の未連携画像が '+missing.length+'枚あります。';
+ if(ccSession.draft.size)error+=(error?' ':'')+'画像連携画面で変更を保存してください。';
+ if(!error){try{ccBuildPiece($('ccBase').value,characterBy(state,ccSession.characterId),main,selected,$('ccKeepFaces').checked,ccSaved)}catch(e){error=e.message}}
+ ccStatus('ccOutputStatus',message+(error?'\n'+error:''),!!error);$('ccCopy').disabled=!!error||ccSaving||ccMatching;
+ ccResetCopyFeedback();
+}
+function ccOpenPick(id){
+ ccPickId=id;ccPickPage=0;const e=expressionBy(state,id);if(!e)return;
+ $('ccPickName').textContent=e.name;$('ccManualUrl').value=ccEffective(e)||ccSession.proposals.get(id)?.url||'';ccStatus('ccPickStatus');$('ccPickSearch').value='';$('ccPickLocal').replaceChildren();ccLocalThumb($('ccPickLocal'),e);$('ccPickDialog').showModal();ccRenderPick();
+}
+function ccRenderPick(){
+ const e=expressionBy(state,ccPickId),query=nameKey($('ccPickSearch').value.trim()),matches=new Set(ccNameCandidates(e,ccSession.items).map(x=>x.url));
+ const filtered=ccSession.items.filter(x=>!query||nameKey(x.name).includes(query)||x.url.includes(query)).sort((a,b)=>Number(matches.has(b.url))-Number(matches.has(a.url)));
+ const pages=Math.max(1,Math.ceil(filtered.length/24));ccPickPage=Math.min(Math.max(0,ccPickPage),pages-1);const grid=$('ccPickGrid');grid.replaceChildren();
+ for(const item of filtered.slice(ccPickPage*24,ccPickPage*24+24)){const b=button('','cc-pick-item',()=>{ccSession.draft.set(ccPickId,item.url);ccSession.proposals.delete(ccPickId);$('ccPickDialog').close();ccRender()});const thumb=element('div','cc-thumb');ccRemoteThumb(thumb,item.url,item.name);b.append(thumb,element('span','',item.name||'名前なし'),element('span','subtle',matches.has(item.url)?'名前一致候補':'選択'));grid.append(b)}
+ if(!filtered.length)grid.append(element('p','subtle','取り込んだ画像がありません。URLを直接指定することもできます。'));
+ $('ccPickPages').textContent=filtered.length+'件 ・ '+(ccPickPage+1)+' / '+pages;$('ccPickPrev').disabled=ccPickPage===0;$('ccPickNext').disabled=ccPickPage>=pages-1;
+}
+async function ccSaveBase(){
+ if(!ccSession||ccSaving||ccMatching||!ccAllowed())return;
+ const raw=$('ccBase').value.trim(),characterId=ccSession.characterId;
+ try{if(raw)ccParseBase(raw)}catch(e){ccStatus('ccOutputStatus',e.message,true);return}
+ ccSaving=true;ccRender();try{const ok=await queueMutation(s=>{const c=characterBy(s,characterId);if(!c)throw Error('キャラクターが見つかりません。');if(raw)c.ccfoliaPiece=raw;else delete c.ccfoliaPiece});if(ok)notify(raw?'駒データを保存しました。':'保存済みの駒データを解除しました。')}finally{ccSaving=false;ccRender()}
+}
+async function ccSaveLinks(){
+ if(!ccSession||ccSaving||ccMatching||!ccSession.draft.size)return;
+ if(!ccAllowed()){ccStatus('ccImportStatus','他の処理の完了後に保存してください。',true);return}
+ const changes=new Map(ccSession.draft),session=ccSession,newlyLinked=new Set([...changes].filter(([key,url])=>url&&!ccSaved(expressionBy(state,key))).map(([key])=>key));ccSaving=true;ccRender();
+ try{const ok=await queueMutation(s=>{for(const [key,url] of changes){const e=expressionBy(s,key);if(!e||e.outfitId!==session.outfitId)throw Error('衣装の画像が変更されました。開き直してください。');if(url)e.ccfoliaUrl=ccSafeUrl(url);else delete e.ccfoliaUrl}});
+  if(ok){for(const [key,url] of changes){const e=expressionBy(state,key);if(!url)session.selected.delete(key);else if(newlyLinked.has(key)&&assetKind(e)==='expression')session.selected.add(key)}session.draft.clear();session.savedFeedback=changes.size+'件を保存しました。駒のコピーへ進めます。';ccStatus('ccImportStatus',session.savedFeedback);notify('ココフォリアの画像URLを保存しました。');ccProposalList()}
+ }finally{ccSaving=false;ccRender()}
+}
+async function ccMatchImages(){
+ if(ccMatching){ccAbort?.abort();return}
+ if(!ccSession.items.length)return;
+ if(!globalThis.crypto?.subtle){ccStatus('ccImportStatus','画像照合はHTTPSのブラウザで利用できます。',true);return}
+ const session=ccSession,controller=new AbortController();ccAbort=controller;ccMatching=true;ccRender();let errors=0,matched=0;
+ const digest=async blob=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())),v=>v.toString(16).padStart(2,'0')).join('');
+ try{
+  const locals=new Map();for(const e of ccItems().filter(e=>!ccEffective(e))){if(controller.signal.aborted)return;const blob=await readStore('images',e.id);if(blob instanceof Blob&&blob.size<=20*1024*1024){const hash=await digest(blob),ids=locals.get(hash)||[];ids.push(e.id);locals.set(hash,ids)}}
+  if(!locals.size){ccStatus('ccImportStatus','未連携で照合可能な画像がありません。');return}
+  let done=0;
+  for(const item of session.items){if(controller.signal.aborted)break;ccStatus('ccImportStatus','画像データ照合中 '+done+' / '+session.items.length+'件');
+   const timeout=new AbortController(),abort=()=>timeout.abort();controller.signal.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,6000);
+   try{const response=await fetch(item.url,{credentials:'omit',referrerPolicy:'no-referrer',signal:timeout.signal});if(!response.ok||Number(response.headers.get('content-length'))>20*1024*1024)throw Error('読込不可');const blob=await response.blob();if(blob.size>20*1024*1024)throw Error('容量上限');const ids=locals.get(await digest(blob))||[];
+    for(const key of ids){if(!session.proposals.has(key)||session.proposals.get(key).reason!=='画像一致'){session.proposals.set(key,{...item,reason:'画像一致'});matched++}}
+   }catch{errors++}finally{clearTimeout(timer);controller.signal.removeEventListener('abort',abort);done++}
+   if(errors>=5&&done===errors)break; // CORS/connection failure: avoid repeating the same failure for dozens of URLs.
+  }
+  ccStatus('ccImportStatus',(controller.signal.aborted?'照合を中止しました。':'照合終了。')+' 画像一致候補 '+matched+'枚 ・ 読込不可 '+errors+'件。'+(errors?'通信制限などで読み込めない画像は名前・プレビューで確認してください。':''));
+ }catch(e){ccStatus('ccImportStatus','照合に失敗しました。'+e.message,true)}finally{ccAbort=null;ccMatching=false;ccRender()}
+}
+function ccClose(){
+ if(ccSaving)return;
+ if(ccMatching){ccAbort?.abort();ccStatus('ccImportStatus','照合を中止しています。完了後に閉じてください。');return}
+ if(ccSession&&(ccSession.draft.size||$('ccBase').value.trim()!==(characterBy(state,ccSession.characterId)?.ccfoliaPiece||''))&&!confirm('未保存の紐付け・駒データの変更を破棄して閉じますか？'))return;
+ ccAbort?.abort();$('ccLinkDialog').close();
+}
+$('ccOpen').onclick=ccOpen;$('ccClose').onclick=ccClose;
+$('ccLinkDialog').addEventListener('cancel',e=>{e.preventDefault();ccClose()});
+$('ccLinkDialog').addEventListener('close',()=>{if($('ccLinkDialog').open)return;ccAbort?.abort();$('ccRows').replaceChildren();$('ccOutGrid').replaceChildren();if(!ccMatching)ccSession=null});
+$('ccBookmark').onclick=async()=>{if(await copyText(ccBookmarklet))ccStatus('ccImportStatus','ブックマークレットをコピーしました。')};
+$('ccReadImport').onclick=ccReadImport;$('ccMatchBytes').onclick=ccMatchImages;
+for(const id of ['ccScope','ccFilter'])$(id).onchange=ccRender;$('ccSearch').oninput=ccRender;
+$('ccTabOutput').onclick=$('ccGoOutput').onclick=()=>ccSwitchTab('output');
+$('ccTabLink').onclick=$('ccGoLink').onclick=()=>ccSwitchTab('link');
+for(const id of ['ccOutScope','ccOutOnly'])$(id).onchange=()=>{ccRenderOutputGrid();ccUpdateOutput()};$('ccOutSearch').oninput=()=>{ccRenderOutputGrid();ccUpdateOutput()};
+for(const id of ['ccOutSort','ccGroupFolders'])$(id).onchange=()=>{ccSaveOrderPrefs();ccRenderOutputGrid();ccUpdateOutput()};
+$('ccSelectShown').onclick=()=>{ccOutputVisible().forEach(e=>ccSession.selected.add(e.id));ccRenderOutputGrid();ccUpdateOutput()};
+$('ccDeselectShown').onclick=()=>{ccSession.selected=new Set(ccOutputVisible().map(e=>e.id));ccRenderOutputGrid();ccUpdateOutput()};
+$('ccClearSelected').onclick=()=>{ccSession.selected.clear();ccRenderOutputGrid();ccUpdateOutput()};
+$('ccConfirmProposed').onclick=()=>{const rows=ccVisible().filter(e=>!ccEffective(e)&&ccSession.proposals.has(e.id));if(!rows.length||!confirm('表示中の '+rows.length+'枚の候補を承認しますか？\n画像が正しいことを確認してください。'))return;for(const e of rows){ccSession.draft.set(e.id,ccSession.proposals.get(e.id).url);ccSession.proposals.delete(e.id)}ccRender()};
+$('ccSave').onclick=ccSaveLinks;
+$('ccPickClose').onclick=()=>$('ccPickDialog').close();$('ccPickSearch').oninput=()=>{ccPickPage=0;ccRenderPick()};$('ccPickPrev').onclick=()=>{ccPickPage--;ccRenderPick()};$('ccPickNext').onclick=()=>{ccPickPage++;ccRenderPick()};
+$('ccManualConfirm').onclick=()=>{const url=ccSafeUrl($('ccManualUrl').value);if(!url){ccStatus('ccPickStatus','ココフォリアに登録済みの画像URLを入力してください。',true);return}ccSession.draft.set(ccPickId,url);ccSession.proposals.delete(ccPickId);$('ccPickDialog').close();ccRender()};
+$('ccClearLink').onclick=()=>{const e=expressionBy(state,ccPickId);if(ccSaved(e))ccSession.draft.set(ccPickId,'');else ccSession.draft.delete(ccPickId);ccSession.proposals.delete(ccPickId);$('ccPickDialog').close();ccRender()};
+$('ccSaveBase').onclick=ccSaveBase;$('ccBase').oninput=ccUpdateOutput;$('ccMain').onchange=ccUpdateOutput;$('ccKeepFaces').onchange=ccUpdateOutput;
+$('ccCopy').onclick=async()=>{if(!ccSession||ccSession.draft.size)return;try{const list=ccItems(),main=list.find(e=>e.id===$('ccMain').value),selected=ccOrderedSelection();const piece=ccBuildPiece($('ccBase').value,characterBy(state,ccSession.characterId),main,selected,$('ccKeepFaces').checked,ccSaved);if(await copyText(JSON.stringify(piece))){$('ccCopyMessage').textContent='コピーしました！ ココフォリアの盤面で Ctrl+V してください。';$('ccCopyMessage').classList.add('cc-copied');notify('駒データをコピーしました。ココフォリアの盤面に貼り付けてください。')}else $('ccCopyMessage').textContent='自動コピーができなかったため、表示された文字列を手動でコピーしてください。'}catch(e){ccStatus('ccOutputStatus',e.message,true)}};
+
 init();
 /* Google Drive sync v3: staged large-image sync, retries, progress, account guard. */
 function installTRPGDriveSync(adapter){
