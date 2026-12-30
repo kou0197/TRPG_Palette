@@ -2190,18 +2190,177 @@ dialog::backdrop{background:#1a243d66}
  #warehousePage #warehouseReadTabs button{font-size:11px;min-height:39px;padding:5px 2px}
 }
 
+/* First-use workspace: a compact image-first layout with a clearer action hierarchy. */
+/* Restore the original muted blue-green theme. Keep the first-use layout. */
+:root{
+ --page:#f6f5f2;--surface:#fffefa;--sub:#efeee9;
+ --ink:#323d3d;--muted:#667270;--line:#deded6;--line-soft:#e9e7e1;
+ --accent:#397984;--accent-hover:#306974;--accent-bg:#e3eeed;--accent-text:#326770;
+ --ui-art:#eeeee9;--ui-radius:14px;--ui-control-radius:9px;
+ --ui-shadow:0 2px 8px #3b49400a;--ui-hover-shadow:0 5px 18px #3b494018;
+ --ui-focus:0 0 0 3px #39798425;
+ --shadow:0 2px 6px #3b494012;--dialog-shadow:0 20px 64px #323b3935;
+}
+:root[data-theme=dark]{
+ --page:#202124;--surface:#292b30;--sub:#303238;
+ --ink:#e8e9ed;--muted:#afb5bf;--line:#454951;--line-soft:#383c43;
+ --accent:#8cb8bb;--accent-hover:#a1c8ca;--accent-bg:#354b4a;--accent-text:#b3d5d5;
+ --ui-art:#30343a;--ui-focus:0 0 0 3px #8cb8bb30;
+ --ui-shadow:none;--ui-hover-shadow:0 6px 18px #0004;
+ --shadow:none;--dialog-shadow:0 20px 64px #0009;
+}
+.brand-copy{min-width:0;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25;gap:3px}
+.brand-copy h1{margin:0;overflow-wrap:anywhere}
+.brand-copy .save-state{display:flex;align-items:center;white-space:nowrap;font-size:10px;line-height:1.2}
+.header-inner{min-height:68px;grid-template-columns:minmax(0,1fr) minmax(280px,1.5fr) minmax(0,1fr)}
+.brand-mark{background:var(--accent-bg);border-color:transparent}
+.main-nav{width:100%;max-width:420px;justify-self:center;padding:2px;gap:4px;background:transparent;border:0;overflow:visible}
+.main-nav::before{display:none}
+.main-nav button{min-width:0;border-radius:9px;padding:7px 9px;line-height:1.35;color:var(--muted);white-space:normal}
+.main-nav button[aria-current=page]{background:var(--accent-bg);color:var(--accent-text)}
+.main-nav button:hover:not([aria-current=page]){background:var(--sub);color:var(--ink)}
+.header-right #guideOpen,.header-right #settingsOpen{min-height:37px;padding:6px 13px;font-size:12px}
+.header-right #guideOpen{border-color:transparent;background:transparent;color:var(--accent-text)}
+.header-right #guideOpen:hover{background:var(--accent-bg)}
+/* Two explicit registration methods, with one ordinary entry on a populated list. */
+.library-empty{min-height:360px;border:1px solid var(--line);padding:35px 16px;border-radius:18px;box-shadow:var(--ui-shadow)}
+.library-empty .empty-portrait-icon{background:var(--accent-bg);color:var(--accent-text)}
+.library-empty h3{font-size:21px;line-height:1.4;text-align:center}
+.library-empty p{max-width:460px;line-height:1.7;margin-bottom:8px}
+.registration-choices{display:grid;gap:10px;width:min(100%,650px);grid-template-columns:repeat(2,minmax(0,1fr));text-align:left}
+.register-choice{min-width:0;min-height:110px;display:flex;gap:12px;align-items:center;text-align:left;white-space:normal;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:13px;padding:16px;cursor:pointer}
+.register-choice:disabled{opacity:.45;cursor:not-allowed}
+.register-choice:hover:not(:disabled){border-color:var(--accent);background:var(--accent-bg)}
+.register-choice.register-import,#characterPieceImport,#characterEmptyImport{border-color:var(--accent);background:var(--accent-bg);color:var(--ink)}
+.register-choice.register-import:hover:not(:disabled){box-shadow:0 0 0 1px var(--accent)}
+.register-choice-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:6px}
+.register-choice-copy strong{font-size:15px;line-height:1.4;font-weight:750}
+.register-choice-copy small{font-size:12px;font-weight:400;line-height:1.65;color:var(--muted);overflow-wrap:anywhere}
+.register-arrow{font-size:24px;color:var(--accent-text);line-height:1;flex:none}
+.register-symbol{width:36px;height:36px;flex:0 0 36px;border-radius:9px;background:var(--sub);border:1px solid var(--line);position:relative;color:var(--accent-text)}
+.register-import .register-symbol{background:var(--surface);border-color:transparent}
+.import-symbol:before{content:"";position:absolute;top:8px;left:11px;width:12px;height:18px;border:1.5px solid currentColor;border-radius:3px}
+.import-symbol:after{content:"↓";position:absolute;left:12px;top:7px;font-size:15px;font-weight:750}
+.person-symbol:before{content:"";position:absolute;top:6px;left:13px;width:8px;height:8px;border:1.5px solid currentColor;border-radius:50%}
+.person-symbol:after{content:"";position:absolute;bottom:6px;left:8px;width:18px;height:9px;border:1.5px solid currentColor;border-radius:8px 8px 3px 3px}
+#characterRegisterDialog{width:min(520px,calc(100vw - 20px))}
+#characterRegisterDialog .registration-choices{grid-template-columns:1fr}
+#characterRegisterDialog .register-choice{min-height:84px;padding:13px}
+.character-library-card{border-radius:14px}
+.character-art-wrap{background:var(--ui-art)}
+.character-info{padding:12px;gap:5px}
+.character-name{font-size:15px}
+.character-library-card.current-character{box-shadow:0 0 0 1px var(--accent)}
+/* Selected character remains a shared, full-width workspace for both modes. */
+.character-workspace{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--ui-shadow);margin-bottom:14px}
+.character-context .button{border:0;background:var(--sub);color:var(--accent-text)}
+.character-workspace-tabs{background:transparent;border:0;gap:4px;padding:0}
+.character-workspace-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;border-radius:8px;min-height:42px;padding:8px 12px;line-height:1.4}
+.character-workspace-tabs button[aria-current=page]{border-color:transparent;background:var(--accent-bg)}
+.workspace-tab-icon{position:relative;display:inline-block;width:16px;height:16px;flex:0 0 16px;color:currentColor}
+.tab-images:before{content:"";position:absolute;inset:2px;border:1.5px solid currentColor;border-radius:3px}
+.tab-images:after{content:"";position:absolute;width:7px;height:7px;bottom:3px;left:5px;transform:rotate(45deg);border-left:1.5px solid currentColor;border-top:1.5px solid currentColor}
+.tab-data:before{content:"";position:absolute;inset:1px 3px;border:1.5px solid currentColor;border-radius:3px}
+.tab-data:after{content:"";position:absolute;left:6px;right:6px;top:5px;height:1px;background:currentColor;box-shadow:0 3px currentColor,0 6px currentColor}
+#palettePage>.section-head h2{font-size:19px;letter-spacing:0}
+#palettePage #ccOpen{min-height:38px;padding-inline:13px}
+#palettePage #selectionManage{min-height:38px}
+#paletteSelection:not(.is-expanded){padding:6px}
+#paletteSelection:not(.is-expanded) .selection-field{padding:4px 7px}
+#paletteSelection:not(.is-expanded) .selection-tile{min-height:36px;padding:5px 8px}
+#paletteSelection:not(.is-expanded) .selection-open{font-size:10px;display:flex;align-items:center;gap:3px;color:var(--muted)}
+#paletteSelection:not(.is-expanded) .selection-open span{font-size:12px}
+#paletteSelection:not(.is-expanded) .field-heading>span{font-size:11px}
+#palettePage .asset-toolbar{padding:2px 0}
+#palettePage .asset-switch{border-color:var(--line);background:var(--surface)}
+#palettePage .asset-switch::before{display:none}
+#palettePage .asset-tab[aria-pressed=true]{background:var(--accent-bg)}
+#palettePage .asset-tab{min-height:38px}
+#palettePage .import-actions .button,#palettePage .asset-toolbar #importTop{min-height:38px}
+#palettePage .gallery-status-left{flex:1 1 auto;min-width:0}
+#palettePage .gallery-status-right{flex:0 1 auto}
+#palettePage .palette-help-toggle{font-size:11px;color:var(--accent-text);padding:4px 5px;min-height:32px;white-space:nowrap}
+#palettePage .palette-help-toggle[aria-expanded=true]{background:var(--accent-bg)}
+.palette-quick-help{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px 14px;margin:0 0 9px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.palette-quick-help>div{min-width:0}
+.palette-quick-help strong{font-size:12px;font-weight:750;color:var(--accent-text)}
+.palette-quick-help p{font-size:12px;color:var(--muted);line-height:1.65;margin:4px 0 0}
+#gallery .card{border-radius:12px}
+#gallery .card-name{font-weight:750}
+#gallery .card-actions .button{min-height:35px}
+#gallery .card-copy{font-weight:750;border-color:transparent}
+#warehousePage .warehouse-page-head h2{font-size:23px}
+#warehousePage .warehouse-view-actions .button{white-space:normal;line-height:1.35}
+#warehousePage .warehouse-import-notice{border:1px solid var(--line);border-left:3px solid var(--accent);background:var(--accent-bg);padding:13px;border-radius:10px;gap:8px 16px}
+#warehousePage .warehouse-import-notice>div{flex:1 1 240px;min-width:0}
+#warehousePage .warehouse-import-notice p{margin-top:4px}
+#warehousePage #warehouseReadImportEmpty{flex:0 1 auto}
+#historyEmpty{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:18px;text-align:left}
+#historyEmpty p{margin:4px 0 0}
+.guide-text{display:grid;gap:8px}
+.guide-topic{border:1px solid var(--line);border-radius:10px;background:var(--surface);overflow:hidden}
+.guide-topic summary{font-weight:750;font-size:14px;padding:12px;cursor:pointer;color:var(--ink)}
+.guide-topic[open] summary{background:var(--accent-bg);color:var(--accent-text)}
+.guide-topic-body{padding:10px 13px 13px;overflow-wrap:anywhere}
+.guide-topic-body p,.guide-topic-body ol{margin-block:5px 9px}
+@media(max-width:850px){
+ .header-inner{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;gap:5px 9px;padding:8px 14px}
+ .brand{grid-column:1;grid-row:1}
+ .header-right{grid-column:2;grid-row:1}
+ .main-nav{grid-column:1/-1;grid-row:2;max-width:none;align-self:center;margin:0}
+}
+@media(max-width:620px){
+ .header-inner{padding:7px max(10px,env(safe-area-inset-right,0px)) 6px max(10px,env(safe-area-inset-left,0px))}
+ .brand h1{font-size:14px}
+ .header-right{gap:3px}
+ .header-right #guideOpen,.header-right #settingsOpen{font-size:11px;min-height:36px;padding:5px 8px}
+ .main-nav button{font-size:11px;min-height:36px;padding:5px 3px}
+ .library-empty{min-height:0;gap:9px;padding:23px 12px}
+ .library-empty h3{font-size:18px}
+ .library-empty p{font-size:12px}
+ .registration-choices{grid-template-columns:1fr;gap:8px}
+ .register-choice{min-height:83px;padding:12px 10px;gap:10px}
+ .register-choice-copy strong{font-size:14px}
+ .register-choice-copy small{font-size:11px;line-height:1.5}
+ .character-info{padding:9px}
+ .character-name{font-size:13px}
+ .character-workspace{padding:7px 8px;gap:6px;margin-bottom:10px}
+ .character-workspace-tabs button{font-size:12px;min-height:41px;padding:5px 3px;gap:4px}
+ .workspace-tab-icon{width:14px;height:14px;flex-basis:14px}
+ #palettePage>.section-head h2{font-size:15px}
+ #palettePage #ccOpen,#palettePage #selectionManage{min-height:38px;padding-inline:7px;font-size:11px}
+ #paletteSelection:not(.is-expanded){padding:4px;gap:2px}
+ #paletteSelection:not(.is-expanded) .selection-field{padding:3px}
+ #paletteSelection:not(.is-expanded) .selection-tile{padding:4px;min-height:37px}
+ #paletteSelection:not(.is-expanded) .selection-open{font-size:0}
+ #paletteSelection:not(.is-expanded) .field-heading>span{font-size:10px}
+ #palettePage .gallery-status-left{flex:1 0 auto;justify-content:space-between}
+ #palettePage .gallery-status-right{flex:1 0 auto}
+ .palette-quick-help{grid-template-columns:1fr;gap:10px;padding:10px}
+ #gallery .card{border-radius:9px}
+ #gallery .card-actions .button{min-height:36px;padding-inline:3px}
+ #warehousePage .warehouse-page-head h2{font-size:19px}
+ #warehousePage #warehouseReadImportEmpty{flex:1 1 100%}
+}
+@media(max-width:360px){
+ .brand-mark{display:none}
+ .brand h1{font-size:13px}
+ .header-right #guideOpen,.header-right #settingsOpen{padding-inline:6px}
+ .workspace-tab-icon{display:none}
+}
+
 </style>
 </head>
 <body>
 <header class="app-header">
   <div class="header-inner">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><h1>表情差分パレット</h1></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><div class="brand-copy"><h1>表情差分パレット</h1><span id="saveState" class="save-state" role="status">読み込み中</span></div></div>
     <nav id="mainNav" class="main-nav" data-page="characters" aria-label="画面切替">
-      <button id="navCharacters" type="button" aria-current="page">キャラクター</button>
-      <button id="navPalette" type="button">選択中のキャラ</button>
+      <button id="navCharacters" type="button" aria-current="page">キャラクター一覧</button>
+      <button id="navPalette" type="button">パレット・データ</button>
       <button id="navHistory" type="button">使用履歴</button>
     </nav>
-    <div class="header-right"><span id="saveState" class="save-state" role="status">読み込み中</span><button id="settingsOpen" class="button quiet" type="button">設定</button></div>
+    <div class="header-right"><button id="guideOpen" class="button quiet" type="button" aria-haspopup="dialog">使い方</button><button id="settingsOpen" class="button quiet" type="button" aria-haspopup="dialog">設定</button></div>
   </div>
 </header>
 <main id="main">
@@ -2214,10 +2373,13 @@ dialog::backdrop{background:#1a243d66}
       <select id="characterLibrarySort" aria-label="並び順"><option value="registration">登録順</option><option value="name">名前順</option></select>
       <select id="characterLibraryPageSize" class="page-size-select" aria-label="キャラクター一覧の1ページの表示件数" title="1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36" selected>36 件</option><option value="60">60 件</option></select>
       </div>
-      <div id="characterRegisterActions" class="character-register-actions"><button id="characterPieceImport" class="button quiet" type="button">いあきゃらデータ登録</button><button id="characterLibraryAdd" class="button primary" type="button">＋ キャラクター登録</button></div>
+      <div id="characterRegisterActions" class="character-register-actions"><button id="characterLibraryAdd" class="button primary" type="button" aria-haspopup="dialog">＋ キャラクター登録</button></div>
     </div>
     <div id="characterLibraryGrid" class="character-library-grid" aria-label="キャラクターの立ち絵一覧"></div>
-    <div id="characterLibraryEmpty" class="library-empty" hidden><div class="empty-portrait-icon" aria-hidden="true"><i></i></div><h3>キャラクターがまだ登録されていません</h3><p>キャラクターを登録して、衣装や立ち絵を追加しましょう。</p><div class="character-register-actions"><button id="characterEmptyImport" class="button quiet" type="button">いあきゃらデータ登録</button><button id="characterEmptyAdd" type="button" class="button primary">＋ キャラクター登録</button></div></div>
+    <div id="characterLibraryEmpty" class="library-empty" hidden><div class="empty-portrait-icon" aria-hidden="true"><i></i></div><h3>最初のキャラクターを登録</h3><p>キャラデータがあれば読み込むだけ。あとから立ち絵や表情差分を追加できます。</p><div class="registration-choices">
+<button id="characterEmptyImport" class="register-choice register-import" type="button"><span class="register-symbol import-symbol" aria-hidden="true"></span><span class="register-choice-copy"><strong>データから登録</strong><small>いあきゃらのテキスト出力・ココフォリアの駒JSON</small></span><span class="register-arrow" aria-hidden="true">›</span></button>
+<button id="characterEmptyAdd" class="register-choice register-manual" type="button"><span class="register-symbol person-symbol" aria-hidden="true"></span><span class="register-choice-copy"><strong>名前から登録</strong><small>キャラデータがなくても、立ち絵・差分を管理できます</small></span><span class="register-arrow" aria-hidden="true">›</span></button>
+</div></div>
     <div id="characterLibraryNoMatches" class="empty-small" hidden>一致するキャラクターがありません。<button id="characterLibraryClear" class="text-button" type="button">検索を解除</button></div>
     <div id="characterLibraryPages" class="pagination" hidden><button id="characterLibraryPrev" class="button quiet" type="button">前へ</button><span id="characterLibraryPageLabel"></span><button id="characterLibraryNext" class="button quiet" type="button">次へ</button></div>
   </section>
@@ -2227,39 +2389,39 @@ dialog::backdrop{background:#1a243d66}
       <h2 id="characterWorkspaceName"></h2>
     </div>
     <nav class="character-workspace-tabs" aria-label="選択中のキャラクターの画面">
-      <button id="characterTabPalette" type="button" aria-controls="palettePage" aria-current="page">表情差分パレット</button>
-      <button id="characterTabData" type="button" aria-controls="warehousePage">キャラクターデータ</button>
+      <button id="characterTabPalette" type="button" aria-controls="palettePage" aria-current="page"><span class="workspace-tab-icon tab-images" aria-hidden="true"></span>表情差分パレット</button>
+      <button id="characterTabData" type="button" aria-controls="warehousePage"><span class="workspace-tab-icon tab-data" aria-hidden="true"></span>キャラクターデータ</button>
     </nav>
   </div>
   <section id="palettePage" aria-labelledby="paletteHeading" hidden>
     <div class="section-head">
-      <div><h2 id="paletteHeading" tabindex="-1">表情差分・立ち絵</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div><div class="cc-heading-actions"><button id="ccOpen" class="button quiet" type="button" hidden>ココフォリアへ出力</button><button id="selectionManage" class="button quiet" type="button" aria-expanded="false" aria-controls="paletteSelection">登録・編集 ▾</button></div>
+      <div><h2 id="paletteHeading" tabindex="-1">表情差分・立ち絵</h2><p id="paletteHeadingContext" class="subtle" hidden></p></div><div class="cc-heading-actions"><button id="ccOpen" class="button quiet" type="button" hidden>ココフォリアへ出力</button><button id="selectionManage" class="button quiet" type="button" title="キャラクター・衣装・シナリオの登録と編集" aria-expanded="false" aria-controls="paletteSelection">登録・編集 ▾</button></div>
     </div>
     <section id="paletteSelection" class="selection-panel visual-selection" aria-label="キャラクター・衣装・シナリオの選択">
       <div class="selection-field">
-        <div class="field-heading"><span id="characterFieldLabel">キャラクター <span id="characterTotal" class="selection-total"></span></span><button id="addCharacter" class="text-button" type="button">＋ 登録</button></div>
+        <div class="field-heading"><span id="characterFieldLabel">キャラクター切替 <span id="characterTotal" class="selection-total"></span></span><button id="addCharacter" class="text-button" type="button">＋ 登録</button></div>
         <button id="characterPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="characterFieldLabel selectedCharacterName">
           <span id="selectedCharacterThumb" class="current-thumb cover-thumb"></span>
           <span class="selection-copy"><strong id="selectedCharacterName">未登録</strong><span id="selectedCharacterMeta" class="selection-meta"></span></span>
-          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+          <span class="selection-open">切替 <span aria-hidden="true">▾</span></span>
         </button>
         <div class="field-footer"><button id="editCharacter" type="button" class="text-button" hidden>編集</button><a id="characterLink" class="text-button external-link" target="_blank" rel="noopener noreferrer" hidden>いあきゃら ↗</a></div>
       </div>
       <div class="selection-field">
-        <div class="field-heading"><span id="outfitFieldLabel">衣装 <span id="outfitTotal" class="selection-total"></span></span><button id="addOutfit" class="text-button" type="button">＋ 登録</button></div>
+        <div class="field-heading"><span id="outfitFieldLabel">衣装切替 <span id="outfitTotal" class="selection-total"></span></span><button id="addOutfit" class="text-button" type="button">＋ 登録</button></div>
         <button id="outfitPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="outfitFieldLabel selectedOutfitName">
           <span id="selectedOutfitThumb" class="current-thumb cover-thumb"></span>
           <span class="selection-copy"><strong id="selectedOutfitName">未登録</strong><span id="selectedOutfitMeta" class="selection-meta"></span></span>
-          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+          <span class="selection-open">切替 <span aria-hidden="true">▾</span></span>
         </button>
         <div class="field-footer"><button id="editOutfit" type="button" class="text-button" hidden>編集</button></div>
       </div>
       <div class="selection-field scenario-field">
-        <div class="field-heading"><span id="scenarioFieldLabel">シナリオ <span id="scenarioTotal" class="selection-total"></span></span><button id="addScenario" class="text-button" type="button">＋ 登録</button></div>
+        <div class="field-heading"><span id="scenarioFieldLabel">使用シナリオ <span id="scenarioTotal" class="selection-total"></span></span><button id="addScenario" class="text-button" type="button">＋ 登録</button></div>
         <button id="scenarioPickerOpen" class="selection-tile" type="button" aria-haspopup="dialog" aria-controls="libraryPicker" aria-labelledby="scenarioFieldLabel selectedScenarioName">
           <span id="selectedScenarioThumb" class="current-thumb scenario-thumb" aria-hidden="true"><i class="scenario-symbol"></i></span>
           <span class="selection-copy"><strong id="selectedScenarioName">記録しない</strong><span id="selectedScenarioMeta" class="selection-meta"></span></span>
-          <span class="selection-open">一覧 <span aria-hidden="true">›</span></span>
+          <span class="selection-open">切替 <span aria-hidden="true">▾</span></span>
         </button>
         <div class="field-footer"><button id="editScenario" type="button" class="text-button" hidden>編集</button><label id="autoRecordLabel" class="check-label" hidden><input id="autoRecord" type="checkbox" checked> コピー時に記録</label></div>
       </div>
@@ -2295,9 +2457,10 @@ dialog::backdrop{background:#1a243d66}
       <div id="batchDrop" class="batch-drop"><strong>画像・複数フォルダをまとめてドロップ</strong><span id="batchDropHint">親フォルダを選んで一括読込もできます</span></div>
       <div id="importStatusWrap" class="import-status-wrap" hidden><div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div><button id="importStatusClose" class="text-button" type="button" aria-label="登録のお知らせを閉じる">×</button></div>
       <div class="gallery-status">
-        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span></div>
+        <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><button id="paletteHelpToggle" class="text-button palette-help-toggle" type="button" aria-expanded="false" aria-controls="paletteQuickHelp">操作方法 ▾</button></div>
         <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
+      <div id="paletteQuickHelp" class="palette-quick-help" hidden><div><strong>チャットで表情を切り替える</strong><p>画像カードの「@コピー」を押し、ココフォリアのチャットに貼り付けます。</p></div><div><strong>画像や駒をココフォリアへ</strong><p>画像をドラッグして登録するか、「ココフォリアへ出力」で立ち絵・差分とキャラデータをまとめて出力します。</p></div><div><strong>画像を整理する</strong><p>「選択」で一括移動・削除、「表示設定」で並び順や表示件数を変更できます。</p></div></div>
       <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
       <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
@@ -2307,7 +2470,7 @@ dialog::backdrop{background:#1a243d66}
         <div class="selection-end-actions"><button id="bulkDelete" class="button dangerous" type="button" disabled>削除</button><button id="folderMoveDone" class="button quiet" type="button">終了</button></div>
       </div>
       <div id="gallery" class="gallery" data-density="medium" aria-label="画像一覧"></div>
-      <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span></div>
+      <div id="emptyAsset" class="asset-empty" hidden><span id="emptyAssetTitle" class="empty-asset-title"></span><div class="empty-import-actions"><button id="emptyAssetAdd" class="button primary" type="button">＋ 画像を登録</button><button id="emptyDirectoryAdd" class="button quiet" type="button"><span class="folder-symbol" aria-hidden="true"></span> フォルダ一括読込</button></div><span class="empty-drop">画像やフォルダをここへドロップしても登録できます</span><span id="emptyAssetTip" class="subtle" hidden>上のタブで「立ち絵」と「表情差分」を切り替えて登録できます。</span></div>
       <div id="noMatches" class="empty-small" hidden>条件に一致する画像はありません。<button id="clearSearch" class="text-button" type="button">絞り込みを解除</button></div>
       <div id="pagination" class="pagination" hidden><button id="prevPage" class="button quiet" type="button">前へ</button><span id="pageLabel"></span><button id="nextPage" class="button quiet" type="button">次へ</button></div>
     </section>
@@ -2316,7 +2479,7 @@ dialog::backdrop{background:#1a243d66}
   <form id="warehouseForm" novalidate>
     <header class="warehouse-header">
       <div class="warehouse-page-head"><div><p class="warehouse-page-label">キャラクターデータ</p><h2 id="warehouseTitle" tabindex="-1">キャラクターデータ</h2></div><span id="warehouseState" class="warehouse-state-pill" role="status"></span></div>
-      <div id="warehouseViewActions" class="warehouse-view-actions"><button id="warehouseViewCopy" type="button" class="button primary">駒をコピー</button><button id="warehouseViewCC" type="button" class="button quiet" title="立ち絵・表情差分も含めてココフォリアへ出力">画像付き出力</button><button id="warehouseViewEdit" type="button" class="button quiet" aria-pressed="false">編集</button></div>
+      <div id="warehouseViewActions" class="warehouse-view-actions"><button id="warehouseViewCopy" type="button" class="button primary">駒データをコピー</button><button id="warehouseViewCC" type="button" class="button quiet" title="立ち絵・表情差分も含めてココフォリアへ出力">画像付き駒を出力</button><button id="warehouseViewEdit" type="button" class="button quiet" aria-pressed="false">編集</button></div>
       <div id="warehouseReadTabs" class="warehouse-read-tabs" role="group" aria-label="キャラクターデータの項目">
         <button type="button" data-warehouse-read-tab="profile" aria-pressed="false">基本情報</button>
         <button type="button" data-warehouse-read-tab="data" aria-pressed="true">データ</button>
@@ -2329,7 +2492,7 @@ dialog::backdrop{background:#1a243d66}
       <section id="warehouseView" class="warehouse-panel warehouse-sheet" hidden>
         <div class="warehouse-reading-content">
 
-          <div id="warehouseSheetEmpty" class="warehouse-import-notice" hidden><div><strong>駒データが未登録です</strong><p class="subtle">「入出力」→「データ読み込み」から読み込むか、編集画面で駒データを入力してください。</p></div></div>
+          <div id="warehouseSheetEmpty" class="warehouse-import-notice" hidden><div><strong>キャラクターデータを登録しましょう</strong><p class="subtle">いあきゃらのテキスト出力・駒JSONを取り込めます。手入力する場合は「編集」を選んでください。</p></div><button id="warehouseReadImportEmpty" type="button" class="button primary">データを読み込む</button></div>
           <div id="warehouseSheetData" class="warehouse-sheet-data" hidden>
             <div id="warehouseReadProfile" class="warehouse-read-pane" hidden>
               <section id="warehouseSheetProfileSection" class="warehouse-sheet-section">
@@ -2497,7 +2660,7 @@ dialog::backdrop{background:#1a243d66}
       <button id="historyEditScenario" type="button" class="button quiet" hidden>シナリオ編集</button>
     </div>
     <div class="history-summary"><strong id="historyCount"></strong><span class="muted">コピー回数はアプリでコピーした回数です。</span></div>
-    <div id="historyEmpty" class="empty-small" hidden>まだ使用記録がありません。<button id="historyGoPalette" class="text-button" type="button">パレットへ</button></div>
+    <div id="historyEmpty" class="empty-small" hidden><div><strong>まだ使用記録がありません</strong><p class="subtle">パレットでシナリオを選び、画像の「使用済み」を記録すると、ここで確認できます。</p></div><button id="historyGoPalette" class="button quiet" type="button">パレットへ</button></div>
     <div id="historyList" class="history-list" aria-label="使用済み画像"></div>
   </section>
 </main>
@@ -2517,6 +2680,13 @@ dialog::backdrop{background:#1a243d66}
   <div id="libraryPickerGrid" class="picker-grid" aria-label="選択できるアイテム"></div>
   <div id="libraryPickerEmpty" class="empty-small" hidden>該当する項目がありません。<button id="libraryPickerClear" class="text-button" type="button">検索を解除</button></div>
   <div id="libraryPickerPages" class="pagination" hidden><button id="libraryPickerPrev" class="button quiet" type="button">前へ</button><span id="libraryPickerPageLabel"></span><button id="libraryPickerNext" class="button quiet" type="button">次へ</button></div>
+</dialog>
+<dialog id="characterRegisterDialog" aria-labelledby="characterRegisterTitle">
+  <div class="dialog-head"><div><h2 id="characterRegisterTitle">キャラクター登録</h2><p class="subtle">登録方法を選んでください。</p></div><button id="characterRegisterClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
+  <div class="registration-choices">
+<button id="characterPieceImport" class="register-choice register-import" type="button"><span class="register-symbol import-symbol" aria-hidden="true"></span><span class="register-choice-copy"><strong>データから登録</strong><small>いあきゃらのテキスト出力・ココフォリアの駒JSON</small></span><span class="register-arrow" aria-hidden="true">›</span></button>
+<button id="characterRegisterManual" class="register-choice register-manual" type="button"><span class="register-symbol person-symbol" aria-hidden="true"></span><span class="register-choice-copy"><strong>名前から登録</strong><small>キャラデータがなくても、立ち絵・差分を管理できます</small></span><span class="register-arrow" aria-hidden="true">›</span></button>
+</div>
 </dialog>
 <dialog id="entityDialog" aria-labelledby="entityTitle">
   <form id="entityForm">
@@ -2603,15 +2773,23 @@ dialog::backdrop{background:#1a243d66}
 <dialog id="guideDialog" aria-labelledby="guideTitle">
   <div class="dialog-head"><h2 id="guideTitle">操作ガイド</h2><button id="guideClose" type="button" class="icon-button" aria-label="閉じる">×</button></div>
   <div class="guide-text">
-    <h3>登録</h3><ol><li>キャラクターの名前と、必要ならいあきゃらのURLを登録。「いあきゃらデータ登録」を選ぶと、いあきゃらのテキスト出力（.txt）またはココフォリア駒出力（JSON）を貼り付けるかファイルを選ぶだけで登録できます。テキスト出力は能力値・技能配分・基本情報・メモにも対応します。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol>
-    <h3>キャラクターデータ</h3><p>パレットの「キャラクターデータ」から能力値、ステータス、判定式から読み取れる技能をまとめて閲覧できます。「編集」から管理情報・駒データを変更し、「閲覧に戻る」で内容を確認できます。タブと上部の操作ボタンは共通です。上部から駒を出力し、出力内容の設定やデータの読み込みは「入出力」タブで行います。「入出力」の「データ読み込み」で既存キャラクターにテキスト出力・駒JSONを反映できます。反映後に「変更を保存」を押してください。衣装・表情差分の画像データは変更されません。</p>
-    <h3>キャラクター・衣装・シナリオの切り替え</h3><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の名前を押すと、画像付きの一覧が開きます。「登録・編集」で詳細や管理ボタンを表示でき、検索欄の横の「小・中・大」で画像サイズを切り替え、「表示設定」で並び順・表示件数・転送チェックなどを操作できます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p>
-    <h3>表情差分のフォルダ</h3><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p>
-    <h3>ココフォリアへの転送</h3><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p>
-    <h3>ココフォリアへ出力</h3><p>「画像を準備する」でココフォリアにアップロード済みの画像を読み込みます。初回は画像取得用ブックマークを登録し、ココフォリアの画像選択画面で実行してください。取得結果を貼り付け、左右の画像が同じことを確認して保存します。次回からは保存済みの画像をそのまま使えます。</p><p>「駒を作る」でメインの立ち絵と表情差分を選び、「駒をコピー」を押してココフォリアの盤面に貼り付けます。表情差分の左上の番号は出力順です。並び順は変更でき、キャラクターデータも一緒に出力できます。</p>
-    <h3>使用履歴</h3><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p>
-    <h3>アプリとして使う</h3><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p>
-    <h3>保存</h3><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p>
+    <details class="guide-topic" open><summary>登録</summary><div class="guide-topic-body"><ol><li>「名前から登録」では、名前と必要に応じていあきゃらのURLを登録。「データから登録」を選ぶと、いあきゃらのテキスト出力（.txt）またはココフォリア駒出力（JSON）を貼り付けるかファイルを選ぶだけで登録できます。テキスト出力は能力値・技能配分・基本情報・メモにも対応します。</li><li>そのキャラクターの衣装を登録。</li><li>立ち絵または表情差分のタブを選び、画像を複数選択すると確認画面なしで自動登録されます。名前や種類は詳細から変更できます。</li></ol></div></details>
+
+    <details class="guide-topic"><summary>キャラクターデータ</summary><div class="guide-topic-body"><p>パレットの「キャラクターデータ」から能力値、ステータス、判定式から読み取れる技能をまとめて閲覧できます。「編集」から管理情報・駒データを変更し、「閲覧に戻る」で内容を確認できます。タブと上部の操作ボタンは共通です。上部の「駒データをコピー」または「画像付き駒を出力」から駒を出力し、出力内容の設定やデータの読み込みは「入出力」タブで行います。「入出力」の「データ読み込み」で既存キャラクターにテキスト出力・駒JSONを反映できます。反映後に「変更を保存」を押してください。衣装・表情差分の画像データは変更されません。</p></div></details>
+
+    <details class="guide-topic"><summary>キャラクター・衣装・シナリオの切り替え</summary><div class="guide-topic-body"><p>キャラクター一覧は立ち絵のギャラリーです。キャラクターを選ぶとそのパレットに移動します。</p><p>パレット上部の名前を押すと、画像付きの一覧が開きます。「登録・編集」で詳細や管理ボタンを表示でき、検索欄の横の「小・中・大」で画像サイズを切り替え、「表示設定」で並び順・表示件数・転送チェックなどを操作できます。名前で検索し、登録順・名前順で並び替えられます。キャラクター・衣装は立ち絵と差分の件数、シナリオは使用記録の件数が表示されます。最初の立ち絵（なければ表情差分）が代表画像になります。画像の「詳細」から別の画像を指定できます。</p></div></details>
+
+    <details class="guide-topic"><summary>表情差分のフォルダ</summary><div class="guide-topic-body"><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p></div></details>
+
+    <details class="guide-topic"><summary>ココフォリアへの転送</summary><div class="guide-topic-body"><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p></div></details>
+
+    <details class="guide-topic"><summary>ココフォリアへ出力</summary><div class="guide-topic-body"><p>「画像を準備する」でココフォリアにアップロード済みの画像を読み込みます。初回は画像取得用ブックマークを登録し、ココフォリアの画像選択画面で実行してください。取得結果を貼り付け、左右の画像が同じことを確認して保存します。次回からは保存済みの画像をそのまま使えます。</p><p>「駒を作る」でメインの立ち絵と表情差分を選び、「駒をコピー」を押してココフォリアの盤面に貼り付けます。表情差分の左上の番号は出力順です。並び順は変更でき、キャラクターデータも一緒に出力できます。</p></div></details>
+
+    <details class="guide-topic"><summary>使用履歴</summary><div class="guide-topic-body"><p>シナリオを選択すると、各カードを使用済み・未使用に切り替えられます。「コピー時に記録」が有効なら、コピー成功時に記録されます。ココフォリア上で実際に発言・表示されたかは確認できないため、必要に応じて手動で修正してください。</p></div></details>
+
+    <details class="guide-topic"><summary>アプリとして使う</summary><div class="guide-topic-body"><p>GitHub PagesなどのHTTPS公開URLを開き、設定の「アプリとして使う」から追加できます。対応ブラウザでは専用ウィンドウやホーム画面のアイコンから起動できます。オフライン用ファイルの準備が完了すると、通信がなくてもパレットを利用できます。外部サイトの閲覧・ココフォリアへの転送には通信が必要です。</p></div></details>
+
+    <details class="guide-topic"><summary>保存</summary><div class="guide-topic-body"><p>画像と設定は端末のブラウザに自動保存されます。設定のGoogleドライブ同期で、同じアカウントを使う別端末とデータを共有できます。通信がないときは端末内の保存データを使用します。設定からバックアップも保存できます。新規設計版・画像一覧対応版・立ち絵対応版・この版のバックアップを復元できます。以前の画像は表情差分として扱い、詳細から種類を変更できます（それより前の版は非対応です）。</p></div></details>
   </div>
 </dialog>
 <dialog id="ccLinkDialog" class="wide-dialog" aria-labelledby="ccLinkTitle">
@@ -2633,7 +2811,7 @@ dialog::backdrop{background:#1a243d66}
       <section class="cc-task-section">
         <h3>メインの立ち絵</h3>
         <label class="form-field"><span class="cc-sr-only">メインの立ち絵を選択</span><select id="ccMain"></select></label>
-        <p class="subtle">駒の最初の画像です。指定しない場合は元の立ち絵を使います（なければ立ち絵なし）。</p>
+        <p class="subtle">駒に表示するメイン画像を選びます。元の駒に画像がある場合は、その立ち絵を使うこともできます。</p>
       </section>
       <section class="cc-task-section">
         <div class="cc-line cc-section-head"><h3>表情差分を選ぶ</h3><span class="cc-selected"><strong id="ccSelectedCount">0</strong>枚選択中</span></div>
@@ -2845,7 +3023,7 @@ function getPrefs(){
 }
 function putPrefs(){try{localStorage.setItem(DB_NAME+'_view',JSON.stringify(prefs))}catch{}}
 const systemDark=matchMedia('(prefers-color-scheme: dark)');
-function applyTheme(){document.documentElement.dataset.theme=(prefs.theme==='system'?(systemDark.matches?'dark':'light'):prefs.theme);$('theme').value=prefs.theme;document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#222832':'#ffffff')}
+function applyTheme(){document.documentElement.dataset.theme=(prefs.theme==='system'?(systemDark.matches?'dark':'light'):prefs.theme);$('theme').value=prefs.theme;document.querySelector('meta[name=theme-color]')?.setAttribute('content',document.documentElement.dataset.theme==='dark'?'#292b30':'#fffefa')}
 systemDark.addEventListener?.('change',()=>{if(prefs.theme==='system')applyTheme()});
 function safeLink(value){
  const raw=cleanLabel(value);if(!raw)return '';
@@ -3089,7 +3267,7 @@ function renderPalette(){
   $(step).className=done?'done':current?'current':'';
   if(current)$(step).setAttribute('aria-current','step');else $(step).removeAttribute('aria-current')
  }
- if(!c){$('onboardTitle').textContent='キャラクターを登録';$('onboardText').textContent='最初に、立ち絵や表情差分を使うキャラクターを登録しましょう。';$('onboardAction').textContent='＋ キャラクターを登録';$('onboardAction').onclick=()=>openEntity('character')}
+ if(!c){$('onboardTitle').textContent='キャラクターを登録';$('onboardText').textContent='最初に、立ち絵や表情差分を使うキャラクターを登録しましょう。';$('onboardAction').textContent='＋ キャラクターを登録';$('onboardAction').onclick=openCharacterRegister}
  else if(!o){$('onboardTitle').textContent='衣装を登録';$('onboardText').textContent='「'+c.name+'」の通常衣装や私服など、画像をまとめる衣装を作成します。';$('onboardAction').textContent='＋ 衣装を登録';$('onboardAction').onclick=()=>openEntity('outfit')}
  else {$('onboardTitle').textContent='表情差分を登録';$('onboardText').textContent='「'+o.name+'」に画像を追加します。複数の画像を一度に登録できます。';$('onboardAction').textContent='＋ 画像を選択';$('onboardAction').onclick=requestFiles}
  $('onboardAction').disabled=!ready||writeBlocked;$('dropFirst').hidden=!o;
@@ -3217,6 +3395,7 @@ function renderGallery(){
  $('resultCount').textContent=list.length===total?total+' 件':list.length+' / '+total+' 件';$('pagination').hidden=count<=1;$('prevPage').disabled=pageIndex===0;$('nextPage').disabled=pageIndex>=count-1;$('pageLabel').textContent=(pageIndex+1)+' / '+count;
  $('emptyAsset').hidden=total>0;
  const f=prefs.assetKind==='expression'?folderFilter():'';
+ $('emptyAssetTip').hidden=state.expressions.some(e=>e.outfitId===prefs.outfit);
  $('emptyAssetTitle').textContent=f?'「'+(f===FOLDER_NONE?'未分類':folderBy(state,f)?.name||'フォルダ')+'」に表情差分がありません':kindLabel(prefs.assetKind)+'がまだ登録されていません';
  $('importTop').hidden=total===0||!currentOutfit()||!!organizeScope||imageOrderMode;$('importTop').disabled=!ready||writeBlocked;
  $('importDirectoryTop').hidden=$('importTop').hidden;$('importActions').hidden=$('importTop').hidden;
@@ -3256,7 +3435,7 @@ function buildCard(e,scId,index=0,total=1){
  }
  const mark=button('','transfer-mark',()=>setTransferChecked(e.id,!isTransferChecked(e.id)));mark.dataset.focus=e.id+':transfer';mark.draggable=false;renderTransferMark(mark,e);wrap.append(mark);card.classList.toggle('transfer-checked',isTransferChecked(e.id));
  const actions=element('div','card-actions');
- const copy=button('コピー','button card-copy',()=>copyExpression(e.id));
+ const copy=button('@コピー','button card-copy',()=>copyExpression(e.id));copy.title='チャット用の @差分名をコピー';
  copy.dataset.focus=e.id+':copy';copy.setAttribute('aria-label','@'+e.name+' をコピー');
  const detail=button('詳細','button quiet',()=>openDetail(e.id));detail.dataset.focus=e.id+':detail';detail.setAttribute('aria-label',e.name+'の詳細');
  actions.append(copy,detail);body.append(name,actions);if(copyFeedback.has(e.id)){card.classList.add('copied');copy.textContent='✓ 完了'}
@@ -3284,6 +3463,7 @@ $('selectionManage').onclick=()=>{
  $('selectionManage').setAttribute('aria-expanded',String(expanded));
  $('selectionManage').textContent=expanded?'登録・編集を閉じる ▴':'登録・編集 ▾';
 };
+$('paletteHelpToggle').onclick=()=>{const panel=$('paletteQuickHelp'),expanded=panel.hidden;panel.hidden=!expanded;$('paletteHelpToggle').setAttribute('aria-expanded',String(expanded));$('paletteHelpToggle').textContent=expanded?'操作方法 ▴':'操作方法 ▾'};
 $('galleryOptionsToggle').onclick=()=>{
  const panel=$('galleryOptionsPanel'),expanded=panel.hidden;
  panel.hidden=!expanded;
@@ -3543,7 +3723,7 @@ function openEntity(kind,existingId=''){
  $('entityPieceImport').hidden=kind!=='character'||!!existing;$('entityPieceImport').disabled=false;renderSavedPieceInEntity(kind==='character'?existing:null);
  $('entitySubmit').disabled=false;$('entityDelete').disabled=false;$('entityDialog').showModal();$('entityName').focus();$('entityName').select()
 }
-$('addCharacter').onclick=()=>openEntity('character');$('editCharacter').onclick=()=>openEntity('character',prefs.character);
+$('addCharacter').onclick=openCharacterRegister;$('editCharacter').onclick=()=>openEntity('character',prefs.character);
 $('addOutfit').onclick=()=>openEntity('outfit');$('editOutfit').onclick=()=>openEntity('outfit',prefs.outfit);
 $('addScenario').onclick=$('historyAddScenario').onclick=()=>openEntity('scenario');$('editScenario').onclick=()=>openEntity('scenario',prefs.scenario);$('historyEditScenario').onclick=()=>openEntity('scenario',prefs.historyScenario);
 function closeEntity(){if($('entitySubmit').disabled)return;$('entityDialog').close();entity=null}
@@ -3792,7 +3972,7 @@ function markCopyFeedback(key){
  const token={timer:0};copyFeedback.set(key,token);
  function update(active){
   for(const card of $('gallery').children){if(card.dataset.expressionId!==key)continue;
-   card.classList.toggle('copied',active);const target=card.querySelector('.card-copy');if(target)target.textContent=active?'✓ 完了':'コピー';
+   card.classList.toggle('copied',active);const target=card.querySelector('.card-copy');if(target)target.textContent=active?'✓ 完了':'@コピー';
   }
  }
  update(true);
@@ -3887,7 +4067,7 @@ $('restoreFile').onchange=async()=>{
  }catch(e){$('settingsStatus').textContent='復元失敗：'+e.message}finally{settingsLock(false)}
 };
 function openGuide(){if(!$('guideDialog').open)$('guideDialog').showModal()}
-$('transferHelp').onclick=openGuide;$('guideFromSettings').onclick=openGuide;$('guideClose').onclick=()=>$('guideDialog').close();
+$('transferHelp').onclick=openGuide;$('guideFromSettings').onclick=openGuide;$('guideOpen').onclick=openGuide;$('guideClose').onclick=()=>$('guideDialog').close();
 async function init(){
  getPrefs();applyTheme();$('main').inert=true;updateSaveState();
  try{db=await openDatabase();const data=await readStore('meta','state');state=data?validateState(data):emptyState();
@@ -3953,7 +4133,7 @@ function renderCharacterGallery(){
  $('characterLibraryCount').textContent=query?filtered.length+' / '+all.length+' 人':all.length+' 人';
  $('characterLibraryTools').hidden=!all.length;$('characterLibrarySort').value=prefs.characterSort;$('characterLibraryPageSize').value=String(size);
  $('characterLibraryEmpty').hidden=all.length>0;$('characterLibraryNoMatches').hidden=!all.length||filtered.length>0;
- $('characterRegisterActions').hidden=!all.length;$('characterLibraryAdd').hidden=!all.length;for(const key of ['characterLibraryAdd','characterEmptyAdd','characterPieceImport','characterEmptyImport'])$(key).disabled=!ready||writeBlocked;
+ $('characterRegisterActions').hidden=!all.length;$('characterLibraryAdd').hidden=!all.length;for(const key of ['characterLibraryAdd','characterEmptyAdd','characterRegisterManual','characterPieceImport','characterEmptyImport'])$(key).disabled=!ready||writeBlocked;
  $('characterLibraryPages').hidden=pages<=1;$('characterLibraryPrev').disabled=characterPageIndex===0;$('characterLibraryNext').disabled=characterPageIndex>=pages-1;
  $('characterLibraryPageLabel').textContent=(characterPageIndex+1)+' / '+pages;
  characterGalleryCoverIds=new Set(shown.map(entry=>coverExpression('character',entry,idx)?.id).filter(Boolean));
@@ -3977,7 +4157,16 @@ function renderCharacterGallery(){
  }
  grid.replaceChildren(fragment);if(restoreFocus)restoreFocus.focus({preventScroll:true});trimCache()
 }
-$('characterLibraryAdd').onclick=$('characterEmptyAdd').onclick=()=>openEntity('character');
+function openCharacterRegister(){
+ if(!ready||writeBlocked)return;
+ $('characterRegisterManual').disabled=false;
+ $('characterPieceImport').disabled=!pieceImportAvailable();
+ if(!$('characterRegisterDialog').open)$('characterRegisterDialog').showModal();
+}
+$('characterLibraryAdd').onclick=openCharacterRegister;
+$('characterEmptyAdd').onclick=()=>openEntity('character');
+$('characterRegisterManual').onclick=()=>{$('characterRegisterDialog').close();openEntity('character')};
+$('characterRegisterClose').onclick=()=>$('characterRegisterDialog').close();
 $('characterLibrarySearch').oninput=()=>{characterPageIndex=0;renderCharacterGallery()};
 $('characterLibrarySort').onchange=()=>{prefs.characterSort=$('characterLibrarySort').value==='name'?'name':'registration';characterPageIndex=0;putPrefs();renderCharacterGallery();revealGrid($('characterLibraryGrid'))};
 $('characterLibraryClear').onclick=()=>{resetCharacterLibraryFilters();renderCharacterGallery();$('characterLibrarySearch').focus()};
@@ -4080,7 +4269,7 @@ $('libraryPickerSort').onchange=()=>{if(pickerKind)pickerSortByKind[pickerKind]=
 $('libraryPickerPageSize').onchange=()=>{const old=prefs.pickerPageSize;prefs.pickerPageSize=validPageSize($('libraryPickerPageSize').value,TABLE_PAGE_SIZES,24);pickerPage=Math.floor(pickerPage*old/prefs.pickerPageSize);putPrefs();renderLibraryPicker(true)};
 $('libraryPickerPrev').onclick=()=>{pickerPage--;renderLibraryPicker(true)};
 $('libraryPickerNext').onclick=()=>{pickerPage++;renderLibraryPicker(true)};
-$('libraryPickerAdd').onclick=()=>{const kind=pickerKind;if(kind){closeLibraryPicker();openEntity(kind)}};
+$('libraryPickerAdd').onclick=()=>{const kind=pickerKind;if(kind){closeLibraryPicker();if(kind==='character')openCharacterRegister();else openEntity(kind)}};
 function renderCoverSettings(e){
  const o=outfitBy(state,e.outfitId),c=o&&characterBy(state,o.characterId);
  for(const [id,owner,label] of [['setCharacterCover',c,'キャラクター'],['setOutfitCover',o,'衣装']]){
@@ -4696,7 +4885,8 @@ function closePieceImport(){
  if(pieceImportBusy)return;
  pieceImportReadToken++;$('pieceImportDialog').close();$('pieceImportRaw').value='';pieceImportRead();
 }
-$('characterPieceImport').onclick=$('characterEmptyImport').onclick=openPieceImport;
+$('characterEmptyImport').onclick=openPieceImport;
+$('characterPieceImport').onclick=()=>{if(!pieceImportAvailable())return;$('characterRegisterDialog').close();openPieceImport()};
 $('entityPieceImport').onclick=()=>{
  if(!entity||entity.kind!=='character'||entity.id||!pieceImportAvailable())return;
  if(($('entityName').value.trim()||$('entityLink').value.trim())&&!confirm('入力中の名前・URLを破棄して、駒データから登録しますか？'))return;
@@ -5803,7 +5993,7 @@ $('warehouseViewCC').onclick=()=>{if(warehouseHasDraft()){notify('キャラク�
 for(const id of ['warehouseReadCommandMode','warehouseEditCommandMode','warehouseExchangeCommandMode'])$(id).onchange=()=>warehouseChangeCommandMode(id);
 $('warehouseCancel').onclick=warehouseCancelEdit;
 
-$('warehouseGoImport').onclick=()=>warehouseOpenIO('import');
+$('warehouseGoImport').onclick=$('warehouseReadImportEmpty').onclick=()=>warehouseOpenIO('import');
 $('warehouseRawOpen').onclick=()=>warehouseSwitch('raw');
 $('warehouseRawBack').onclick=()=>warehouseOpenIO('output');
 $('c6ImportCurrent').onclick=c6ImportCurrent;
