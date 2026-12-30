@@ -2349,6 +2349,10 @@ dialog::backdrop{background:#1a243d66}
  .workspace-tab-icon{display:none}
 }
 
+/* Named-transfer controls restored from the confirmed working release. */
+.named-drag-option input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
+#namedDragStatus{font-size:11px;color:var(--muted)}
+#dragHint{flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -2461,7 +2465,7 @@ dialog::backdrop{background:#1a243d66}
         <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
       <div id="paletteQuickHelp" class="palette-quick-help" hidden><div><strong>チャットで表情を切り替える</strong><p>画像カードの「@コピー」を押し、ココフォリアのチャットに貼り付けます。</p></div><div><strong>画像や駒をココフォリアへ</strong><p>画像をドラッグして登録するか、「ココフォリアへ出力」で立ち絵・差分とキャラデータをまとめて出力します。</p></div><div><strong>画像を整理する</strong><p>「選択」で一括移動・削除、「表示設定」で並び順や表示件数を変更できます。</p></div></div>
-      <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
+      <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><label class="named-drag-option" title="ココフォリアへ画像を現在の設定名で直接転送"><input id="namedDragEnabled" type="checkbox" checked> 名前付き直接転送</label><span id="namedDragStatus" role="status" aria-live="polite" title="名前付き画像URLを使用と表示された状態で画像をドラッグしてください。準備中の場合は再読み込みしてください。"></span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
       <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
@@ -2781,7 +2785,7 @@ dialog::backdrop{background:#1a243d66}
 
     <details class="guide-topic"><summary>表情差分のフォルダ</summary><div class="guide-topic-body"><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p></div></details>
 
-    <details class="guide-topic"><summary>ココフォリアへの転送</summary><div class="guide-topic-body"><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p></div></details>
+    <details class="guide-topic"><summary>ココフォリアへの転送</summary><div class="guide-topic-body"><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。「表示設定」で「名前付き直接転送」がオンで、「名前付き画像URLを使用」と表示されていることを確認してください。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p></div></details>
 
     <details class="guide-topic"><summary>ココフォリアへ出力</summary><div class="guide-topic-body"><p>「画像を準備する」でココフォリアにアップロード済みの画像を読み込みます。初回は画像取得用ブックマークを登録し、ココフォリアの画像選択画面で実行してください。取得結果を貼り付け、左右の画像が同じことを確認して保存します。次回からは保存済みの画像をそのまま使えます。</p><p>「駒を作る」でメインの立ち絵と表情差分を選び、「駒をコピー」を押してココフォリアの盤面に貼り付けます。表情差分の左上の番号は出力順です。並び順は変更でき、キャラクターデータも一緒に出力できます。</p></div></details>
 
@@ -2954,6 +2958,8 @@ let prefs={character:'',outfit:'',scenario:'',historyScenario:'',historyCharacte
 let page='characters',characterPageIndex=0,pageIndex=0,toastTimer=0,cache=new Map(),loadingImages=new Map(),galleryVisible=new Set(),characterGalleryCoverIds=new Set(),imageGeneration=0,cardDragActive=false,cardDragId='';
 const FOLDER_NONE='__unclassified__',FOLDER_CHOOSE='__choose_folder__';
 let imageOrderMode=false,imageOrderBusy=false,imageOrderDrag=null;
+let namedDragAvailable=false,namedDragEpoch=0,namedDragEnabled=true;
+try{namedDragEnabled=localStorage.getItem(DB_NAME+'_named_drag')!=='0'}catch{}
 let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false,folderOrderBusy=false,folderDrag=null;
 const copyFeedback=new Map(),regionAnimations=new WeakMap();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -3148,6 +3154,54 @@ const coverThumbCache=new Map();
 function clearCoverThumb(key){const previous=coverThumbCache.get(key);if(previous){URL.revokeObjectURL(previous.url);coverThumbCache.delete(key)}}
 async function loadCoverThumb(key){if(coverThumbCache.has(key)){const c=coverThumbCache.get(key);coverThumbCache.delete(key);coverThumbCache.set(key,c);return c}if(!globalThis.createImageBitmap)return loadImage(key);const generation=imageGeneration,blob=await readStore('images',key);if(!(blob instanceof Blob))throw Error('画像が見つかりません。');let bitmap;try{bitmap=await createImageBitmap(blob);const ratio=Math.min(1,320/Math.max(bitmap.width,bitmap.height));const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*ratio));canvas.height=Math.max(1,Math.round(bitmap.height*ratio));const ctx=canvas.getContext('2d');if(!ctx)throw Error('サムネイル不可');ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);const thumb=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.82));if(!thumb)throw Error('サムネイル不可');if(generation!==imageGeneration||!expressionBy(state,key))throw Error('画像が更新されました。');const entry={url:URL.createObjectURL(thumb)};clearCoverThumb(key);coverThumbCache.set(key,entry);for(const k of coverThumbCache.keys()){if(coverThumbCache.size<=160)break;if(!characterGalleryCoverIds.has(k)&&!selectionCoverIds.has(k)&&!pickerCoverIds.has(k))clearCoverThumb(k)}return entry}catch(e){if(generation!==imageGeneration)throw e;return loadImage(key)}finally{bitmap?.close()}}
 
+function namedDragURL(e){
+ if(!namedDragEnabled||!namedDragAvailable||!e||!/^[-A-Za-z0-9_]{1,200}$/.test(e.id))return '';
+ return new URL('./__palette_named_image__/'+encodeURIComponent(e.id)+'/'+encodeURIComponent(uploadName(e)),location.href).href;
+}
+function setDragPreview(img,e,entry){
+ const named=namedDragURL(e),src=named||entry.url;
+ img.dataset.namedDragSource=named||'';img.dataset.blobFallback=entry.url;
+ if(img.getAttribute('src')!==src)img.src=src;
+}
+function fallbackDragPreview(img){
+ const fallback=img.dataset.blobFallback;
+ if(!img.dataset.namedDragSource||!fallback)return false;
+ img.dataset.namedDragSource='';img.src=fallback;return true;
+}
+function refreshDragPreviews(){
+ for(const card of $('gallery').children){
+  const e=expressionBy(state,card.dataset.expressionId),entry=e&&cache.get(e.id),img=card.querySelector('.card-image img');
+  if(e&&entry&&img)setDragPreview(img,e,entry);
+ }
+ const e=expressionBy(state,detailId),entry=e&&cache.get(e.id);
+ if(e&&entry&&$('detailDialog').open)setDragPreview($('detailImage'),e,entry);
+}
+function updateNamedDragStatus(){
+ $('namedDragEnabled').checked=namedDragEnabled;
+ $('namedDragStatus').textContent=!namedDragEnabled?'通常転送':namedDragAvailable?'名前付き画像URLを使用':'通常転送（PWA準備中または未対応）';
+}
+function checkNamedDragWorker(){
+ const epoch=++namedDragEpoch,worker=navigator.serviceWorker?.controller;
+ if(!worker||typeof MessageChannel!=='function'){namedDragAvailable=false;updateNamedDragStatus();return}
+ const channel=new MessageChannel();
+ const finish=ok=>{
+  clearTimeout(timer);channel.port1.close();if(epoch!==namedDragEpoch)return;
+  const next=ok&&navigator.serviceWorker.controller===worker,changed=next!==namedDragAvailable;
+  namedDragAvailable=next;updateNamedDragStatus();if(changed&&!cardDragActive)refreshDragPreviews();
+ };
+ const timer=setTimeout(()=>finish(false),1200);
+ channel.port1.onmessage=ev=>finish(ev.data?.kind==='palette-named-image-v1-ready');
+ try{worker.postMessage({kind:'palette-named-image-v1-check'},[channel.port2])}catch{finish(false)}
+}
+$('namedDragEnabled').onchange=()=>{
+ namedDragEnabled=$('namedDragEnabled').checked;try{localStorage.setItem(DB_NAME+'_named_drag',namedDragEnabled?'1':'0')}catch{}
+ updateNamedDragStatus();refreshDragPreviews();
+};
+updateNamedDragStatus();
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('controllerchange',checkNamedDragWorker);
+ checkNamedDragWorker();
+}
 function releaseImage(key){clearCoverThumb(key);const entry=cache.get(key);if(entry)URL.revokeObjectURL(entry.url);cache.delete(key)}
 function resetImageCache(){for(const key of coverThumbCache.keys())clearCoverThumb(key);for(const token of copyFeedback.values())clearTimeout(token.timer);copyFeedback.clear();imageGeneration++;for(const key of cache.keys())releaseImage(key);loadingImages.clear()}
 function trimCache(){
@@ -3416,11 +3470,11 @@ function buildCard(e,scId,index=0,total=1){
  const card=element('article','card'),wrap=element('div','card-image checker'),img=element('img'),placeholder=element('span','image-error','読み込み中');
  card.dataset.expressionId=e.id;img.alt=e.name;img.loading='lazy';img.decoding='async';img.draggable=true;img.title=uploadName(e)+'：パレットの設定名で転送';img.ondragstart=event=>transferDrag(event,e.id);img.ondragend=finishTransferDrag;
  wrap.append(img,placeholder);card.append(wrap);
- const set=entry=>{if(img.isConnected||card.parentNode){img.src=entry.url;placeholder.hidden=true}else if(card.isConnected){img.src=entry.url;placeholder.hidden=true}};
- if(cache.has(e.id)){img.src=cache.get(e.id).url;placeholder.hidden=true}
+ const set=entry=>{if(img.isConnected||card.parentNode){setDragPreview(img,e,entry);placeholder.hidden=true}else if(card.isConnected){setDragPreview(img,e,entry);placeholder.hidden=true}};
+ if(cache.has(e.id)){setDragPreview(img,e,cache.get(e.id));placeholder.hidden=true}
  else nearViewport(card,()=>loadImage(e.id).then(set).catch(()=>{placeholder.textContent='画像を表示できません'}));
- img.onerror=()=>{img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
- const body=element('div','card-body'),name=element('div','card-name','@'+e.name);name.title='@'+e.name;
+ img.onerror=()=>{if(fallbackDragPreview(img))return;img.removeAttribute('src');placeholder.textContent='画像を表示できません';placeholder.hidden=false};
+ const body=element('div','card-body'),name=element('div','card-name',e.name);name.title=e.name;
  if(assetKind(e)==='expression'&&!folderFilter()&&outfitFolders(state,e.outfitId).length){const tag=element('span','card-folder-name',folderBy(state,folderOf(e))?.name||'未分類');tag.title=tag.textContent;body.append(tag)}
  if(imageOrderMode){
   img.draggable=false;img.ondragstart=null;img.ondragend=null;img.title=e.name+'：並び替え';
@@ -3451,7 +3505,7 @@ function renderHistory(){
  for(const sc of state.scenarios){const rows=result.filter(u=>u.scenarioId===sc.id).sort((a,b)=>b.updatedAt-a.updatedAt);if(!rows.length)continue;
   const group=element('section','history-group');group.append(element('h3','',sc.name+'　'+rows.length+' 件'));
   for(const u of rows){const e=expressionBy(state,u.expressionId),o=outfitBy(state,e.outfitId),c=characterBy(state,o.characterId),row=element('div','history-row'),expr=element('div','history-expression'),ctx=element('div','history-context'),meta=element('div','history-meta');
-   expr.append(element('strong','','@'+e.name),button('詳細','text-button',()=>openDetail(e.id)));
+   expr.append(element('strong','',e.name),button('詳細','text-button',()=>openDetail(e.id)));
    ctx.append(element('span','',c.name),element('span','muted',o.name+' / '+kindLabel(assetKind(e))));meta.append(element('div','','コピー '+u.copyCount+' 回'),element('div','',formatTime(u.updatedAt)));
    const reset=button('記録解除','button quiet',async()=>{if(await askConfirm('「'+sc.name+'」の @'+e.name+' の使用記録を解除しますか？','解除する'))await queueMutation(s=>removeUse(s,sc.id,e.id))});reset.disabled=writeBlocked;row.append(expr,ctx,meta,reset);group.append(row)
   }frag.append(group)
@@ -3634,7 +3688,7 @@ $('bulkDelete').onclick=async()=>{
  const keys=new Set(ids),matched=state.expressions.filter(e=>keys.has(e.id)&&e.outfitId===scope&&assetKind(e)===kind);
  if(matched.length!==ids.length)return;
  const uses=state.usages.filter(u=>keys.has(u.expressionId)).length,cover=[...state.characters,...state.outfits].some(owner=>keys.has(owner.coverId));
- const names=matched.slice(0,5).map(e=>'@'+e.name).join('、')+(ids.length>5?' ほか '+(ids.length-5)+' 件':'');
+ const names=matched.slice(0,5).map(e=>e.name).join('、')+(ids.length>5?' ほか '+(ids.length-5)+' 件':'');
  const message='選択した'+kindLabel(kind)+' '+ids.length+'件を削除しますか？\n'+names+
   (uses?'\n使用履歴 '+uses+' 件も削除されます。':'')+
   (cover?'\n選択した画像が代表画像に設定されている場合は、別の画像が自動選択されます。':'')+'\nこの操作は取り消せません。';
@@ -3995,7 +4049,7 @@ async function toggleUsed(scenarioId,expressionId){
  });if(ok)notify(usedRecord(state,scenarioId,expressionId)?'使用済みに記録しました':'使用済みを解除しました')
 }
 function refreshDetailHistory(){
- const e=expressionBy(state,detailId);if(!e)return;$('detailTitle').textContent='@'+e.name;$('detailOriginalName').textContent='転送ファイル名：'+uploadName(e);$('detailImage').title=uploadName(e)+'：パレットの設定名で転送';renderDetailTransferMark();renderCoverSettings(e);
+ const e=expressionBy(state,detailId);if(!e)return;$('detailTitle').textContent=e.name;$('detailOriginalName').textContent='転送ファイル名：'+uploadName(e);$('detailImage').title=uploadName(e)+'：パレットの設定名で転送';renderDetailTransferMark();renderCoverSettings(e);
  const o=outfitBy(state,e.outfitId),c=characterBy(state,o.characterId);$('detailPath').textContent=c.name+' / '+o.name+' / '+kindLabel(assetKind(e))+(folderOf(e)?' / '+(folderBy(state,folderOf(e))?.name||''):'');
  const rows=state.usages.filter(u=>u.expressionId===e.id).sort((a,b)=>b.updatedAt-a.updatedAt);const list=$('detailHistoryList');list.replaceChildren();
  if(!rows.length)list.append(element('li','','まだ使用記録はありません'));
@@ -4005,9 +4059,10 @@ async function openDetail(key){
  const e=expressionBy(state,key);if(!e)return;detailId=key;$('detailName').value=e.name;$('detailAssetKind').value=assetKind(e);$('detailError').textContent='';$('detailStatus').textContent='';$('detailImage').removeAttribute('src');$('detailImage').alt=e.name;
  $('renameSubmit').disabled=writeBlocked;$('detailDelete').disabled=writeBlocked;setDetailFolder(e);refreshDetailHistory();
  if(!$('detailDialog').open)$('detailDialog').showModal();
- try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)$('detailImage').src=entry.url}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
+ try{const entry=await loadImage(key);if(detailId===key&&$('detailDialog').open)setDragPreview($('detailImage'),e,entry)}catch(err){if(detailId===key)$('detailError').textContent='画像を表示できません。'}
 }
 $('detailClose').onclick=()=>$('detailDialog').close();$('detailDialog').addEventListener('close',()=>{detailId=''});
+$('detailImage').onerror=()=>{if(!fallbackDragPreview($('detailImage'))&&detailId)$('detailError').textContent='画像を表示できません。'};
 $('detailImage').ondragstart=event=>transferDrag(event,detailId);$('detailImage').ondragend=finishTransferDrag;
 $('detailCopy').onclick=async()=>{const key=detailId;const ok=await copyExpression(key);if(detailId===key)$('detailStatus').textContent=ok?'画像名をコピーしました。':'自動コピーが許可されませんでした。'};
 $('detailCopyName').onclick=async()=>{const e=expressionBy(state,detailId);if(e&&await copyText(e.name)){$('detailStatus').textContent='名前をコピーしました。';notify(e.name+' をコピーしました')}};
@@ -4023,13 +4078,13 @@ $('renameForm').onsubmit=async event=>{
  if(name===e.name&&kind===assetKind(e)&&newFolder===folderOf(e)){$('detailName').value=name;$('detailError').textContent='';return}
  $('renameSubmit').disabled=true;
  const ok=await queueMutation(s=>{const current=expressionBy(s,key);if(!current)throw Error('画像が見つかりません。');if(nameConflict(s,current.outfitId,name,key))throw Error('同じ衣装内で画像名が重複しています。');if(!validFolder(s,current.outfitId,newFolder))throw Error('フォルダが見つかりません。');current.name=name;if(assetKind(current)!==kind)delete current.manualOrder;current.assetKind=kind;assignFolder(current,newFolder)},{after:()=>{if(page==='palette'&&prefs.outfit===e.outfitId&&(kind!==assetKind(e)||newFolder!==folderOf(e))){prefs.assetKind=kind;resetOrganize();if(kind==='expression'&&folderFilter())storeFolderFilter(newFolder||FOLDER_NONE);resetFilters()}}});
- $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
+ $('renameSubmit').disabled=writeBlocked;if(ok&&detailId===key){$('detailName').value=name;$('detailImage').alt=name;$('detailError').textContent='';{const updated=expressionBy(state,key),entry=cache.get(key);if(updated&&entry)setDragPreview($('detailImage'),updated,entry)}setDetailFolder(expressionBy(state,key));refreshDetailHistory();$('detailStatus').textContent='変更を保存しました。';notify('変更を保存しました')}
 };
 function downloadBlob(blob,name){
  const url=URL.createObjectURL(blob),a=element('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)
 }
 $('detailDownload').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;try{const entry=await loadImage(e.id);downloadBlob(entry.blob,uploadName(e));$('detailStatus').textContent='画像の保存を開始しました。';notify('画像の保存を開始しました')}catch{notify('画像を保存できませんでした。')}};
-$('detailDelete').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;const uses=state.usages.filter(u=>u.expressionId===e.id).length;if(!await askConfirm('「@'+e.name+'」を削除しますか？'+(uses?'\n使用記録 '+uses+' 件も削除されます。':'')+'\nこの操作は取り消せません。'))return;
+$('detailDelete').onclick=async()=>{const e=expressionBy(state,detailId);if(!e)return;const uses=state.usages.filter(u=>u.expressionId===e.id).length;if(!await askConfirm('「'+e.name+'」を削除しますか？'+(uses?'\n使用記録 '+uses+' 件も削除されます。':'')+'\nこの操作は取り消せません。'))return;
  const ok=await queueMutation(s=>removeExpression(s,e.id),{deletes:[e.id]});if(ok){if($('detailDialog').open)$('detailDialog').close();notify('画像を削除しました')}};
 function blobDataUrl(blob){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=()=>reject(reader.error);reader.readAsDataURL(blob)})}
 function fromDataUrl(value,mime){
