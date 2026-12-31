@@ -2353,56 +2353,6 @@ dialog::backdrop{background:#1a243d66}
 .named-drag-option input{width:auto;min-height:0;margin:0;accent-color:var(--accent)}
 #namedDragStatus{font-size:11px;color:var(--muted)}
 #dragHint{flex-wrap:wrap}
-/* Independent direct batch-transfer workspace, using the existing theme. */
-#palettePage #bulkTransferOpen{color:var(--accent-text);border-color:var(--accent);background:var(--accent-bg)}
-#palettePage #bulkTransferOpen[aria-expanded=true]{background:var(--accent);color:var(--surface)}
-:root[data-theme=dark] #palettePage #bulkTransferOpen[aria-expanded=true]{color:#172132}
-.bulk-transfer-panel{display:grid;gap:10px;padding:13px;margin:0 0 10px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--ui-shadow);min-width:0}
-.bulk-transfer-head,.bulk-transfer-actions{display:flex;gap:8px 12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.bulk-transfer-head h3{font-size:15px;line-height:1.4;font-weight:750}
-.bulk-transfer-head .text-button{min-height:32px}
-.bulk-transfer-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;background:var(--sub);border:1px solid var(--line);border-radius:8px;max-width:430px}
-.bulk-transfer-modes button{border:1px solid transparent;border-radius:6px;background:transparent;color:var(--muted);font-size:13px;font-weight:650;min-height:36px;padding:6px 8px}
-.bulk-transfer-modes:has(#bulkTransferFoldersMode[hidden]){grid-template-columns:1fr}
-.bulk-transfer-modes button[aria-pressed=true]{background:var(--accent-bg);color:var(--accent-text);border-color:var(--line)}
-.bulk-transfer-select{display:grid;gap:7px}
-.bulk-transfer-folders{display:flex;flex-wrap:wrap;gap:6px}
-.bulk-transfer-folder{display:flex;align-items:center;gap:7px;min-height:38px;padding:6px 10px;max-width:100%;border:1px solid var(--line);background:var(--surface);border-radius:8px;cursor:pointer;overflow-wrap:anywhere;font-size:12px}
-.bulk-transfer-folder input{flex:0 0 auto;width:16px;height:16px;min-height:0;margin:0;accent-color:var(--accent)}
-.bulk-transfer-folder.is-selected{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
-.bulk-transfer-folder:has(input:disabled){opacity:.5;cursor:default}
-.bulk-transfer-folder-name{min-width:0;overflow-wrap:anywhere}
-.bulk-transfer-folder-count{font-size:11px;color:var(--muted);white-space:nowrap}
-.bulk-transfer-actions{justify-content:flex-start}
-.bulk-transfer-actions strong{font-size:14px;white-space:normal}
-.bulk-transfer-select-actions{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
-.bulk-transfer-select-actions .button{min-height:35px;padding:5px 9px;font-size:12px}
-#bulkTransferPrepare{margin-left:auto;min-height:38px}
-.bulk-transfer-target{display:flex;gap:12px;align-items:center;padding:13px;border:1px dashed var(--line);border-radius:10px;background:var(--sub);color:var(--muted);cursor:default;user-select:none;min-width:0}
-.bulk-transfer-target[draggable=true]{border:2px dashed var(--accent);background:var(--accent-bg);color:var(--accent-text);cursor:grab;touch-action:none}
-.bulk-transfer-target[draggable=true]:active{cursor:grabbing}
-.bulk-transfer-target>span:last-child{display:flex;flex-direction:column;gap:4px;min-width:0}
-.bulk-transfer-target strong{font-size:14px;line-height:1.4;overflow-wrap:anywhere}
-.bulk-transfer-target small{font-size:11px;line-height:1.55;color:var(--muted)}
-.bulk-transfer-icon{font-size:23px;line-height:1;flex:0 0 auto}
-#bulkTransferStatus{white-space:pre-line;overflow-wrap:anywhere}
-#bulkTransferStatus[data-error=true]{color:var(--danger)}
-#bulkTransferMark{justify-self:start;font-size:12px}
-#gallery .card.bulk-transfer-picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-bg)}
-#gallery .bulk-transfer-card-select{display:flex;align-items:center;justify-content:center;gap:5px;min-height:35px;padding:4px;background:var(--sub);border:1px solid var(--line);border-radius:6px;cursor:pointer;font-size:12px;font-weight:650}
-#gallery .bulk-transfer-picked .bulk-transfer-card-select{background:var(--accent-bg);color:var(--accent-text);border-color:var(--accent)}
-#gallery .bulk-transfer-card-select input{margin:0;width:16px;height:16px;min-height:0;flex:0 0 auto}
-@media(max-width:620px){
- .bulk-transfer-panel{padding:10px;gap:8px}
- .bulk-transfer-modes{max-width:none}
- .bulk-transfer-head h3{font-size:14px}
- .bulk-transfer-actions{gap:7px}
- #bulkTransferPrepare{margin-left:0;flex:1 1 100%}
- .bulk-transfer-target{padding:11px;gap:9px}
- #palettePage .gallery-status-right{flex-wrap:wrap}
- .bulk-transfer-target small{font-size:11px}
-}
-
 </style>
 </head>
 <body>
@@ -2512,21 +2462,11 @@ dialog::backdrop{background:#1a243d66}
       <div id="importStatusWrap" class="import-status-wrap" hidden><div id="importInlineStatus" class="import-inline-status" role="status" aria-live="polite" hidden></div><button id="importStatusClose" class="text-button" type="button" aria-label="登録のお知らせを閉じる">×</button></div>
       <div class="gallery-status">
         <div class="gallery-status-left"><span id="resultCount" class="muted" aria-live="polite"></span><button id="paletteHelpToggle" class="text-button palette-help-toggle" type="button" aria-expanded="false" aria-controls="paletteQuickHelp">操作方法 ▾</button></div>
-        <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button><button id="bulkTransferOpen" class="button quiet" type="button" aria-expanded="false" aria-controls="bulkTransferPanel" hidden>一括転送</button></div>
+        <div class="gallery-status-right"><button id="galleryOptionsToggle" class="button quiet" type="button" aria-expanded="false" aria-controls="galleryOptionsPanel">表示設定 ▾</button><button id="imageOrderToggle" type="button" class="button quiet" aria-pressed="false" hidden>並び替え</button><button id="folderOrganize" class="button quiet" type="button" aria-pressed="false" hidden>選択</button></div>
       </div>
-      <div id="paletteQuickHelp" class="palette-quick-help" hidden><div><strong>チャットで表情を切り替える</strong><p>画像カードの「@コピー」を押し、ココフォリアのチャットに貼り付けます。</p></div><div><strong>画像や駒をココフォリアへ</strong><p>画像をドラッグして登録するか、「ココフォリアへ出力」で立ち絵・差分とキャラデータをまとめて出力します。</p></div><div><strong>画像を整理する</strong><p>「一括転送」で画像やフォルダをまとめてココフォリアへドラッグできます。「選択」で一括移動・削除、「表示設定」で並び順や表示件数を変更できます。</p></div></div>
+      <div id="paletteQuickHelp" class="palette-quick-help" hidden><div><strong>チャットで表情を切り替える</strong><p>画像カードの「@コピー」を押し、ココフォリアのチャットに貼り付けます。</p></div><div><strong>画像や駒をココフォリアへ</strong><p>画像をドラッグして登録するか、「ココフォリアへ出力」で立ち絵・差分とキャラデータをまとめて出力します。</p></div><div><strong>画像を整理する</strong><p>「選択」で一括移動・削除、「表示設定」で並び順や表示件数を変更できます。</p></div></div>
       <div id="galleryOptionsPanel" class="compact-gallery-options" hidden><label id="useFilterLabel" class="compact-option" hidden><span>使用状況</span><select id="useFilter" aria-label="使用状況" hidden><option value="all">すべて</option><option value="used">使用済み</option><option value="unused">未使用</option></select></label><label class="page-size-label"><span>表示件数</span><select id="galleryPageSize" class="page-size-select" aria-label="画像の1ページの表示件数"><option value="12">12 件</option><option value="24">24 件</option><option value="36">36 件</option><option value="60" selected>60 件</option><option value="120">120 件</option></select></label><label class="gallery-sort-label"><span>並び順</span><select id="gallerySort" aria-label="画像の並び順"><option value="registration">登録順</option><option value="registration-desc">新しい順</option><option value="name">名前順（昇順）</option><option value="name-desc">名前順（降順）</option><option value="filename">ファイル名順（昇順）</option><option value="filename-desc">ファイル名順（降順）</option><option value="manual">手動順</option></select></label><div id="transferProgress" class="transfer-progress" hidden><span id="transferProgressCount" role="status" aria-live="polite"></span><button id="resetTransferChecks" class="text-button" type="button" title="この衣装の立ち絵・表情差分の転送チェックをすべて外す">チェック解除</button></div><div id="dragHint" class="drag-hint"><span class="desktop-transfer">画像をドラッグして転送</span><span class="mobile-transfer">「詳細」から画像を保存</span><label class="named-drag-option" title="ココフォリアへ画像を現在の設定名で直接転送"><input id="namedDragEnabled" type="checkbox" checked> 名前付き直接転送</label><span id="namedDragStatus" role="status" aria-live="polite" title="名前付き画像URLを使用と表示された状態で画像をドラッグしてください。準備中の場合は再読み込みしてください。"></span><button id="transferHelp" class="text-button" type="button">使い方</button></div></div>
       <div id="imageOrderPanel" class="image-order-panel" hidden><strong>画像の並び替えモード</strong><span>画像をドラッグ、または矢印ボタンで移動（絞り込み内の順番を自動保存）</span></div>
-      <section id="bulkTransferPanel" class="bulk-transfer-panel" aria-labelledby="bulkTransferTitle" hidden>
-        <div class="bulk-transfer-head"><h3 id="bulkTransferTitle">ココフォリアへ一括転送</h3><button id="bulkTransferClose" class="text-button" type="button">終了</button></div>
-        <div class="bulk-transfer-modes" role="group" aria-label="転送する画像の選び方"><button id="bulkTransferImagesMode" type="button" aria-pressed="true">画像を選択</button><button id="bulkTransferFoldersMode" type="button" aria-pressed="false">フォルダを選択</button></div>
-        <div id="bulkTransferImageControls" class="bulk-transfer-select"><p class="subtle">画像を選択してください。全選択は現在の検索・フォルダの全ページが対象です。選択は別ページ・フォルダでも保持されます。</p></div>
-        <div id="bulkTransferFolderControls" class="bulk-transfer-select" hidden><p class="subtle">選択したフォルダ内の画像を、検索・表示件数にかかわらず全て転送します。</p><div id="bulkTransferFolderList" class="bulk-transfer-folders" role="group" aria-label="転送するフォルダ"></div></div>
-        <div class="bulk-transfer-actions"><strong id="bulkTransferCount" role="status" aria-live="polite">0枚選択</strong><div class="bulk-transfer-select-actions"><button id="bulkTransferAll" class="button quiet" type="button">全選択</button><button id="bulkTransferClear" class="text-button" type="button">全解除</button></div><button id="bulkTransferPrepare" class="button primary" type="button" disabled>転送を準備</button></div>
-        <div id="bulkTransferDrag" class="bulk-transfer-target" draggable="false" aria-disabled="true" aria-label="複数画像のドラッグ転送"><span class="bulk-transfer-icon" aria-hidden="true">⇧</span><span><strong id="bulkTransferDragLabel">画像を選んで転送を準備</strong><small>準備後、ここからココフォリアの画像追加欄へドラッグ＆ドロップ</small></span></div>
-        <p id="bulkTransferStatus" class="subtle" role="status" aria-live="polite">ファイル名はパレットの設定名を使用します。</p>
-        <button id="bulkTransferMark" class="button quiet" type="button" hidden>受信を確認して転送済みにする</button>
-      </section>
       <div id="folderMovePanel" class="folder-move-panel" hidden>
         <span id="folderMoveCount" class="move-count" role="status">0 件選択</span>
         <div class="move-selection-actions"><button id="folderSelectAll" class="text-button" type="button">このページを選択</button><button id="folderSelectFiltered" class="button quiet select-all-button" type="button" title="現在のフォルダと絞り込みに該当する全ページの画像を選択">全選択</button><button id="folderDeselectAll" class="text-button" type="button">全解除</button></div>
@@ -2845,7 +2785,7 @@ dialog::backdrop{background:#1a243d66}
 
     <details class="guide-topic"><summary>表情差分のフォルダ</summary><div class="guide-topic-body"><p>表情差分タブで衣装ごとにフォルダを作成できます。別の衣装では同じフォルダ名・画像名を使えます。各衣装のフォルダ、画像、選択中のフォルダは独立して管理されます。「＋ フォルダ」は1行ずつ入力すると複数作成できます。フォルダ一覧は画面幅に合わせて折り返し、全フォルダを表示します。移動先のフォルダの左右にドラッグすることで、行をまたいだ並び替えもできます（スマホでは編集画面の左右ボタンも利用できます）。選択中のフォルダに画像を登録でき、画像の詳細からフォルダを変更できます。「選択」では立ち絵・表情差分をまとめて削除でき、表情差分はフォルダへ移動できます。「全選択」は現在のフォルダ・検索・使用状況の条件に一致する全ページの画像が対象です。複数ページある場合は「このページを選択」も利用できます。表示件数から一覧の1ページに表示する数を選べます。「並び順」で登録順・名前順・元ファイル名順・手動順を切り替えられます。「並び替え」を押すと画像自体のドラッグや矢印で順番を変更できます。選択中のフォルダや絞り込み内の画像だけを動かし、手動順は自動保存します。ココフォリアに転送するときは並び替えを終了してください。「フォルダ一括読込」で親フォルダを選ぶか、PCで複数フォルダをまとめてドロップすると画像を一括登録できます。サブフォルダは自動でカテゴリ化され、同名カテゴリは再利用されます。深い階層は「親 / 子」のフォルダ名になります。同じ衣装内で重複する画像名にのみ連番が付きます。フォルダを削除しても画像と使用履歴は残り、画像は未分類に移ります。</p></div></details>
 
-    <details class="guide-topic"><summary>ココフォリアへの転送</summary><div class="guide-topic-body"><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。複数画像は「一括転送」から画像またはフォルダを選択し、「転送を準備」の後に専用のドラッグ枠をココフォリアの画像追加欄へドラッグしてください。「表示設定」で「名前付き直接転送」がオンで、「名前付き画像URLを使用」と表示されていることを確認してください。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p></div></details>
+    <details class="guide-topic"><summary>ココフォリアへの転送</summary><div class="guide-topic-body"><p>PCでココフォリアのキャラクター編集画面の立ち絵・差分欄を開き、このアプリのカード画像をドラッグします。「表示設定」で「名前付き直接転送」がオンで、「名前付き画像URLを使用」と表示されていることを確認してください。パレットで設定した現在の画像名に、画像形式に応じた拡張子を付けて転送します。元ファイル名は別途保持され、画像の名前を変更すると次の転送から新しい名前が使われます。転送ファイル名は「詳細」で確認できます。ブラウザがドロップ完了を通知するとカード右上に「✓ 転送済」が付きます。ココフォリア側の登録結果は確認できないので、チェックはクリックして付け外しできます。衣装ごとのチェック数を表示し、「チェック解除」でその衣装のチェックをまとめて外せます。チェックは現在のブラウザ内に保存し、シナリオの使用履歴や同期データとは別に管理します。ブラウザやココフォリアによって、直接転送・完了通知・タイトルの自動反映ができない場合があります。</p><p>直接転送後に数字・英字の画像名になった場合は、カードの「詳細」から「名前付き画像を保存」でパレットの設定名のファイルを保存し、保存したファイルをココフォリアにドロップしてください。ココフォリア側でタイトルが自動反映されない場合は「名前のみコピー」でタイトル欄へ貼り付けます。</p><p><a href="https://docs.ccfolia.com/pl-tutorial/character-edit/character-icon" target="_blank" rel="noopener noreferrer">ココフォリアの立ち絵・差分の公式ガイド ↗</a></p></div></details>
 
     <details class="guide-topic"><summary>ココフォリアへ出力</summary><div class="guide-topic-body"><p>「画像を準備する」でココフォリアにアップロード済みの画像を読み込みます。初回は画像取得用ブックマークを登録し、ココフォリアの画像選択画面で実行してください。取得結果を貼り付け、左右の画像が同じことを確認して保存します。次回からは保存済みの画像をそのまま使えます。</p><p>「駒を作る」でメインの立ち絵と表情差分を選び、「駒をコピー」を押してココフォリアの盤面に貼り付けます。表情差分の左上の番号は出力順です。並び順は変更でき、キャラクターデータも一緒に出力できます。</p></div></details>
 
@@ -3021,8 +2961,6 @@ let imageOrderMode=false,imageOrderBusy=false,imageOrderDrag=null;
 let namedDragAvailable=false,namedDragEpoch=0,namedDragEnabled=true;
 try{namedDragEnabled=localStorage.getItem(DB_NAME+'_named_drag')!=='0'}catch{}
 let folderEditing=null,organizeScope='',organizeKind='',moveSelection=new Set(),moveBusy=false,folderBusy=false,folderOrderBusy=false,folderDrag=null;
-// Bulk transfer deliberately remains a separate transient session.
-let bulkTransferSession=null,bulkTransferDragSession=null;
 const copyFeedback=new Map(),regionAnimations=new WeakMap();
 const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
 let entity=null,importBusy=false,detailId='',confirmResolve=null,settingsBusy=false;
@@ -3344,7 +3282,7 @@ function showCurrentPage(){
   if(navPage===name)nav.setAttribute('aria-current','page');else nav.removeAttribute('aria-current');
  }
  renderCharacterWorkspace();
- if(page!=='palette'){closeBulkTransfer(false);resetOrganize();galleryVisible.clear();selectionCoverIds.clear()}
+ if(page!=='palette'){resetOrganize();galleryVisible.clear();selectionCoverIds.clear()}
  if(page!=='characters')characterGalleryCoverIds.clear();
  if(page==='characters')renderCharacterGallery();else if(page==='history')renderHistory();else if(page==='warehouse')warehouseRefreshPage();else renderPalette();
  trimCache()
@@ -3388,7 +3326,7 @@ function renderPalette(){
  else {$('onboardTitle').textContent='表情差分を登録';$('onboardText').textContent='「'+o.name+'」に画像を追加します。複数の画像を一度に登録できます。';$('onboardAction').textContent='＋ 画像を選択';$('onboardAction').onclick=requestFiles}
  $('onboardAction').disabled=!ready||writeBlocked;$('dropFirst').hidden=!o;
  syncDensityButtons();
- if(o)renderGallery();else {closeBulkTransfer(false);resetOrganize();$('folderPanel').hidden=true;$('gallery').replaceChildren();galleryVisible.clear();trimCache()}
+ if(o)renderGallery();else {resetOrganize();$('folderPanel').hidden=true;$('gallery').replaceChildren();galleryVisible.clear();trimCache()}
 }
 // Registration order stays intact. Optional manual ranks live with image metadata for backups and sync.
 function manualOrderList(list){
@@ -3499,234 +3437,7 @@ function bindImageOrderCard(card,wrap,e,index,total){
  controls.append(previous,element('span','image-order-position',String(index+1)),next);return controls
 }
 
-
-// Direct batch upload: preload real, named Files before the synchronous dragstart.
-// No DownloadURL or blob URLs are offered for a multi-file drag: all files or no drag.
-function bulkTransferAvailable(){
- return ready&&!writeBlocked&&page==='palette'&&!!currentOutfit()&&!organizeScope&&!moveBusy&&!imageOrderMode&&!imageOrderBusy&&!folderOrderBusy&&!folderBusy&&!importBusy&&!directoryDropBusy&&!settingsBusy
-}
-function bulkTransferScopeImages(session=bulkTransferSession){
- if(!session)return [];
- return state.expressions.filter(e=>e.outfitId===session.scope&&assetKind(e)===session.kind)
-}
-function bulkTransferFolders(session=bulkTransferSession){
- if(!session||session.kind!=='expression')return [];
- const counts=new Map();
- for(const e of bulkTransferScopeImages(session)){const key=folderOf(e)||FOLDER_NONE;counts.set(key,(counts.get(key)||0)+1)}
- return [[FOLDER_NONE,'未分類',counts.get(FOLDER_NONE)||0],...outfitFolders(state,session.scope).map(f=>[f.id,f.name,counts.get(f.id)||0])]
-}
-function bulkTransferTargets(session=bulkTransferSession){
- if(!session)return [];
- const items=bulkTransferScopeImages(session).filter(e=>session.mode==='images'?session.imageKeys.has(e.id):session.folderKeys.has(folderOf(e)||FOLDER_NONE));
- return sortGalleryList(items,prefs.gallerySort)
-}
-function bulkTransferSignature(session,items=bulkTransferTargets(session)){
- return JSON.stringify([state.rev,imageGeneration,session.scope,session.kind,session.mode,items.map(e=>[e.id,uploadName(e),e.mime])])
-}
-function invalidateBulkTransfer(session){
- session.epoch++;session.preparing=false;session.prepared=null;session.result=null;session.notice='';session.error=false;session.progress=0;
-}
-function closeBulkTransfer(redraw=true){
- if(!bulkTransferSession)return;
- invalidateBulkTransfer(bulkTransferSession);bulkTransferSession=null;
- $('bulkTransferPanel').hidden=true;$('bulkTransferDrag').draggable=false;$('bulkTransferDrag').setAttribute('aria-disabled','true');
- if(redraw&&page==='palette'&&currentOutfit())renderGallery()
-}
-function syncBulkTransferScope(){
- const s=bulkTransferSession;
- if(!s)return;
- if(page!=='palette'||s.scope!==prefs.outfit||s.kind!==prefs.assetKind||!currentOutfit()||organizeScope||imageOrderMode){
-  closeBulkTransfer(false);return
- }
- const valid=new Set(bulkTransferScopeImages(s).map(e=>e.id));
- for(const id of s.imageKeys)if(!valid.has(id))s.imageKeys.delete(id);
- const folders=new Set(bulkTransferFolders(s).filter(f=>f[2]>0).map(f=>f[0]));
- for(const key of s.folderKeys)if(!folders.has(key))s.folderKeys.delete(key)
-}
-function openBulkTransfer(){
- if(bulkTransferDragSession)return;
- if(bulkTransferSession){closeBulkTransfer();return}
- if(!bulkTransferAvailable())return;
- const items=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind);
- if(!items.length)return;
- bulkTransferSession={scope:prefs.outfit,kind:prefs.assetKind,mode:'images',imageKeys:new Set(),folderKeys:new Set(),folderInitialized:false,epoch:0,signature:'',preparing:false,prepared:null,result:null,notice:'',error:false,progress:0};
- renderGallery();
-}
-function bulkTransferMode(mode){
- const s=bulkTransferSession;
- if(!s||s.mode===mode||!['images','folders'].includes(mode)||mode==='folders'&&s.kind!=='expression'||bulkTransferDragSession)return;
- s.mode=mode;
- if(mode==='folders'&&!s.folderInitialized){
-  s.folderInitialized=true;
-  const selected=folderFilter();
-  if(selected&&bulkTransferFolders(s).some(f=>f[0]===selected&&f[2]>0))s.folderKeys.add(selected);
- }
- renderGallery()
-}
-function syncBulkTransferCards(){
- const s=bulkTransferSession;if(!s||s.mode!=='images')return;
- for(const card of $('gallery').children){
-  const check=card.querySelector('[data-bulk-image-key]');
-  if(!check)continue;
-  const on=s.imageKeys.has(check.dataset.bulkImageKey);
-  check.checked=on;card.classList.toggle('bulk-transfer-picked',on);
- }
-}
-function setBulkImageSelected(key,on){
- const s=bulkTransferSession,e=expressionBy(state,key);
- if(!s||s.mode!=='images'||bulkTransferDragSession||!e||e.outfitId!==s.scope||assetKind(e)!==s.kind)return;
- on?s.imageKeys.add(key):s.imageKeys.delete(key);syncBulkTransferCards();renderBulkTransferPanel()
-}
-function setBulkFolderSelected(key,on){
- const s=bulkTransferSession;
- if(!s||s.mode!=='folders'||bulkTransferDragSession||!bulkTransferFolders(s).some(f=>f[0]===key&&f[2]>0))return;
- on?s.folderKeys.add(key):s.folderKeys.delete(key);renderBulkTransferPanel()
-}
-function bulkTransferSelectAll(){
- const s=bulkTransferSession;if(!s||bulkTransferDragSession)return;
- if(s.mode==='images')for(const e of filteredExpressions())s.imageKeys.add(e.id);
- else for(const [key,,count] of bulkTransferFolders(s))if(count)s.folderKeys.add(key);
- syncBulkTransferCards();renderBulkTransferPanel()
-}
-function bulkTransferClear(){
- const s=bulkTransferSession;if(!s||bulkTransferDragSession)return;
- (s.mode==='images'?s.imageKeys:s.folderKeys).clear();syncBulkTransferCards();renderBulkTransferPanel()
-}
-function renderBulkTransferFolderChoices(session,folders){
- const list=$('bulkTransferFolderList'),focused=document.activeElement?.dataset?.bulkFolderKey,frag=document.createDocumentFragment();
- let restore=null;
- for(const [key,label,count] of folders){
-  const wrapper=element('label','bulk-transfer-folder'),check=element('input'),on=session.folderKeys.has(key);
-  check.type='checkbox';check.checked=on;check.disabled=!count||!!bulkTransferDragSession;check.dataset.bulkFolderKey=key;
-  check.setAttribute('aria-label',label+'の'+count+'枚を転送');check.onchange=()=>setBulkFolderSelected(key,check.checked);
-  wrapper.classList.toggle('is-selected',on);
-  wrapper.append(check,element('span','bulk-transfer-folder-name',label),element('span','bulk-transfer-folder-count',count+'枚'));
-  frag.append(wrapper);if(focused===key)restore=check
- }
- list.replaceChildren(frag);restore?.focus({preventScroll:true})
-}
-function renderBulkTransferPanel(){
- const s=bulkTransferSession,open=$('bulkTransferOpen'),panel=$('bulkTransferPanel');
- const hasImages=state.expressions.some(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind);
- open.hidden=!hasImages&&!s||!!organizeScope||imageOrderMode;open.disabled=!s&&!bulkTransferAvailable();
- open.textContent=s?'一括転送中':'一括転送';open.setAttribute('aria-expanded',String(!!s));
- panel.hidden=!s;
- if(!s)return;
- // Keep destructive/file-order modes separate from this read-only transfer session.
- $('folderOrganize').hidden=true;$('imageOrderToggle').hidden=true;
- const foldersMode=s.mode==='folders',items=bulkTransferTargets(s),signature=bulkTransferSignature(s,items);
- if(s.signature!==signature){invalidateBulkTransfer(s);s.signature=signature}
- const activeDrag=!!bulkTransferDragSession,prepared=!!s.prepared&&s.prepared.signature===signature;
- $('bulkTransferImagesMode').setAttribute('aria-pressed',String(!foldersMode));
- $('bulkTransferFoldersMode').setAttribute('aria-pressed',String(foldersMode));
- $('bulkTransferFoldersMode').hidden=s.kind!=='expression';
- $('bulkTransferImagesMode').disabled=activeDrag;$('bulkTransferFoldersMode').disabled=activeDrag;
- $('bulkTransferImageControls').hidden=foldersMode;$('bulkTransferFolderControls').hidden=!foldersMode;
- $('bulkTransferClose').disabled=activeDrag;
- const folders=bulkTransferFolders(s),visible=foldersMode?folders.filter(f=>f[2]>0):filteredExpressions();
- if(foldersMode)renderBulkTransferFolderChoices(s,folders);
- $('bulkTransferCount').textContent=items.length+'枚選択'+(foldersMode?'（'+s.folderKeys.size+'フォルダ）':'');
- const all=$('bulkTransferAll');all.textContent=foldersMode?'全フォルダ選択':'表示条件の全選択';
- all.disabled=activeDrag||!visible.length||(foldersMode?visible.every(f=>s.folderKeys.has(f[0])):visible.every(e=>s.imageKeys.has(e.id)));
- $('bulkTransferClear').disabled=activeDrag||!(foldersMode?s.folderKeys.size:s.imageKeys.size);
- const prepare=$('bulkTransferPrepare'),drag=$('bulkTransferDrag');
- prepare.disabled=activeDrag||!items.length||s.preparing||prepared||!bulkTransferAvailable();
- prepare.textContent=s.preparing?'準備中…':prepared?'準備済み':'転送を準備';
- drag.draggable=prepared&&bulkTransferAvailable();drag.setAttribute('aria-disabled',String(!drag.draggable));
- $('bulkTransferDragLabel').textContent=prepared?'ここをドラッグして '+items.length+'枚を転送':s.preparing?'画像を準備しています（'+s.progress+' / '+items.length+'）':items.length?'選択した'+items.length+'枚の転送を準備':'画像またはフォルダを選択';
- const status=$('bulkTransferStatus');status.textContent=s.notice||(prepared?'設定名付きの画像ファイル '+items.length+'枚を準備しました。ココフォリアの画像追加欄を開いてドラッグしてください。':s.preparing?'画像ファイルを読み込み中です。':'ファイル名はパレットの設定名を使用します。フォルダは中の画像ファイルとして転送します。');status.dataset.error=String(s.error);
- $('bulkTransferMark').hidden=!s.result||s.result.signature!==signature;
- $('bulkTransferMark').disabled=activeDrag||!s.result
-}
-async function prepareBulkTransfer(){
- const s=bulkTransferSession;
- if(!s||s.preparing||!bulkTransferAvailable()||bulkTransferDragSession)return;
- const items=bulkTransferTargets(s);
- if(!items.length)return;
- invalidateBulkTransfer(s);const epoch=s.epoch,signature=bulkTransferSignature(s,items);
- s.signature=signature;s.preparing=true;renderBulkTransferPanel();
- const stillCurrent=()=>bulkTransferSession===s&&s.epoch===epoch&&s.signature===signature&&bulkTransferSignature(s)===signature;
- try{
-  if(typeof File!=='function')throw Error('このブラウザでは複数ファイルのドラッグ転送に対応していません。');
-  const files=[],ids=[];
-  for(const e of items){
-   if(!stillCurrent())return;
-   // Read originals without generating new blob URLs or touching the gallery's cache/eviction rules.
-   const blob=cache.get(e.id)?.blob||await readStore('images',e.id);
-   if(!stillCurrent())return;
-   if(!(blob instanceof Blob)||!blob.size)throw Error(e.name+'：画像データを読み込めませんでした。');
-   if(!TYPES[e.mime])throw Error(e.name+'：画像形式を確認できません。');
-   files.push(new File([blob],uploadName(e),{type:e.mime}));ids.push(e.id);
-   s.progress=files.length;$('bulkTransferDragLabel').textContent='画像を準備しています（'+s.progress+' / '+items.length+'）';
-  }
-  if(!stillCurrent())return;
-  s.prepared={signature,files,ids};s.notice='';s.error=false;
- }catch(error){
-  if(stillCurrent()){s.prepared=null;s.error=true;s.notice='転送を準備できませんでした。'+(error?.message||'画像を確認してください。')}
- }finally{
-  if(bulkTransferSession===s&&s.epoch===epoch){s.preparing=false;renderBulkTransferPanel()}
- }
-}
-function startBulkTransferDrag(event){
- const s=bulkTransferSession,dt=event.dataTransfer,prepared=s?.prepared;
- if(!s||!prepared||bulkTransferDragSession||!bulkTransferAvailable()||prepared.signature!==bulkTransferSignature(s)){
-  event.preventDefault();notify('画像を選択して転送を準備してください。');if(s)renderBulkTransferPanel();return
- }
- // The drag data store is writable only during this synchronous event.
- try{
-  if(!dt?.items||typeof dt.items.add!=='function')throw Error('複数ファイルのドラッグ転送に対応していません。');
-  dt.effectAllowed='copy';dt.clearData();dt.items.clear();
-  for(const file of prepared.files){const item=dt.items.add(file);if(!item||item.kind!=='file')throw Error('画像をドラッグデータに追加できませんでした。')}
-  const actual=Array.from(dt.files||[]);
-  if(actual.length!==prepared.files.length||actual.some((file,i)=>file.name!==prepared.files[i].name||file.size!==prepared.files[i].size))throw Error('全画像のファイル名をドラッグデータに設定できませんでした。');
- }catch(error){
-  // Never send only a subset and never fall back to a random blob filename.
-  try{dt?.items?.clear();dt?.clearData()}catch{}
-  event.preventDefault();s.notice='一括転送を開始できませんでした。'+(error?.message||'ブラウザが対応していません。');s.error=true;renderBulkTransferPanel();return
- }
- bulkTransferDragSession={session:s,signature:prepared.signature,ids:prepared.ids.slice()};
- // Existing import listeners must not treat our outgoing files as new imports.
- cardDragActive=true;cardDragId='';
- s.result=null;s.error=false;s.notice='ココフォリアにドラッグしてください。';
- // Do not redraw/rebuild the draggable node while the browser starts dragging it.
- $('bulkTransferStatus').textContent=s.notice
-}
-function finishBulkTransferDrag(event){
- const active=bulkTransferDragSession;if(!active)return;
- bulkTransferDragSession=null;clearTransferDrag();
- const s=active.session;if(bulkTransferSession!==s||s.signature!==active.signature)return;
- const effect=event.dataTransfer?.dropEffect;
- s.result={signature:active.signature,ids:active.ids};
- s.notice=['copy','move','link'].includes(effect)?'ドロップを検知しました。ココフォリアで '+active.ids.length+'枚の登録と画像名を確認してください。':'ドロップの完了を確認できませんでした。ココフォリアで登録結果を確認してください。';
- s.error=false;renderBulkTransferPanel()
-}
-function cancelBulkTransferDrop(){
- const active=bulkTransferDragSession;if(!active)return;
- bulkTransferDragSession=null;clearTransferDrag();
- if(bulkTransferSession===active.session){active.session.result=null;active.session.error=false;active.session.notice='パレット内へのドロップはキャンセルしました。ココフォリアの画像追加欄へドラッグしてください。';renderBulkTransferPanel()}
-}
-function confirmBulkTransferMarks(){
- const s=bulkTransferSession,result=s?.result;
- if(!s||!result||bulkTransferDragSession||result.signature!==bulkTransferSignature(s))return;
- // A browser drop notification cannot prove that the receiving application registered every image.
- // Only the user's explicit confirmation marks this batch as transferred.
- for(const key of result.ids){if(expressionBy(state,key))prefs.transferChecks[key]=true}
- putPrefs();for(const key of result.ids)refreshTransferCheckCard(key);updateTransferSummary();
- s.result=null;s.notice=result.ids.length+'枚を転送済みにしました。';s.error=false;renderBulkTransferPanel()
-}
-$('bulkTransferOpen').onclick=openBulkTransfer;
-$('bulkTransferClose').onclick=()=>closeBulkTransfer();
-$('bulkTransferImagesMode').onclick=()=>bulkTransferMode('images');
-$('bulkTransferFoldersMode').onclick=()=>bulkTransferMode('folders');
-$('bulkTransferAll').onclick=bulkTransferSelectAll;
-$('bulkTransferClear').onclick=bulkTransferClear;
-$('bulkTransferPrepare').onclick=prepareBulkTransfer;
-$('bulkTransferDrag').ondragstart=startBulkTransferDrag;
-$('bulkTransferDrag').ondragend=finishBulkTransferDrag;
-$('bulkTransferMark').onclick=confirmBulkTransferMarks;
-
 function renderGallery(){
- syncBulkTransferScope();
  refreshGalleryOptionsLabel();
  const grid=$('gallery'),list=filteredExpressions(),total=state.expressions.filter(e=>e.outfitId===prefs.outfit&&assetKind(e)===prefs.assetKind&&folderMatches(e)).length,sc=currentScenario();
  const size=prefs.galleryPageSize,count=Math.max(1,Math.ceil(list.length/size));pageIndex=Math.min(Math.max(pageIndex,0),count-1);const shown=list.slice(pageIndex*size,(pageIndex+1)*size);
@@ -3752,7 +3463,7 @@ function renderGallery(){
  const activeKey=document.activeElement?.dataset?.focus,frag=document.createDocumentFragment();
  clearImageOrderDrag();
  for(let i=0;i<shown.length;i++)frag.append(buildCard(shown[i],sc?.id||'',pageIndex*size+i,list.length));
- grid.replaceChildren(frag);renderMovePanel();renderBulkTransferPanel();trimCache();
+ grid.replaceChildren(frag);renderMovePanel();trimCache();
  if(activeKey){for(const target of grid.querySelectorAll('[data-focus]'))if(target.dataset.focus===activeKey){target.focus({preventScroll:true});break}}
 }
 function buildCard(e,scId,index=0,total=1){
@@ -3775,14 +3486,6 @@ function buildCard(e,scId,index=0,total=1){
   const update=()=>{if(moveBusy||writeBlocked)return;input.checked?moveSelection.add(e.id):moveSelection.delete(e.id);card.classList.toggle('is-picked',input.checked);renderMovePanel()};
   input.onchange=update;img.draggable=false;wrap.onclick=()=>{if(!input.disabled){input.checked=!input.checked;update()}};wrap.classList.add('selectable-image');
   card.classList.toggle('is-picked',input.checked);body.append(name,check);card.append(body);return card
- }
- // Selecting in this explicit mode uses the group drag handle; the ordinary image drag remains untouched outside it.
- if(bulkTransferSession?.mode==='images'){
-  const check=element('label','bulk-transfer-card-select'),input=element('input'),caption=element('span','','選択');
-  input.type='checkbox';input.checked=bulkTransferSession.imageKeys.has(e.id);input.dataset.bulkImageKey=e.id;input.dataset.focus=e.id+':batch-select';input.setAttribute('aria-label',e.name+'を一括転送対象に選択');
-  check.append(input,caption);input.onchange=()=>setBulkImageSelected(e.id,input.checked);
-  img.draggable=false;wrap.onclick=()=>{const s=bulkTransferSession;if(s?.mode==='images')setBulkImageSelected(e.id,!s.imageKeys.has(e.id))};wrap.classList.add('selectable-image');
-  card.classList.toggle('bulk-transfer-picked',input.checked);body.append(name,check);card.append(body);return card
  }
  const mark=button('','transfer-mark',()=>setTransferChecked(e.id,!isTransferChecked(e.id)));mark.dataset.focus=e.id+':transfer';mark.draggable=false;renderTransferMark(mark,e);wrap.append(mark);card.classList.toggle('transfer-checked',isTransferChecked(e.id));
  const actions=element('div','card-actions');
@@ -4287,7 +3990,6 @@ async function collectDroppedEntries(entries){
  return {files,paths}
 }
 async function handleImportDrop(event){
- if(bulkTransferDragSession){event.preventDefault();$('gallerySection').classList.remove('drag-over');cancelBulkTransferDrop();return}
  if(imageOrderDrag||Array.from(event.dataTransfer?.types||[]).includes('application/x-palette-image-order')){event.preventDefault();clearImageOrderDrag();return}
  if(folderDrag||Array.from(event.dataTransfer?.types||[]).includes('application/x-palette-folder')){event.preventDefault();clearFolderDrag();return}
  if(cardDragActive){event.preventDefault();clearTransferDrag();return}

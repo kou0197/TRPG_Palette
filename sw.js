@@ -1,6 +1,6 @@
 'use strict';
 // Increment this version when publishing a new package.
-const VERSION = '2026-12-31-bulk-direct-transfer-44107a781d';
+const VERSION = '2026-12-31-bulk-rollback-3a4fd0abde';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'expression-palette-pwa:' + SCOPE.href + '|';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
