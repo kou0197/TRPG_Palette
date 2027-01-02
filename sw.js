@@ -1,6 +1,6 @@
 'use strict';
 // Increment this version when publishing a new package.
-const VERSION = '2027-01-02-maker-serial-avoid';
+const VERSION = '2027-01-02-maker-registration-layout';
 const SCOPE = new URL(self.registration.scope);
 const CACHE_PREFIX = 'expression-palette-pwa:' + SCOPE.href + '|';
 const CACHE_NAME = CACHE_PREFIX + VERSION;
